@@ -1,0 +1,57 @@
+== unit tests ==
+test_heatmap_counts_all_events (test_analysis.TestAnalysis.test_heatmap_counts_all_events) ... ok
+test_parse_rejects_missing_columns (test_analysis.TestAnalysis.test_parse_rejects_missing_columns) ... ok
+test_report_and_anti_strat (test_analysis.TestAnalysis.test_report_and_anti_strat) ... ok
+test_wilson_interval_bounds (test_analysis.TestAnalysis.test_wilson_interval_bounds) ... ok
+test_zone_tendency_finds_planted_habit (test_analysis.TestAnalysis.test_zone_tendency_finds_planted_habit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+
+== API smoke test ==
+{
+    "filters": {
+        "team": "Team Nova",
+        "map": "Harbor",
+        "side": ""
+    },
+    "evidence": {
+        "events": 400,
+        "rounds": 400,
+        "matches": 40,
+        "utility_events": 336,
+        "operator_events": 64
+    },
+    "zones": [
+        {
+            "name": "A Main",
+            "x": 8,
+            "y": 18,
+            "w": 26,
+            "h": 30
+        },
+        {
+            "name": "A Site",
+            "x": 36,
+            "y": 8,
+            "w": 26,
+            "h": 34
+        },
+        {
+            "name": "Mid Link",
+            "x": 40,
+            "y": 46,
+            "w": 22,
+            "h": 20
+        },
+        {
+            "name": "B Link",
+            "x": 62,
+            "y": 44,
+            "w": 20,
+
+== JetBrains PyCharm CE 2025.2.3 formatter ==
+format.sh -s jetbrains-codestyle.xml analysis.py app.py tests/test_analysis.py tools/generate_sample.py
+4 file(s) scanned. 4 file(s) formatted.

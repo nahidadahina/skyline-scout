@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Scout — VALORANT Tactical Scouting</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>Skyline Scout</h1>
+      <p>VALORANT tactical scouting: utility heatmaps + Operator profiler</p>
+    </div>
+  </div>
+  <div class="dataset" id="datasetLabel">Loading dataset…</div>
+</header>
+
+<section class="controls card">
+  <label>Opponent
+    <select id="teamSel"></select>
+  </label>
+  <label>Map
+    <select id="mapSel"></select>
+  </label>
+  <label>Side
+    <select id="sideSel"></select>
+  </label>
+  <label class="upload">Import telemetry CSV
+    <input type="file" id="csvInput" accept=".csv">
+  </label>
+  <button id="exportBtn" type="button">Export coach report (JSON)</button>
+</section>
+
+<main>
+  <section class="card map-card">
+    <h2>Utility placement heatmap <span class="hint">◆ = Operator setup</span></h2>
+    <canvas id="mapCanvas" width="720" height="560"></canvas>
+    <p class="evidence" id="evidenceLine"></p>
+  </section>
+
+  <section class="side-col">
+    <div class="card">
+      <h2>Strongest tendencies <span class="hint">share of that ability's rounds, 95% CI</span></h2>
+      <div id="tendencyList"></div>
+    </div>
+    <div class="card">
+      <h2>Operator profiler</h2>
+      <div id="operatorPanel"></div>
+    </div>
+    <div class="card anti">
+      <h2>Anti-strat calls</h2>
+      <ul id="antiList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Skyline Scout · Cloud9 x JetBrains Hackathon 2026 (Category 1) ·
+  Bundled data is synthetic with fictional teams/maps; import real telemetry CSV to scout for real.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
