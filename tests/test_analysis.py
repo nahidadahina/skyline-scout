@@ -12,7 +12,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from analysis import (analyze, anti_strat, compare_ability_across_teams, heatmap_grid,
-                      holdout_validation, operator_profiles_by_player,
+                      holdout_validation, operator_profile,
+                      operator_profiles_by_player,
                       parse_csv, self_scout, tactical_brief_card,
                       wilson_interval, zone_tendencies)
 
@@ -71,6 +72,74 @@ class TestAnalysis(unittest.TestCase):
                          "aggressive forward angles")
         calls = anti_strat(report["tendencies"], report["operator_profile"])
         self.assertTrue(any("Operator watch" in c for c in calls))
+
+    def test_operator_profile_timing_bucket_boundaries(self) -> None:
+        # Bucket upper bounds are inclusive; values just above move on.
+        cases = ((20, "0-20s"), (20.001, "20-40s"),
+                 (40, "20-40s"), (40.001, "40-70s"),
+                 (70, "40-70s"), (70.001, "70s+"))
+        for time_s, expected_bucket in cases:
+            with self.subTest(round_time_s=time_s):
+                events = parse_csv(make_csv([
+                    f"M1,1,T,Harbor,defense,operator,Operator,Duelist,"
+                    f"15,25,{time_s},1"
+                ]))
+                profile = operator_profile(events)
+                self.assertEqual(
+                    [bucket for bucket, count in
+                     profile["timing_buckets"].items() if count],
+                    [expected_bucket])
+
+    def test_operator_profile_empty_and_no_operator_events(self) -> None:
+        self.assertEqual(operator_profile([]), {"sample": 0})
+        utility = parse_csv(make_csv([
+            "M1,1,T,Harbor,defense,utility,Trapwire,Sentinel,15,25,10,1"
+        ]))
+        self.assertEqual(operator_profile(utility), {"sample": 0})
+
+    def test_operator_profile_style_thresholds_are_inclusive(self) -> None:
+        cases = (([20, 20, 21, 21], 0.5,
+                  "aggressive forward angles"),
+                 ([20, 21, 21, 21], 0.25,
+                  "patient pixel angles"))
+        for times, expected_share, expected_style in cases:
+            with self.subTest(early_share=expected_share):
+                rows = [
+                    f"M1,{i + 1},T,Harbor,defense,operator,Operator,"
+                    f"Duelist,15,25,{time_s},1"
+                    for i, time_s in enumerate(times)
+                ]
+                profile = operator_profile(parse_csv(make_csv(rows)))
+                self.assertEqual(profile["early_share"], expected_share)
+                self.assertEqual(profile["style"], expected_style)
+
+    def test_operator_profiles_exclude_unnamed_and_keep_equal_sample_order(self) -> None:
+        header = HEADER.replace("round_won\n", "round_won,player\n")
+        rows = [
+            "M1,1,T,Harbor,defense,operator,Operator,Duelist,15,25,8,1,Zed",
+            "M1,2,T,Harbor,defense,operator,Operator,Duelist,15,25,8,1,",
+            "M1,3,T,Harbor,defense,operator,Operator,Duelist,15,25,8,1,Amy",
+            "M1,4,T,Harbor,defense,operator,Operator,Duelist,15,25,8,1,Zed",
+            "M1,5,T,Harbor,defense,operator,Operator,Duelist,15,25,8,1,Amy",
+        ]
+        events = parse_csv(header + "\n".join(rows) + "\n")
+        profiles = operator_profiles_by_player(events)
+        self.assertEqual([(p["player"], p["sample"]) for p in profiles],
+                         [("Zed", 2), ("Amy", 2)])
+        self.assertEqual(operator_profile(events)["sample"], 5)
+
+    def test_operator_profile_ties_keep_first_seen_zone_and_role(self) -> None:
+        rows = [
+            "M1,1,T,Harbor,defense,operator,Operator,Sentinel,70,55,8,1",
+            "M1,2,T,Harbor,defense,operator,Operator,Duelist,15,25,8,1",
+            "M1,3,T,Harbor,defense,operator,Operator,Duelist,70,55,8,1",
+            "M1,4,T,Harbor,defense,operator,Operator,Sentinel,15,25,8,1",
+        ]
+        profile = operator_profile(parse_csv(make_csv(rows)))
+        self.assertEqual([(zone["zone"], zone["count"], zone["share"])
+                          for zone in profile["top_zones"]],
+                         [("B Link", 2, 0.5), ("A Main", 2, 0.5)])
+        self.assertEqual(profile["primary_role"], "Sentinel")
 
 
 class TestCrossTeamComparison(unittest.TestCase):
