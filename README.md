@@ -145,12 +145,12 @@ reported in its aggregate JSON and not yet folded into that
 pooled Lotus profile.
 
 **Expanded coverage: 26 team×map slices.** The unchanged pipeline
-now runs on 26 slices (209 unique series, 111,406 slice events,
+now runs on 26 slices (209 unique series, 111,406 slice-event records summed across slices,
 6,399 rounds, 8 maps, VCT Americas + Game Changers; index in
 `docs/grid-expanded-summary.json`, per-slice aggregates in
 `docs/grid-*-aggregate.json`). Holdout validation over all 260
 frozen tendencies: **96 held / 63 collapsed / 101 untested** —
-60.4% of tendencies with holdout casts held at ≥50% on unseen
+96 of 159 tested tendencies held (60.4%) at ≥50% on unseen
 series, collapses kept in the table
 ([docs/VALIDATION-EXPANDED.md](docs/VALIDATION-EXPANDED.md)).
 Example contrast: attack `toxic-screen` is near-deterministic for

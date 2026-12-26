@@ -68,7 +68,7 @@ those events into calls a coach can make in the veto room.
   G2/JAWGEMO-dominated, thin samples flagged
   (docs/operator-profile.md); the Ascent slice alone adds 87 more
   (early-peek share only 9%). The unchanged pipeline now covers
-  **26 team×map slices (209 unique series, 111,406 slice events,
+  **26 team×map slices (209 unique series, 111,406 slice-event records summed across slices,
   6,399 rounds, 8 maps, VCT Americas + Game Changers)**.
   GRID coordinates are game world coordinates: the transform to
   valorant-api.com minimap callouts is anchor-verified on
@@ -86,8 +86,7 @@ those events into calls a coach can make in the veto room.
   collapsed 71% → 0/3 and defensive zero-point/frag-ment had no
   holdout casts after a composition change — all kept in the table.
   Across all 26 slices, 260 frozen tendencies: **96 held /
-  63 collapsed / 101 untested** (60.4% of tendencies with holdout
-  casts held at ≥50% on unseen series;
+  63 collapsed / 101 untested** (96 of 159 tested tendencies held (60.4%) at ≥50% on unseen series;
   docs/VALIDATION-EXPANDED.md). Attack toxic-screen is
   near-deterministic for NRG/Evil Geniuses/MIBR (98–100% → 100%)
   yet collapsed 90% → 11% for VISA KRÜ Blaze on Bind — the tool
