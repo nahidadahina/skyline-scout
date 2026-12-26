@@ -52,8 +52,8 @@ principle — **no tactical claim without visible evidence**.
 6. **Video as a decision chain.** The entrant rejected the first
    demo cut ("too slow, too stiff"); narration was re-recorded at a
    natural 142 WPM and the cut rebuilt around one scouting decision
-   on real GRID data (v3 public on YouTube; v4 full-corpus cut
-   ready to upload).
+   on real GRID data (v3 public on YouTube; v5 do-not-act-first cut
+   rendered, ready to upload).
 7. **How AI review challenged our most flattering metric.** The pipeline then parsed
    the full starter corpus (817/817 series, 1,342,453 casts, 160
    teams, 13 maps), froze 1,260 tendencies across 126 slices

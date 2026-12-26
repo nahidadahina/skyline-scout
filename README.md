@@ -85,7 +85,7 @@ python3 -m http.server 8000
 
 ![Utility heatmap evidence](docs/heatmap-evidence.svg)
 
-Demo video v3 is linked from the Devpost submission; v4 (141s, full-corpus cut) is ready to upload and swap in.
+Demo video v3 is linked from the Devpost submission; v5 (121s, do-not-act-first cut, docs/skyline-scout-demo-v5.mp4) is rendered and ready to upload and swap in.
 JetBrains + AI workflow evidence: [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
 ## Run it (zero dependencies)

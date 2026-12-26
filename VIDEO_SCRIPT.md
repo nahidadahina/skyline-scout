@@ -111,7 +111,16 @@ Narration (verbatim, numbers spelled as spoken):
 > coach brief. Skyline Scout. Scout smarter. Draft sharper. And
 > never plan around a habit that already moved.
 
-## Demo video v5 script (do-not-act first; supersedes v4 narration)
+## Demo video v5 (121.0s rendered; do-not-act first; supersedes v4 narration)
+
+`docs/skyline-scout-demo-v5.mp4` — 1920x1080, 24fps, H.264 + AAC,
+10.3 MB. Narration 289 words over ~117s of speech = ~148 WPM
+(BreezeBlue TTS, entrant-chosen voice, tempo-normalised per beat);
+keyword subtitle pill per beat, slow zoom, fade transitions,
+original 108 BPM synth music bed, persistent "AI-generated
+narration & visuals" disclosure, loudness normalised to -16 LUFS.
+Not uploaded; upload/replace decision is the entrant's. Script below
+is the verbatim narration used.
 
 v4 narration check: no false numbers for its date, but it now
 contradicts the rebuilt narrative in three places — it leads with

@@ -15,8 +15,9 @@
 > prototype on the live demo (labelled not a real round); act deep cases (docs/act-cases.md: 173/190 act habits are
 > league-generic, 3 different-zone cases 93.1% vs 0.0%); callout-level
 > binning rerun (docs/callout-binning.md: 7 different-callout act
-> signals, stability trade-off stated); 101 tests; render video v5
-> from VIDEO_SCRIPT.md (v4 narration superseded) or upload v4, swap
+> signals, stability trade-off stated); 101 tests; video v5 rendered
+> (docs/skyline-scout-demo-v5.mp4, 121s, do-not-act-first cut;
+> v4 narration superseded, do not upload v4), upload v5 and swap
 > the Devpost demo-video URL. The bullets below are the paste-ready
 > text.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
@@ -201,7 +202,7 @@ Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI + JetBrains Air 
 - Code repository: https://github.com/nahidadahina/skyline-scout
 - Live demo (static, real aggregates): https://nahidadahina.github.io/skyline-scout/
 - Working demo: run `python3 app.py`, open http://127.0.0.1:8765
-- Demo video: https://youtu.be/DezLWGm1AKw (v3, public); v4 ready locally (docs/skyline-scout-demo-v4.mp4) pending upload + URL swap in the unified edit
+- Demo video: https://youtu.be/DezLWGm1AKw (v3, public); v5 ready locally (docs/skyline-scout-demo-v5.mp4, 121s) pending upload + URL swap in the unified edit
 
 ## Methodology write-up
 Events are normalised to a 0–100 plane and assigned to named tactical
