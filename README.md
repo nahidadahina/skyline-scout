@@ -34,6 +34,11 @@ holdout verdicts — a naive frequency report wastes 158 prep slots on
 collapsed habits (66.2% precision); an evidence bar cuts that to 31
 (88.1%). Retrospective audit, not coach feedback:
 [docs/coach-decision-sim.md](docs/coach-decision-sim.md).
+**Per-map prep briefs:** generated checklists for the 10 maps with eligible
+slices — prep-first act tendencies and collapsed-habit warnings per map,
+plus survival by train sample size (thin-sample <12 held only 36.0% vs
+84.1% at 30-79; stability proxy, not proof of opponent adaptation):
+[docs/prep-briefs.md](docs/prep-briefs.md) (`tools/prep_briefs.py`).
 **JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + one
 JetBrains Air cloud task (PR #1 merged); the external GPT reviewer is
 credited for proposing the multi-feature experiment, implemented and
@@ -348,7 +353,7 @@ tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    144 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim)
+tests/                    149 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

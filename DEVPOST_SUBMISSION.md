@@ -18,7 +18,7 @@
 > signals, stability trade-off stated); adopted GPT-proposed multi-feature
 > model (docs/feature-model.md: hierarchical team-conditional vs
 > league-conditional +2.251% relative log-loss, 95% CI [1.984%, 2.535%],
-> 136,546 holdout casts, caveats stated); coach decision simulation (docs/coach-decision-sim.md: naive prep wastes 158 slots at 66.2% precision, evidence bar 31 at 88.1%, retrospective audit not coach feedback); JetBrains evidence chain front-loaded in AI_SHOWCASE/JETBRAINS_AI; 144 tests; video v5 rendered
+> 136,546 holdout casts, caveats stated); coach decision simulation (docs/coach-decision-sim.md: naive prep wastes 158 slots at 66.2% precision, evidence bar 31 at 88.1%, retrospective audit not coach feedback); JetBrains evidence chain front-loaded in AI_SHOWCASE/JETBRAINS_AI; 149 tests; video v5 rendered
 > (docs/skyline-scout-demo-v5.mp4, 121s, do-not-act-first cut;
 > v4 narration superseded, do not upload v4), upload v5 and swap
 > the Devpost demo-video URL. The bullets below are the paste-ready
@@ -95,7 +95,7 @@ impressions.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 144 unit tests.
+  exports. 149 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
