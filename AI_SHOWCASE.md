@@ -57,15 +57,15 @@ principle — **no tactical claim without visible evidence**.
 7. **How AI review challenged our most flattering metric.** The pipeline then parsed
    the full starter corpus (817/817 series, 1,342,453 casts, 160
    teams, 13 maps), froze 1,260 tendencies across 126 slices
-   (61.8% held vs a 61.2% league baseline), graded them for action
+   (61.8% held vs a 61.1% league baseline), graded them for action
    (act 190), calibrated callout super-regions on 12 maps, and
    An adversarial multi-model review then attacked the headline:
    did an "act" grade identify something distinctive about an
    opponent, or merely confirm a league-wide habit? The baseline
-   decomposition answered it — 172 of 190 act habits are
+   decomposition answered it — 173 of 190 act habits are
    league-generic (now labelled default confirmations), only 4 are
-   different-zone signals (team zone 91.7% vs league zone 1.7% of
-   121 holdout casts, docs/act-cases.md), and 282 tendencies
+   different-zone signals (team zone 93.1% vs league zone 0.0% of
+   101 holdout casts, docs/act-cases.md), and 282 tendencies
    collapsed into do-not-act. Instead of burying that, we rebuilt
    the product narrative around it: deviations first, collapse
    warnings prominent, defaults demoted. The best use of AI here
@@ -81,7 +81,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (97 tests) runnable from the IDE.
+  unit-test suite (101 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and

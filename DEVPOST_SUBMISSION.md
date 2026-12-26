@@ -7,13 +7,13 @@
 > this is already applied): full corpus 817/817 valid series /
 > 1,342,453 utility casts / 160 teams / 13 maps; holdout on 126
 > slices, 1,260 tendencies (457 held / 282 collapsed / 521 untested,
-> 61.8% of tested held vs 61.2% league baseline); action grades
+> 61.8% of tested held vs 61.1% league baseline); action grades
 > act 190 / watch 267 / do-not-act 282 / no-evidence 521; callout
 > calibration on 12 maps (super-region, anchor-verified); Junie six
 > CLI tasks + one JetBrains Air cloud task (PR #1 merged, Air = Yes);
 > narrative rebuilt around baseline deviations / do-not-act; aggregate-derived replay-scrubbing
-> prototype on the live demo (labelled not a real round); act deep cases (docs/act-cases.md: 172/190 act habits are
-> league-generic, 4 different-zone cases 91.7% vs 1.7%); upload
+> prototype on the live demo (labelled not a real round); act deep cases (docs/act-cases.md: 173/190 act habits are
+> league-generic, 3 different-zone cases 93.1% vs 0.0%); upload
 > video v4 (docs/skyline-scout-demo-v4.mp4, 141s) and swap the
 > Devpost demo-video URL. The bullets below are the paste-ready
 > text.
@@ -37,15 +37,27 @@ already collapsed — so the veto-room call rests on evidence, not
 impressions.
 
 ## What it does
-- **Baseline-deviation audit (the headline):** 1,260 tendencies frozen
-  across 126 team×map slices and measured unchanged on unseen series
-  against a league baseline. Honest result: 61.8% held vs 61.2%
-  baseline — most habits are league meta. Of 190 act-grade tendencies,
-  172 are same-zone **default confirmations**, 14 have no baseline, and
-  only 4 point elsewhere (team zone 91.7% vs league zone 1.7% of
-  holdout casts — striking but small-sample, 121 casts, presented as
-  such). 282 tendencies collapsed and are graded **do not act**; 521
-  are **no evidence**, not quiet failures.
+- **Do-not-act audit (the headline):** the expensive scouting mistake
+  is prepping for a habit that already moved. We froze 1,260 tendencies
+  across 126 team×map slices and measured them unchanged on unseen
+  series: **282 collapsed** and are graded **do not act** — 158 of them
+  had looked strong in training (≥70% share), exactly what a naive
+  frequency report would build a game plan around; 521 are
+  **no evidence**, not quiet failures. Survivors are measured against
+  a league baseline (61.8% held vs 61.1% baseline — most habits are
+  league meta, supporting evidence rather than the pitch): of 190
+  act-grade tendencies, 173 are same-zone **default confirmations**,
+  14 have no baseline, and only 3 point elsewhere (team zone 93.1% vs
+  league zone 0.0% of holdout casts — striking but small-sample,
+  101 casts, presented as such).
+- **Callout-level binning rerun:** same frame with casts binned by
+  nearest callout anchor (300 anchors, 13 maps incl. Summit) instead
+  of the 3x3 sector grid. Finer bins surface more team-specific act
+  signals (7 different-callout vs 3 different-sector, 268 vs 101
+  holdout casts, 87.7% vs 1.5% league share) and widen the
+  team-vs-league cast-weighted gap (+3.2pp vs +1.2pp), at lower
+  stability (41.0% held vs 38.9% league; act 117 vs 190) — reported
+  side by side in docs/callout-binning.md, neither cherry-picked.
 - Utility placement heatmap over abstract map callouts, Operator setups
   plotted on top.
 - Tendency cards that always show their evidence: hits/sample, share,
@@ -65,7 +77,7 @@ impressions.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 97 unit tests.
+  exports. 101 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -115,14 +127,14 @@ impressions.
   >=8 series, 1,260 frozen tendencies): **457 held / 282 collapsed /
   521 untested; 61.8% of tested tendencies held**, collecting 65.6%
   of holdout casts — against a league baseline (other teams' modal
-  sector) of 61.2% / 64.4%, reported honestly: at sector granularity
+  sector) of 61.1% / 64.4%, reported honestly: at sector granularity
   most habits are league-wide meta, so every tendency carries an
   action grade (**act 190 / watch 267 / do-not-act 282 /
   no-evidence 521**) instead of a bare claim. Inside the 190
   act-grade tendencies, the league baseline picks the same zone for
-  172 and a different zone for only 4 (14 have no league baseline);
-  cast-weighted holdout share is 83.8% vs 82.1% overall and
-  91.7% vs 1.7% on the different-zone subset — most act habits are
+  173 and a different zone for only 3 (14 have no league baseline);
+  cast-weighted holdout share is 83.8% vs 82.4% overall and
+  93.1% vs 0.0% on the different-zone subset — most act habits are
   generic meta, the team-specific few are extreme, and every one is
   listed with coach actions and counterexamples in
   docs/act-cases.md.

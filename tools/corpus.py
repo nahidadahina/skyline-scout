@@ -202,7 +202,10 @@ def modal_tendencies(counts: Counter, top_n: int = 5) -> list[dict]:
             by_ability[ability][zone] += n
     out = []
     for ability, zones in by_ability.items():
-        zone, hits = zones.most_common(1)[0]
+        # Alphabetical tie-break, unified across corpus, conditional
+        # deviation and callout binning (deterministic).
+        zone, hits = sorted(zones.items(),
+                            key=lambda kv: (-kv[1], kv[0]))[0]
         sample = sum(zones.values())
         out.append({"ability": ability, "zone": zone, "hits": hits,
                     "sample": sample, "share": hits / sample,
@@ -486,7 +489,8 @@ def main() -> None:
             for (ability, zone), n in league_counts.items():
                 by_ab[ability][zone] += n
             for ability, zones in by_ab.items():
-                league_modal[ability] = zones.most_common(1)[0][0]
+                league_modal[ability] = sorted(
+                    zones.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
             rows = []
             for t in modal_tendencies(train_counts):
                 ability, zone = t["ability"], t["zone"]

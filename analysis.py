@@ -311,7 +311,9 @@ def zone_tendencies(events: list[Event], top_n: int = 5) -> list[dict]:
     tendencies = []
     for ability, group in by_ability.items():
         counts = Counter(e.zone for e in group)
-        zone, hits = counts.most_common(1)[0]
+        # Alphabetical tie-break (unified across tools).
+        zone, hits = sorted(counts.items(),
+                            key=lambda kv: (-kv[1], kv[0]))[0]
         low, high = wilson_interval(hits, len(group))
         zone_events = [e for e in group if e.zone == zone]
         tendencies.append({

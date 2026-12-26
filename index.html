@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skyline Scout">
 <meta property="og:title" content="Skyline Scout — spot what breaks from league meta, and know when not to act">
-<meta property="og:description" content="Most opponent habits are league meta (61.8% held vs 61.2% league baseline). Skyline Scout audits 1,260 tendencies on unseen series, flags 282 collapses as do-not-act, and surfaces the few different-zone signals — with sample sizes.">
+<meta property="og:description" content="Most opponent habits are league meta (61.8% held vs 61.1% league baseline). Skyline Scout audits 1,260 tendencies on unseen series, flags 282 collapses as do-not-act, and surfaces the few different-zone signals — with sample sizes.">
 <meta property="og:url" content="https://nahidadahina.github.io/skyline-scout/">
 <meta property="og:image" content="https://nahidadahina.github.io/skyline-scout/docs/grid-heatmap.svg">
 <meta property="og:image:alt" content="3x3 sector heatmap of Sentinels utility cast positions on Lotus; Sector B1 hottest with 371 casts">
@@ -32,17 +32,20 @@
   </div>
   <p class="badge">Static live demo · real GRID aggregates · no backend, no raw data</p>
 
-  <p class="conclusion">Skyline Scout compares a team's utility habits against <strong>league defaults</strong>,
-  tests them on series it has never seen, and flags the tendencies that should stay out of the game plan.
-  Most habits are league meta — <strong>61.8% held vs a 61.2% league baseline</strong> — so we lead with
-  deviations and collapse warnings, not frequent patterns.</p>
+  <p class="conclusion"><strong>The expensive scouting mistake is prepping for a habit that already moved.</strong>
+  Skyline Scout froze 1,260 tendencies and tested them on series it had never seen:
+  <strong>282 collapsed</strong> — and 158 of those had looked strong in training (≥70% share),
+  exactly the patterns a naive report would build a game plan around. We grade those
+  <strong>do not act</strong> and keep them out of the brief. The extreme different-zone signals
+  that survive are few and labelled small-sample; everything else is measured against a
+  league baseline (61.8% held vs 61.1% — most habits are league meta, stated plainly).</p>
 
   <ul class="big-numbers" aria-label="Headline numbers">
     <li class="big warn"><span class="num">282</span>
-      <span class="cap">tendencies collapsed on unseen series<br><strong>do not act</strong> — kept out of the brief</span></li>
-    <li class="big"><span class="num">4</span>
-      <span class="cap">different-zone signals vs league baseline<br>small sample: 121 holdout casts · 91.7% vs 1.7%</span></li>
-    <li class="big"><span class="num">172</span>
+      <span class="cap">tendencies collapsed on unseen series<br><strong>do not act</strong> — 158 looked strong (≥70%) in training</span></li>
+    <li class="big"><span class="num">7</span>
+      <span class="cap">different-callout act signals vs league baseline<br>268 holdout casts · 87.7% vs 1.5% (sector grid: only 3)</span></li>
+    <li class="big"><span class="num">173</span>
       <span class="cap">same-zone act habits = default confirmations<br>generic prep already covers them</span></li>
     <li class="big"><span class="num">817/817</span>
       <span class="cap">GRID series audited · 1,342,453 casts<br>1,260 tendencies frozen, tested unseen</span></li>
@@ -118,7 +121,7 @@
     <strong>1,260 tendencies — 457 held · 282 collapsed · 521 untested</strong>; of 739 with holdout casts,
     <strong>61.8% held</strong> at ≥50% on unseen series, collecting <strong>65.6%</strong> of holdout casts
     (cast-weighted). Baselines, honestly: uniform-sector guessing collects 11.1%, but the modal sector of
-    <em>other</em> teams on the same map/side/ability (league baseline) already holds 61.2% and collects
+    <em>other</em> teams on the same map/side/ability (league baseline) already holds 61.1% and collects
     64.4% — at 3×3 sector granularity most habits are league-wide meta, and team-specific scouting adds a
     small edge on top. That is exactly why tendencies are graded for action:
     <strong>act 190</strong> (held, ≥20 holdout casts, CI low ≥50%) · <strong>watch 267</strong> ·
@@ -130,11 +133,11 @@
     <h2 id="act-cases-h">Where this opponent differs <span class="hint">different-zone signals, default confirmations, and what not to act on</span></h2>
     <p class="meta">Of the <strong>190 act-grade tendencies</strong> (held on holdout, ≥20 holdout casts,
     Wilson CI low ≥50%), the league baseline — modal cast sector of <em>other</em> teams on the same
-    map/side/ability — picks the <strong>same zone for 172</strong>, a <strong>different zone for only 4</strong>,
+    map/side/ability — picks the <strong>same zone for 173</strong>, a <strong>different zone for only 3</strong>,
     and does not exist for 14. Cast-weighted holdout share, team zone vs league zone:
-    all act with league data <strong>83.8% vs 82.1%</strong> (176 tendencies, 6,663 casts);
-    the different-zone subset <strong>91.7% vs 1.7%</strong> (4 tendencies, 121 casts).
-    Honest read: the 172 same-zone act habits are <strong>default confirmations</strong> — generic prep already covers them;
+    all act with league data <strong>83.8% vs 82.4%</strong> (176 tendencies, 6,663 casts);
+    the different-zone subset <strong>93.1% vs 0.0%</strong> (3 tendencies, 101 casts).
+    Honest read: the 173 same-zone act habits are <strong>default confirmations</strong> — generic prep already covers them;
     the few different-zone signals are extreme but small-sample. Every different-zone case in the corpus:</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Team · map · side</th><th>Ability from sector</th><th>Train → holdout</th><th>League zone share</th></tr></thead>
@@ -142,9 +145,16 @@
         <tr><td>FlyQuest Red · Haven · defense</td><td>toxic-screen · Sector B2</td><td>23/24 (95.8%) → 49/52 (94.2%, CI 84–98%)</td><td>A2 · 0/52 (0%)</td></tr>
         <tr><td>Evil Geniuses · Lotus · defense</td><td>poison-cloud · Sector B1 (C super-region)</td><td>71/72 (98.6%) → 23/26 (88.5%, CI 71–96%)</td><td>B2 · 0/26 (0%)</td></tr>
         <tr><td>G2 Esports · Split · defense</td><td>toxic-screen · Sector B1</td><td>54/54 (100%) → 22/23 (95.7%, CI 79–99%)</td><td>B2 · 0/23 (0%)</td></tr>
-        <tr><td>Wadadaa · Sunset · defense</td><td>shear · Sector B1</td><td>26/28 (92.9%) → 17/20 (85.0%, CI 64–95%)</td><td>C2 · 2/20 (10%)</td></tr>
       </tbody>
     </table></div>
+    <p class="meta"><strong>Callout-level binning rerun:</strong> same frame, casts binned by nearest
+    callout anchor (300 anchors, 13 maps incl. Summit) instead of the 3×3 sector grid. Finer bins surface
+    more team-specific act signals — <strong>7 different-callout vs 3 different-sector</strong>
+    (268 vs 101 holdout casts, 87.7% vs 1.5% league share; super-region binning: 8) — and the
+    team-vs-league cast-weighted gap widens (+3.2pp vs +1.2pp), but stability drops
+    (41.0% held vs 38.9% league; act 117 vs 190). Callout bins sharpen <em>where</em> a habit differs;
+    sector bins better judge <em>whether</em> it survives:
+    <a href="docs/callout-binning.md">docs/callout-binning.md</a>.</p>
     <p class="meta"><strong>Conditional deviation check:</strong> four predeclared condition families
     (round phase, score state, half, pistol cycle) tested in the same frame — half (+2.97pp) and
     score state (+2.01pp) widen the team-vs-league gap with CIs excluding 0; round phase and pistol

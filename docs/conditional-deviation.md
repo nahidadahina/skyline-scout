@@ -85,7 +85,7 @@ Different-zone subset (conditional team zone != league zone): 51 units, 1,063 ca
 
 ## Replication check and limitations
 
-Unconditional freeze replicated inside this pipeline: 1260 tendencies (457 held / 282 collapsed / 521 untested); act grade 190 with league same-zone 173, different-zone 3, unknown 14 (compare docs/CORPUS.md; rare exact-tie league zones can differ by tie-break rule).
+Unconditional freeze replicated inside this pipeline: 1260 tendencies (457 held / 282 collapsed / 521 untested); act grade 190 with league same-zone 173, different-zone 3, unknown 14 (matches docs/CORPUS.md after the alphabetical tie-break was unified across tools).
 
 - League baseline = faced opponents in the slice's train series (corpus definition), not every team in the league; conditioning shrinks that sample further, which the eligibility thresholds and coverage numbers make visible.
 - Positions are cast positions, not landing spots; zones are the neutral 3x3 sector grid. Score state is at round start, not at cast time within the round. Overtime rounds count as 'rest' in pistol_cycle and swap sides each round.

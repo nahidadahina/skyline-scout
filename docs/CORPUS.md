@@ -13,7 +13,7 @@ Every team x map slice with >= 8 series (126 slices of 1094 team x map combinati
 ### Is that better than guessing? Baselines
 
 - Cast-weighted holdout share of the frozen zone: **65.6%** of holdout casts landed in the zone picked on train data. Uniform-sector guessing would collect 11.1%; a zone picked at random from the train distribution would collect ~68.5% (train-distribution Herfindahl). Uniform is a floor, not a peer: map geometry makes sectors nonuniform.
-- League baseline: the modal sector of all OTHER teams on the same map/side/ability (train period) would have held 61.2% of tendencies with other-team casts and collected 64.4% of holdout casts; it picks the same zone as team-specific scouting 67.4% of the time for those tendencies.
+- League baseline: the modal sector of all OTHER teams on the same map/side/ability (train period) would have held 61.1% of tendencies with other-team casts and collected 64.4% of holdout casts; it picks the same zone as team-specific scouting 67.7% of the time for those tendencies.
 - Predicting each tendency's holdout share by its train share has mean absolute error **0.296**; predicting the uniform 11.1% for everything has MAE 0.466. Mean train share 78.7% -> mean holdout share 54.0%.
 - If no habit ever drifted (true share = train share), sampling noise alone would still produce a held rate of ~92.2%; the observed held rate is 61.8%.
 
@@ -26,7 +26,7 @@ Every team x map slice with >= 8 series (126 slices of 1094 team x map combinati
 
 ### Inside the act grade: team-specific or generic?
 
-Of the 190 act tendencies, the league baseline (modal sector of other teams, same map/side/ability) picks the **same zone for 172** and a **different zone for 4** (14 have no league casts). Cast-weighted holdout share, team zone vs league zone on the same tendencies: all act with league data **83.8% vs 82.1%** (6,663 holdout casts); different-zone subset **91.7% vs 1.7%** (4 tendencies, 121 holdout casts). Same-zone act tendencies confirm a generic league pattern; different-zone ones are where team-specific scouting earns its keep. Deep cases with coach actions: [act-cases.md](act-cases.md); full ranking in the JSON (`act_analysis.ranked_team_specific_cases`, scored by share difference x holdout sample).
+Of the 190 act tendencies, the league baseline (modal sector of other teams, same map/side/ability) picks the **same zone for 173** and a **different zone for 3** (14 have no league casts). Cast-weighted holdout share, team zone vs league zone on the same tendencies: all act with league data **83.8% vs 82.4%** (6,663 holdout casts); different-zone subset **93.1% vs 0.0%** (3 tendencies, 101 holdout casts). Same-zone act tendencies confirm a generic league pattern; different-zone ones are where team-specific scouting earns its keep. Deep cases with coach actions: [act-cases.md](act-cases.md); full ranking in the JSON (`act_analysis.ranked_team_specific_cases`, scored by share difference x holdout sample).
 
 Per-slice tendencies, verdicts, grades and per-tendency league fields: [grid-corpus-summary.json](grid-corpus-summary.json). Headline slices with full per-series tables: [VALIDATION-EXPANDED.md](VALIDATION-EXPANDED.md).
 

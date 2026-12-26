@@ -1,6 +1,6 @@
 # Act-grade deep cases — where team-specific scouting beats the league pattern
 
-Of **190 act-grade tendencies** in the corpus (held on holdout, >=20 holdout casts, Wilson CI low >= 50%), the league baseline — modal cast sector of other teams on the same map/side/ability over the slice's train series — picks the **same zone for 172**, a **different zone for only 4**, and does not exist for **14** (no other-team casts in the train series). Cast-weighted holdout share, team zone vs league zone on the same tendencies: all act with league data **83.8% vs 82.1%** (176 tendencies, 6,663 holdout casts); different-zone subset **91.7% vs 1.7%** (4 tendencies, 121 holdout casts).
+Of **190 act-grade tendencies** in the corpus (held on holdout, >=20 holdout casts, Wilson CI low >= 50%), the league baseline — modal cast sector of other teams on the same map/side/ability over the slice's train series — picks the **same zone for 173**, a **different zone for only 3**, and does not exist for **14** (no other-team casts in the train series). Cast-weighted holdout share, team zone vs league zone on the same tendencies: all act with league data **83.8% vs 82.4%** (176 tendencies, 6,663 holdout casts); different-zone subset **93.1% vs 0.0%** (3 tendencies, 101 holdout casts).
 
 The honest headline is double-edged: most act-grade habits are generic league patterns a coach could prep without team-specific scouting — and the few that are not are extreme (league zone collects almost nothing). This page lists **every** different-zone act case in the corpus, ranked by score = (team holdout share - league holdout share) x holdout sample, plus three act cases with no league baseline at all, and three counterexamples. Machine-readable version: [act-cases.json](act-cases.json); full ranking and per-tendency league fields: [grid-corpus-summary.json](grid-corpus-summary.json); method: [CORPUS.md](CORPUS.md).
 
@@ -29,14 +29,6 @@ The honest headline is double-edged: most act-grade habits are generic league pa
 - Callout annotation: Sector B1 on Split is mixed/empty in the calibration map (label_confidence=low); no single super-region label is claimed — brief the sector only.
 - Coach action: Brief the Split attack for a Viper wall cast from Sector B1, not the league-typical Sector B2: prepare wall-timing plays (bait, wait out, or hit before the wall is up) aimed at a B1 setup, and check B1 when clearing for the Viper. Neither sector has a single callout super-region, so keep the brief at sector level until VOD pins the wall line.
 - Caveat: Toxic Screen's cast sector is where Viper stood, not where the wall runs. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location.
-
-### 4. Wadadaa — Sunset defense, shear from Sector B1 (no single super-region label) [act_different_zone]
-
-- Slice: 9 series (6 train / 3 holdout). Train 26/28 = 92.9% -> holdout 17/20 = 85.0% (Wilson CI 64.0%-94.8%), grade **act**.
-- League comparison: league zone Sector C2, league holdout 2/20 = 10.0%; difference +0.750, score 15.
-- Callout annotation: Sector B1 on Sunset is mixed/empty in the calibration map (label_confidence=low); no single super-region label is claimed — brief the sector only.
-- Coach action: Expect the defensive Shear to be cast from Sector B1 rather than the league-typical Sector C2: probe B1-side approaches with utility before committing bodies through them, and do not spend the same clearing utility on C2 that a generic Sunset prep would. Verify the exact Shear placement on VOD; neither sector carries a single super-region label.
-- Caveat: Shear's cast sector shows where it was deployed from; the trigger line's exact position needs VOD. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location.
 
 ## Act cases with no league baseline (generic prep says nothing)
 

@@ -66,7 +66,7 @@ submission under their own accounts. AI output was accepted only
 after tests and numeric checks passed.
 
 ## Verified Result
-- Unit tests: 97 tests, all passing (76 after Junie round 6, 81 after the Air task, +16 conditional-deviation tests)
+- Unit tests: 101 tests, all passing (76 after Junie round 6, 81 after the Air task, +16 conditional-deviation tests)
   (52 after rounds 3-5, 23 after round 2)
   (`python3 -m unittest discover -s tests`); the inspection report in
   `docs/inspection/inspection-report.md` predates that round.
@@ -148,7 +148,7 @@ Verification independent of Junie: full suite re-run after each round
 (36 → 43 → 52 passing); corpus extraction verified to reproduce all 26
 committed slice aggregates exactly (`tools/corpus.py --check-slices`,
 26/26) before the full 817-series run; headline corpus numbers
-(1,342,453 casts, 457/282/521 verdicts, 61.8% held vs 61.2% league
+(1,342,453 casts, 457/282/521 verdicts, 61.8% held vs 61.1% league
 baseline) read back from `docs/grid-corpus-summary.json`. JetBrains Air
 Air followed later; see below.
 

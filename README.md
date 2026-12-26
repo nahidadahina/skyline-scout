@@ -2,17 +2,19 @@
 
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VAL/GC).
 
-Skyline Scout is a VALORANT scouting tool that asks a harder question
-than "what does this opponent do often?": **what do they do differently
-from the league — and does it survive series the tool has never seen?**
-Across the full GRID starter corpus (817/817 series, 1,342,453 utility
-casts), we froze 1,260 tendencies and tested them on unseen series:
-457 held, **282 collapsed (do not act)**, 521 had no holdout evidence.
-Most habits turned out to be league meta — **61.8% held versus a 61.2%
-league baseline** — so Skyline Scout leads with baseline deviations
-(only 4 different-zone signals, 121 holdout casts, 91.7% vs 1.7%),
-labels the 172 same-zone act habits as **default confirmations**, and
-tells coaches when not to act. Zero dependencies, Python standard
+Skyline Scout is a VALORANT scouting tool built around the expensive
+mistake: **prepping for a habit that already moved.** Across the full
+GRID starter corpus (817/817 series, 1,342,453 utility casts), we froze
+1,260 tendencies and tested them on unseen series: 457 held,
+**282 collapsed (do not act)** — and 158 of the collapsed had looked
+strong in training (≥70% share, median 75%), exactly what a naive
+frequency report would build a game plan around. Skyline Scout grades
+those do-not-act and keeps them out of the brief. What survives is
+measured against a league baseline: most habits are league meta
+(**61.8% held versus a 61.1% league baseline**, supporting evidence,
+not the headline), same-zone act habits are labelled **default
+confirmations**, and the few extreme different-zone signals are
+presented with their small samples attached. Zero dependencies, Python standard
 library. Example habit, for scale: Sentinels cast defensive
 poison-cloud from one sector in 119/136 events (88%) on Lotus, and it
 survived unseen series (84% → 95%; [docs/VALIDATION.md](docs/VALIDATION.md)).
@@ -171,12 +173,23 @@ slice with ≥8 series (**126 slices, 1,260 frozen tendencies: 457 held /
 282 collapsed / 521 untested**; 61.8% of the 739 tested tendencies held
 at ≥50% on unseen series, collecting 65.6% of holdout casts). Baselines
 are reported next to the headline, including a league baseline (modal
-sector of other teams, same map/side/ability: 61.2% held, 64.4% of
+sector of other teams, same map/side/ability: 61.1% held, 64.4% of
 casts) — at sector granularity most habits are league-wide meta, so
 tendencies carry action grades (**act 190 / watch 267 / do-not-act 282 /
 no-evidence 521**) instead of bare claims:
 [docs/CORPUS.md](docs/CORPUS.md) and [docs/act-cases.md](docs/act-cases.md),
 [docs/grid-corpus-summary.json](docs/grid-corpus-summary.json).
+
+**Callout-level binning rerun.** Same frame, finer bins: nearest
+callout anchor (300 anchors, 13 maps incl. Summit) instead of the 3x3
+sector grid. Finer resolution does surface more team-specific act
+signals (**7 different-callout vs 3 different-sector**, 268 vs 101
+holdout casts, 87.7% vs 1.5% league share; super-region binning: 8),
+and the team-vs-league cast-weighted gap widens (+3.2pp vs +1.2pp) —
+but stability drops (41.0% held vs 38.9% league, act 117 vs 190), so
+callout bins sharpen *where* a habit differs while sector bins better
+judge *whether* it survives. Both reported, neither cherry-picked:
+[docs/callout-binning.md](docs/callout-binning.md).
 
 **Expanded coverage: 26 team×map slices.** The unchanged pipeline
 now runs on 26 slices (209 unique series, 111,406 slice-event records summed across slices,
@@ -297,7 +310,7 @@ tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    97 unit tests (analysis, corpus, tools, docs, replay, conditional)
+tests/                    101 unit tests (analysis, corpus, tools, docs, replay, conditional)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

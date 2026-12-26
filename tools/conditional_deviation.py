@@ -49,8 +49,7 @@ all four families are reported, including negative results):
   family-level gains carry CIs, and with four families a marginal
   95% CI should be read cautiously (no cherry-picking: all reported).
 - Modal-zone ties break alphabetically by sector name (deterministic;
-  the corpus used insertion order, so exact-tie league zones can
-  differ from the corpus on rare ties).
+  unified across corpus, conditional-deviation and callout-binning).
 
 Licence: same rules as tools/corpus.py — raw/derived event data stays
 outside the repo; only aggregate counters, shares and verdicts are
@@ -750,8 +749,8 @@ def write_markdown(report: dict) -> str:
         f"{act['act_total']} with league same-zone "
         f"{act['league_same_zone']}, different-zone "
         f"{act['league_different_zone']}, unknown "
-        f"{act['league_unknown']} (compare docs/CORPUS.md; rare "
-        "exact-tie league zones can differ by tie-break rule).",
+        f"{act['league_unknown']} (matches docs/CORPUS.md after the "
+        "alphabetical tie-break was unified across tools).",
         "",
         "- League baseline = faced opponents in the slice's train "
         "series (corpus definition), not every team in the league; "

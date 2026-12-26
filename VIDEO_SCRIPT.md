@@ -110,3 +110,51 @@ Narration (verbatim, numbers spelled as spoken):
 > run it offline, zero dependencies, import strict CSV, export the
 > coach brief. Skyline Scout. Scout smarter. Draft sharper. And
 > never plan around a habit that already moved.
+
+## Demo video v5 script (do-not-act first; supersedes v4 narration)
+
+v4 narration check: no false numbers for its date, but it now
+contradicts the rebuilt narrative in three places — it leads with
+61.8% vs league before the do-not-act grade, says Junie five rounds /
+52 tests (now six CLI rounds + one Air cloud task, 101 tests), and
+predates callout-level binning. Do not upload v4 as-is if v5 can be
+rendered; v5 script below (~340 words, ~150 WPM, < 3:00). Render
+pipeline from v4 was not in the repo; render with the same
+slides/cursor/subtitle/music treatment and AI disclosure.
+
+Beats: hook (expensive mistake) → 282 collapsed, 158 looked strong →
+full corpus 817/817, 1.34M casts → tendency cards/evidence bar →
+callout binning 7 vs 3, stability trade-off stated → league baseline
+61.8 vs 61.1 as supporting evidence → action grades → Junie six
+rounds + Air PR → live demo → close.
+
+Narration (verbatim, numbers spelled as spoken):
+
+> The expensive scouting mistake is prepping for a habit that already
+> moved. Skyline Scout froze one thousand two hundred sixty opponent
+> tendencies, then tested them on series it had never seen. Two
+> hundred eighty-two collapsed. And one hundred fifty-eight of those
+> had looked strong in training, at least seventy percent share:
+> exactly what a naive frequency report would build a game plan
+> around. We grade those do not act, and keep them out of the brief.
+> The audit runs on the full GRID starter corpus: all eight hundred
+> seventeen valid series, one point three four million utility casts,
+> one hundred sixty teams, thirteen maps. Every tendency card quotes
+> hits, sample, share, set time, and a ninety-five percent interval.
+> Anti-strat calls fire only past an evidence bar. Then we reran the
+> whole audit at callout resolution, nearest real callout instead of
+> a coarse sector grid. Finer bins found seven team-specific act
+> signals, against three at sector level, on two hundred sixty-eight
+> holdout casts. But stability dropped, and we say so: forty-one
+> percent held, against a thirty-eight point nine league baseline.
+> Callout bins sharpen where a habit differs. Sector bins judge
+> whether it survives. At sector level, sixty-one point eight percent
+> held, against sixty-one point one for the league baseline. Most
+> habits are league meta. That is supporting evidence, not the
+> pitch. So every tendency earns a grade. Act. Watch. Do not act. Or
+> no evidence, no guess. JetBrains Junie ran six real rounds on this
+> repo, plus one Air cloud task merged as a pull request. One
+> hundred one tests, all passing. Try it live at nahidadahina dot
+> github dot io slash skyline dash scout. Skyline Scout. Scout
+> smarter. Draft sharper. And never plan around a habit that already
+> moved.
