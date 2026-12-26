@@ -57,6 +57,28 @@ MAP_ZONES: dict[str, list[dict]] = {
 }
 
 
+def zones_for(map_name: str) -> list[dict]:
+    """Named zones for a map.
+
+    Bundled abstract maps use hand-drawn callouts. Any other map (e.g.
+    a real GRID map such as Lotus) falls back to a neutral 3x3 sector
+    grid (columns A-C, rows 1-3) over normalised coordinates, so real
+    telemetry gets honest sector tendencies instead of invented
+    callouts we have not calibrated.
+    """
+    if map_name in MAP_ZONES:
+        return MAP_ZONES[map_name]
+    zones = []
+    for row in range(3):
+        for col in range(3):
+            zones.append({
+                "name": f"Sector {'ABC'[col]}{row + 1}",
+                "x": round(col * 100 / 3, 2), "y": round(row * 100 / 3, 2),
+                "w": round(100 / 3, 2), "h": round(100 / 3, 2),
+            })
+    return zones
+
+
 @dataclass
 class Event:
     """One observed utility placement or Operator setup."""
@@ -78,7 +100,7 @@ class Event:
     @property
     def zone(self) -> str:
         """Return the named zone containing this event, or 'Open Ground'."""
-        for zone in MAP_ZONES.get(self.map_name, []):
+        for zone in zones_for(self.map_name):
             if (zone["x"] <= self.x <= zone["x"] + zone["w"]
                     and zone["y"] <= self.y <= zone["y"] + zone["h"]):
                 return zone["name"]
@@ -363,6 +385,91 @@ def self_scout(tendencies: list[dict], profile: dict) -> list[str]:
     return risks
 
 
+def _confidence_label(tendency: dict) -> str:
+    """Plain-language confidence from sample size and CI width."""
+    width = tendency["ci_high"] - tendency["ci_low"]
+    if tendency["sample"] >= 50 and width <= 0.25:
+        return "high"
+    if tendency["sample"] >= 12 and width <= 0.40:
+        return "medium"
+    return "low"
+
+
+def tactical_brief_card(tendencies: list[dict], profile: dict,
+                        mode: str = "opponent") -> dict:
+    """One-screen coach decision card: top tendencies -> actions.
+
+    Rule-based only (no model): each of the top three tendencies gets a
+    concrete adjustment, its evidence and confidence, and a low-sample
+    warning when the numbers are thin. Self-scout weaknesses are always
+    included so a coach sees both sides of the same evidence.
+    """
+    top = []
+    warnings: list[str] = []
+    # Rank decision-ready habits first: a thin-sample 80% must not
+    # outrank a high-sample tendency that clears the evidence bar.
+    ranked = sorted(
+        tendencies,
+        key=lambda t: (t["share"] >= 0.45 and t["sample"] >= 12,
+                       t["share"], t["sample"]),
+        reverse=True)
+    for t in ranked[:3]:
+        confidence = _confidence_label(t)
+        warning = ""
+        if t["sample"] < 30:
+            warning = (f"Low sample ({t['sample']} events): treat as a "
+                       "hypothesis, scout more rounds before committing.")
+            warnings.append(f"{t['ability']} in {t['zone']}: {warning}")
+        elif t["ci_high"] - t["ci_low"] > 0.30:
+            warning = "Wide confidence interval: share is imprecise."
+            warnings.append(f"{t['ability']} in {t['zone']}: {warning}")
+        if mode == "self":
+            action = (f"Vary the {t['ability']} setup away from {t['zone']} "
+                      f"and shift timing from ~t+{t['avg_time_s']:.0f}s; "
+                      "practise a second setup.")
+        else:
+            action = (f"Pre-clear {t['zone']} with recon/flash around "
+                      f"t+{t['avg_time_s']:.0f}s before committing.")
+        top.append({
+            "ability": t["ability"],
+            "zone": t["zone"],
+            "hits": t["hits"],
+            "sample": t["sample"],
+            "hit_rounds": t.get("hit_rounds", t["hits"]),
+            "share": t["share"],
+            "ci_low": t["ci_low"],
+            "ci_high": t["ci_high"],
+            "confidence": confidence,
+            "action": action,
+            "warning": warning,
+        })
+    adjustments = [item["action"] for item in top
+                   if item["share"] >= 0.45 and item["sample"] >= 12]
+    if profile.get("sample", 0) >= 10 and profile.get("top_zones"):
+        zone = profile["top_zones"][0]
+        if mode == "self":
+            adjustments.append(
+                f"Rotate our Operator opening angle away from "
+                f"{zone['zone']} ({zone['share']:.0%}) and mix late setups; "
+                f"early peek is {profile['early_share']:.0%}.")
+        else:
+            adjustments.append(
+                f"Default with utility first into {zone['zone']}: Operator "
+                f"holds it in {zone['share']:.0%} of rounds, early peek "
+                f"{profile['early_share']:.0%} ({profile['style']}).")
+    if not adjustments:
+        adjustments.append(
+            "No adjustment clears the evidence bar yet "
+            "(>=45% share over >=12 events); keep scouting.")
+    return {
+        "mode": mode,
+        "top_tendencies": top,
+        "adjustments": adjustments,
+        "warnings": warnings,
+        "self_scout_weaknesses": self_scout(tendencies, profile),
+    }
+
+
 def analyze(events: list[Event], team: str = "", map_name: str = "",
             side: str = "", player: str = "", mode: str = "opponent") -> dict:
     """Full coach report for one filter selection, JSON-serialisable.
@@ -388,7 +495,7 @@ def analyze(events: list[Event], team: str = "", map_name: str = "",
             "utility_events": len(utility),
             "operator_events": profile.get("sample", 0),
         },
-        "zones": MAP_ZONES.get(map_name, []),
+        "zones": zones_for(map_name),
         "heatmap": heatmap_grid(utility),
         "operator_points": [{"x": e.x, "y": e.y, "zone": e.zone,
                              "time_s": e.round_time_s}
@@ -399,6 +506,7 @@ def analyze(events: list[Event], team: str = "", map_name: str = "",
         "has_player_identity": any(e.player for e in selected),
         "anti_strat": (self_scout(tendencies, profile) if mode == "self"
                        else anti_strat(tendencies, profile)),
+        "brief_card": tactical_brief_card(tendencies, profile, mode=mode),
         "methodology_note": (
             "Shares are event-based (hits/sample events); distinct-round "
             "counts are shown alongside. Wilson 95% CI; recommendations "

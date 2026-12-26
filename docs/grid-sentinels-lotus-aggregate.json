@@ -1,0 +1,642 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Sentinels",
+  "map": "Lotus",
+  "side": "",
+  "series": [
+    "2748757",
+    "2748765",
+    "2775960",
+    "2775974",
+    "2775991",
+    "2808412",
+    "2808414",
+    "2808423",
+    "2819681",
+    "2819690",
+    "2819696",
+    "2819703",
+    "2843062",
+    "2843070"
+  ],
+  "evidence": {
+    "events": 5182,
+    "rounds": 292,
+    "matches": 14,
+    "utility_events": 5168,
+    "operator_events": 14
+  },
+  "tendencies": [
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector C2",
+      "hits": 9,
+      "sample": 13,
+      "hit_rounds": 9,
+      "sample_rounds": 13,
+      "players": [
+        "Zellsis",
+        "johnqt"
+      ],
+      "share": 0.692,
+      "ci_low": 0.424,
+      "ci_high": 0.873,
+      "round_win_rate": 0.444,
+      "avg_time_s": 65.6
+    },
+    {
+      "ability": "poison-cloud",
+      "zone": "Sector B1",
+      "hits": 140,
+      "sample": 225,
+      "hit_rounds": 136,
+      "sample_rounds": 220,
+      "players": [
+        "Zellsis",
+        "johnqt"
+      ],
+      "share": 0.622,
+      "ci_low": 0.557,
+      "ci_high": 0.683,
+      "round_win_rate": 0.664,
+      "avg_time_s": 7.5
+    },
+    {
+      "ability": "razorvine",
+      "zone": "Sector B1",
+      "hits": 231,
+      "sample": 414,
+      "hit_rounds": 138,
+      "sample_rounds": 210,
+      "players": [
+        "Zellsis"
+      ],
+      "share": 0.558,
+      "ci_low": 0.51,
+      "ci_high": 0.605,
+      "round_win_rate": 0.667,
+      "avg_time_s": 11.4
+    },
+    {
+      "ability": "fast-lane",
+      "zone": "Sector A3",
+      "hits": 6,
+      "sample": 11,
+      "hit_rounds": 6,
+      "sample_rounds": 11,
+      "players": [
+        "zekken"
+      ],
+      "share": 0.545,
+      "ci_low": 0.28,
+      "ci_high": 0.787,
+      "round_win_rate": 0.333,
+      "avg_time_s": 0.4
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector B2",
+      "hits": 145,
+      "sample": 268,
+      "hit_rounds": 145,
+      "sample_rounds": 268,
+      "players": [
+        "Zellsis",
+        "johnqt"
+      ],
+      "share": 0.541,
+      "ci_low": 0.481,
+      "ci_high": 0.6,
+      "round_win_rate": 0.621,
+      "avg_time_s": 0.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 14,
+    "timing_buckets": {
+      "0-20s": 4,
+      "20-40s": 4,
+      "40-70s": 4,
+      "70s+": 2
+    },
+    "early_share": 0.286,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector B1",
+        "count": 8,
+        "share": 0.571
+      },
+      {
+        "zone": "Sector B2",
+        "count": 2,
+        "share": 0.143
+      },
+      {
+        "zone": "Sector A3",
+        "count": 2,
+        "share": 0.143
+      },
+      {
+        "zone": "Sector A2",
+        "count": 2,
+        "share": 0.143
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.929
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 7,
+      "timing_buckets": {
+        "0-20s": 1,
+        "20-40s": 4,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.143,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 5,
+          "share": 0.714
+        },
+        {
+          "zone": "Sector A3",
+          "count": 2,
+          "share": 0.286
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "Zellsis",
+      "team": "Sentinels",
+      "role": "unknown"
+    },
+    {
+      "sample": 5,
+      "timing_buckets": {
+        "0-20s": 3,
+        "20-40s": 0,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.6,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 3,
+          "share": 0.6
+        },
+        {
+          "zone": "Sector A2",
+          "count": 2,
+          "share": 0.4
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.8,
+      "player": "zekken",
+      "team": "Sentinels",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "bang",
+      "team": "Sentinels",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "viper's-pit",
+        "zone": "Sector C2",
+        "hits": 9,
+        "sample": 13,
+        "hit_rounds": 9,
+        "share": 0.692,
+        "ci_low": 0.424,
+        "ci_high": 0.873,
+        "confidence": "low",
+        "action": "Pre-clear Sector C2 with recon/flash around t+66s before committing.",
+        "warning": "Low sample (13 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "poison-cloud",
+        "zone": "Sector B1",
+        "hits": 140,
+        "sample": 225,
+        "hit_rounds": 136,
+        "share": 0.622,
+        "ci_low": 0.557,
+        "ci_high": 0.683,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+8s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "razorvine",
+        "zone": "Sector B1",
+        "hits": 231,
+        "sample": 414,
+        "hit_rounds": 138,
+        "share": 0.558,
+        "ci_low": 0.51,
+        "ci_high": 0.605,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+11s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector C2 with recon/flash around t+66s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+8s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+11s before committing.",
+      "Default with utility first into Sector B1: Operator holds it in 57% of rounds, early peek 29% (mixed timing)."
+    ],
+    "warnings": [
+      "viper's-pit in Sector C2: Low sample (13 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our viper's-pit sits in Sector C2 in 9/13 events (69%, 95% CI 42%-87%). An opponent who scouted us will pre-clear Sector C2 around t+66s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our poison-cloud sits in Sector B1 in 140/225 events (62%, 95% CI 56%-68%). An opponent who scouted us will pre-clear Sector B1 around t+8s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our razorvine sits in Sector B1 in 231/414 events (56%, 95% CI 51%-60%). An opponent who scouted us will pre-clear Sector B1 around t+11s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector B2 in 145/268 events (54%, 95% CI 48%-60%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Operator tell: our unknown holds Sector B1 in 57% of Operator rounds, early peek 29% (mixed timing). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts.",
+  "defense": {
+    "evidence": {
+      "events": 2855,
+      "rounds": 157,
+      "matches": 14,
+      "utility_events": 2845,
+      "operator_events": 10
+    },
+    "tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector B2",
+        "hits": 145,
+        "sample": 145,
+        "hit_rounds": 145,
+        "sample_rounds": 145,
+        "players": [
+          "Zellsis",
+          "johnqt"
+        ],
+        "share": 1.0,
+        "ci_low": 0.974,
+        "ci_high": 1.0,
+        "round_win_rate": 0.621,
+        "avg_time_s": 0.0
+      },
+      {
+        "ability": "poison-cloud",
+        "zone": "Sector B1",
+        "hits": 119,
+        "sample": 136,
+        "hit_rounds": 115,
+        "sample_rounds": 131,
+        "players": [
+          "Zellsis",
+          "johnqt"
+        ],
+        "share": 0.875,
+        "ci_low": 0.809,
+        "ci_high": 0.92,
+        "round_win_rate": 0.655,
+        "avg_time_s": 1.3
+      },
+      {
+        "ability": "viper's-pit",
+        "zone": "Sector C2",
+        "hits": 8,
+        "sample": 11,
+        "hit_rounds": 8,
+        "sample_rounds": 11,
+        "players": [
+          "Zellsis",
+          "johnqt"
+        ],
+        "share": 0.727,
+        "ci_low": 0.434,
+        "ci_high": 0.903,
+        "round_win_rate": 0.375,
+        "avg_time_s": 63.5
+      },
+      {
+        "ability": "dimensional-drift",
+        "zone": "Sector C2",
+        "hits": 2,
+        "sample": 3,
+        "hit_rounds": 2,
+        "sample_rounds": 3,
+        "players": [
+          "zekken"
+        ],
+        "share": 0.667,
+        "ci_low": 0.208,
+        "ci_high": 0.939,
+        "round_win_rate": 1.0,
+        "avg_time_s": 26.4
+      },
+      {
+        "ability": "razorvine",
+        "zone": "Sector B1",
+        "hits": 173,
+        "sample": 270,
+        "hit_rounds": 104,
+        "sample_rounds": 135,
+        "players": [
+          "Zellsis"
+        ],
+        "share": 0.641,
+        "ci_low": 0.582,
+        "ci_high": 0.696,
+        "round_win_rate": 0.688,
+        "avg_time_s": 2.4
+      }
+    ],
+    "operator_profile": {
+      "sample": 10,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 2,
+        "40-70s": 4,
+        "70s+": 2
+      },
+      "early_share": 0.2,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 8,
+          "share": 0.8
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.2
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.9
+    },
+    "brief_card": {
+      "mode": "opponent",
+      "top_tendencies": [
+        {
+          "ability": "toxic-screen",
+          "zone": "Sector B2",
+          "hits": 145,
+          "sample": 145,
+          "hit_rounds": 145,
+          "share": 1.0,
+          "ci_low": 0.974,
+          "ci_high": 1.0,
+          "confidence": "high",
+          "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+          "warning": ""
+        },
+        {
+          "ability": "poison-cloud",
+          "zone": "Sector B1",
+          "hits": 119,
+          "sample": 136,
+          "hit_rounds": 115,
+          "share": 0.875,
+          "ci_low": 0.809,
+          "ci_high": 0.92,
+          "confidence": "high",
+          "action": "Pre-clear Sector B1 with recon/flash around t+1s before committing.",
+          "warning": ""
+        },
+        {
+          "ability": "razorvine",
+          "zone": "Sector B1",
+          "hits": 173,
+          "sample": 270,
+          "hit_rounds": 104,
+          "share": 0.641,
+          "ci_low": 0.582,
+          "ci_high": 0.696,
+          "confidence": "high",
+          "action": "Pre-clear Sector B1 with recon/flash around t+2s before committing.",
+          "warning": ""
+        }
+      ],
+      "adjustments": [
+        "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+        "Pre-clear Sector B1 with recon/flash around t+1s before committing.",
+        "Pre-clear Sector B1 with recon/flash around t+2s before committing.",
+        "Default with utility first into Sector B1: Operator holds it in 80% of rounds, early peek 20% (patient pixel angles)."
+      ],
+      "warnings": [],
+      "self_scout_weaknesses": [
+        "Predictable: our toxic-screen sits in Sector B2 in 145/145 events (100%, 95% CI 97%-100%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+        "Predictable: our poison-cloud sits in Sector B1 in 119/136 events (88%, 95% CI 81%-92%). An opponent who scouted us will pre-clear Sector B1 around t+1s. Practise a second setup and vary timing before this becomes a free read.",
+        "Predictable: our razorvine sits in Sector B1 in 173/270 events (64%, 95% CI 58%-70%). An opponent who scouted us will pre-clear Sector B1 around t+2s. Practise a second setup and vary timing before this becomes a free read.",
+        "Operator tell: our unknown holds Sector B1 in 80% of Operator rounds, early peek 20% (patient pixel angles). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+      ]
+    }
+  },
+  "attack": {
+    "evidence": {
+      "events": 2327,
+      "rounds": 135,
+      "matches": 14,
+      "utility_events": 2323,
+      "operator_events": 4
+    },
+    "tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector A3",
+        "hits": 122,
+        "sample": 123,
+        "hit_rounds": 122,
+        "sample_rounds": 123,
+        "players": [
+          "Zellsis",
+          "johnqt"
+        ],
+        "share": 0.992,
+        "ci_low": 0.955,
+        "ci_high": 0.999,
+        "round_win_rate": 0.508,
+        "avg_time_s": 0.0
+      },
+      {
+        "ability": "fast-lane",
+        "zone": "Sector A3",
+        "hits": 6,
+        "sample": 7,
+        "hit_rounds": 6,
+        "sample_rounds": 7,
+        "players": [
+          "zekken"
+        ],
+        "share": 0.857,
+        "ci_low": 0.487,
+        "ci_high": 0.974,
+        "round_win_rate": 0.333,
+        "avg_time_s": 0.4
+      },
+      {
+        "ability": "high-gear",
+        "zone": "Sector A2",
+        "hits": 42,
+        "sample": 51,
+        "hit_rounds": 10,
+        "sample_rounds": 11,
+        "players": [
+          "zekken"
+        ],
+        "share": 0.824,
+        "ci_low": 0.697,
+        "ci_high": 0.904,
+        "round_win_rate": 0.833,
+        "avg_time_s": 3.0
+      },
+      {
+        "ability": "fakeout",
+        "zone": "Sector B1",
+        "hits": 11,
+        "sample": 16,
+        "hit_rounds": 11,
+        "sample_rounds": 16,
+        "players": [
+          "zekken"
+        ],
+        "share": 0.688,
+        "ci_low": 0.444,
+        "ci_high": 0.858,
+        "round_win_rate": 0.545,
+        "avg_time_s": 36.9
+      },
+      {
+        "ability": "shear",
+        "zone": "Sector A2",
+        "hits": 56,
+        "sample": 85,
+        "hit_rounds": 56,
+        "sample_rounds": 85,
+        "players": [
+          "Zellsis"
+        ],
+        "share": 0.659,
+        "ci_low": 0.553,
+        "ci_high": 0.751,
+        "round_win_rate": 0.571,
+        "avg_time_s": 10.9
+      }
+    ],
+    "operator_profile": {
+      "sample": 4,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 2,
+        "40-70s": 0,
+        "70s+": 0
+      },
+      "early_share": 0.5,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector A3",
+          "count": 2,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector A2",
+          "count": 2,
+          "share": 0.5
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0
+    },
+    "brief_card": {
+      "mode": "opponent",
+      "top_tendencies": [
+        {
+          "ability": "toxic-screen",
+          "zone": "Sector A3",
+          "hits": 122,
+          "sample": 123,
+          "hit_rounds": 122,
+          "share": 0.992,
+          "ci_low": 0.955,
+          "ci_high": 0.999,
+          "confidence": "high",
+          "action": "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+          "warning": ""
+        },
+        {
+          "ability": "high-gear",
+          "zone": "Sector A2",
+          "hits": 42,
+          "sample": 51,
+          "hit_rounds": 10,
+          "share": 0.824,
+          "ci_low": 0.697,
+          "ci_high": 0.904,
+          "confidence": "high",
+          "action": "Pre-clear Sector A2 with recon/flash around t+3s before committing.",
+          "warning": ""
+        },
+        {
+          "ability": "fakeout",
+          "zone": "Sector B1",
+          "hits": 11,
+          "sample": 16,
+          "hit_rounds": 11,
+          "share": 0.688,
+          "ci_low": 0.444,
+          "ci_high": 0.858,
+          "confidence": "low",
+          "action": "Pre-clear Sector B1 with recon/flash around t+37s before committing.",
+          "warning": "Low sample (16 events): treat as a hypothesis, scout more rounds before committing."
+        }
+      ],
+      "adjustments": [
+        "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+        "Pre-clear Sector A2 with recon/flash around t+3s before committing.",
+        "Pre-clear Sector B1 with recon/flash around t+37s before committing."
+      ],
+      "warnings": [
+        "fakeout in Sector B1: Low sample (16 events): treat as a hypothesis, scout more rounds before committing."
+      ],
+      "self_scout_weaknesses": [
+        "Predictable: our toxic-screen sits in Sector A3 in 122/123 events (99%, 95% CI 96%-100%). An opponent who scouted us will pre-clear Sector A3 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+        "Predictable: our high-gear sits in Sector A2 in 42/51 events (82%, 95% CI 70%-90%). An opponent who scouted us will pre-clear Sector A2 around t+3s. Practise a second setup and vary timing before this becomes a free read.",
+        "Predictable: our fakeout sits in Sector B1 in 11/16 events (69%, 95% CI 44%-86%). An opponent who scouted us will pre-clear Sector B1 around t+37s. Practise a second setup and vary timing before this becomes a free read.",
+        "Predictable: our shear sits in Sector A2 in 56/85 events (66%, 95% CI 55%-75%). An opponent who scouted us will pre-clear Sector A2 around t+11s. Practise a second setup and vary timing before this becomes a free read."
+      ]
+    }
+  }
+}

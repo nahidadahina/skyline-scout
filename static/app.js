@@ -88,6 +88,32 @@ function renderTendencies(report) {
     </div>`).join("");
 }
 
+function renderBrief(report) {
+  const box = $("briefCard");
+  const card = report.brief_card;
+  if (!card || !card.top_tendencies.length) {
+    box.innerHTML = "<p class='meta'>No tendencies yet — scout more rounds.</p>";
+    return;
+  }
+  const rows = card.top_tendencies.map((t, i) => `
+    <div class="brief-row">
+      <div class="head"><span><strong>#${i + 1} ${t.ability} → ${t.zone}</strong></span>
+        <span class="share">${pct(t.share)}</span></div>
+      <div class="meta">${t.hits}/${t.sample} events (${t.hit_rounds} rounds) ·
+        95% CI ${pct(t.ci_low)}–${pct(t.ci_high)} · confidence: ${t.confidence}</div>
+      <div class="brief-action">▶ ${t.action}</div>
+      ${t.warning ? `<div class="brief-warn">⚠ ${t.warning}</div>` : ""}
+    </div>`).join("");
+  const weaknesses = report.filters.mode === "self"
+    ? `<h3>Our predictability weaknesses</h3><ul class="brief-list">` +
+      card.self_scout_weaknesses.map((w) => `<li>${w}</li>`).join("") + "</ul>"
+    : "";
+  box.innerHTML = rows +
+    `<h3>Recommended adjustments</h3><ul class="brief-list">` +
+    card.adjustments.map((a) => `<li>${a}</li>`).join("") + "</ul>" +
+    weaknesses;
+}
+
 function renderOperator(report) {
   const p = report.operator_profile;
   const box = $("operatorPanel");
@@ -155,6 +181,7 @@ async function refresh() {
     `Evidence: ${e.events} events · ${e.rounds} rounds · ${e.matches} matches · ` +
     `${e.utility_events} utility placements · ${e.operator_events} Operator setups`;
   drawMap(report);
+  renderBrief(report);
   renderTendencies(report);
   renderOperator(report);
   renderPlayers(report);

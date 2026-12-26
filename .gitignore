@@ -2,3 +2,13 @@ __pycache__/
 *.pyc
 .idea/workspace.xml
 .idea/shelf/
+
+# Sky's The Limit 2026 hackathon data: licensed, must not be committed
+stl-hackathon-2026-grid-starter/
+grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+data/grid_local/

@@ -38,9 +38,18 @@ those events into calls a coach can make in the veto room.
 - Self-scout mode: flags our own predictable habits before an opponent
   exploits them.
 - Filters by opponent/map/side/player; strict CSV import for real
-  telemetry (validation errors name line and field; GRID exports map
-  onto the schema); JSON report, heatmap PNG with provenance footer,
-  and printable coach-brief exports. 9 unit tests.
+  telemetry (validation errors name line and field); JSON report,
+  heatmap PNG with provenance footer, and printable coach-brief
+  exports. 11 unit tests.
+- **Real GRID validation:** our adapter maps the official GRID
+  starter data onto the schema, validated on Sentinels / Lotus
+  (14 series, 292 rounds, 5,182 events, incl. two series vs
+  Cloud9). Defensive `poison-cloud` is cast from one sector in
+  119/136 events (88%, 95% CI 81-92%, avg t+1.3s); `razorvine`
+  173/270 (64%, CI 58-70%). Positions are cast positions (GRID
+  provides no landing locations), Operator rows are damage/kill
+  engagements, and only aggregates are committed per the data
+  licence.
 
 ## How we built it
 Python standard library only — zero dependencies, runs offline with
@@ -58,10 +67,11 @@ tests, and docs under human direction — see `AI_SHOWCASE.md`.
 - Honest uncertainty: a 3/4 habit must not look like a 121/168 habit.
   Wilson intervals plus a minimum-evidence bar solved the presentation
   and the recommendation logic.
-- Data rights: no Riot assets and no real match data ship with the
-  demo. We generated a seeded synthetic dataset with fictional
-  teams/maps and clearly label it in the UI; real scouting happens via
-  CSV import.
+- Data rights: GRID starter data is hackathon-use only with no
+  redistribution, so the adapter reads a local clone outside the
+  repo, derived extracts stay git-ignored, and only aggregate
+  statistics/charts ship. A labelled synthetic dataset keeps the
+  demo runnable offline with no download.
 
 ## Accomplishments
 A complete coach workflow — filter, see the heat, read the evidence,
@@ -73,9 +83,10 @@ Coaches don't need more charts; they need fewer, defensible claims.
 Every number in Skyline Scout carries its sample size.
 
 ## What's next
-GRID telemetry importer and end-to-end validation on authorised real
-data, round-by-round replay scrubbing, and calibrated real-map
-callouts (one map verified with a coach before expanding).
+Calibrated real-map callouts replacing the neutral sector grid (one
+map verified with a coach before expanding), round-by-round replay
+scrubbing, and more GRID slices (more teams/maps, attack-side
+executes) through the same adapter.
 
 ## Built with
 Python, vanilla JavaScript, HTML/CSS canvas, PyCharm Community Edition.

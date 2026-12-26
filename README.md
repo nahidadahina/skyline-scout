@@ -4,7 +4,14 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 
 Coaches burn hours scrubbing VODs to learn where an opponent's Sentinel
 utility sits and when their Operator player peeks. Skyline Scout turns
-round-event telemetry into an instantly readable game plan:
+round-event telemetry into an instantly readable game plan — evidence,
+not impressions.
+
+![Sentinels on Lotus cast-sector heatmap](docs/grid-heatmap.svg)
+
+**30-second judge path:** `python3 app.py`, open
+<http://127.0.0.1:8765>, Team Nova on Harbor is preloaded — read the
+tactical brief card, flip to self-scout, export the coach brief.
 
 - **Utility placement heatmap** over abstract map callouts, with Operator
   setups plotted as diamonds.
@@ -16,6 +23,9 @@ round-event telemetry into an instantly readable game plan:
   With the optional `player`/`player_id` CSV column it profiles each
   player individually; without identity data it stays honestly
   role-level and never invents names.
+- **Tactical brief card** — top-3 tendencies ranked decision-ready
+  first, each with a concrete adjustment, confidence label, and
+  low-sample warning; self-scout weaknesses on the same card.
 - **Anti-strat calls** — rule-based counter-play generated only from
   tendencies that clear an evidence bar (≥45% share over ≥12 events),
   quoting event-based shares plus distinct-round counts.
@@ -27,6 +37,9 @@ round-event telemetry into an instantly readable game plan:
   a printable coach brief.
 
 ![Utility heatmap evidence](docs/heatmap-evidence.svg)
+
+Demo video v2 (decision-chain cut, 119s) is linked from the Devpost submission.
+JetBrains + AI workflow evidence: [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
 ## Run it (zero dependencies)
 
@@ -49,21 +62,45 @@ Regenerate the bundled sample data:
 python3 tools/generate_sample.py
 ```
 
-## Data honesty
+## Real GRID data (validated) + synthetic sample
 
-The bundled dataset (`data/sample_events.csv`, 1,402 events) is
-**synthetic**: seeded simulation with fictional teams (Team Nova,
-Team Quartz, Team Harbor) and original abstract maps (Harbor, Foundry,
-Summit). No Riot Games assets, artwork, or real match data are included.
-It plants realistic habits — e.g. Team Nova's Trapwire in B Link in
-121/168 rounds (72%) — so the full pipeline can be evaluated offline.
+**Real data:** `tools/grid_adapter.py` maps the official GRID starter
+data (Sky's The Limit 2026) onto the Skyline Scout schema. Validated
+end-to-end on **Sentinels, Lotus, 14 series / 292 rounds / 5,182
+events** (including two series vs Cloud9). Headline defensive
+tendencies (cast positions — GRID does not provide landing locations):
 
-To scout a real opponent, import a telemetry CSV with columns:
+- `poison-cloud` cast from Sector B1 in **119/136 events (88%,
+  95% CI 81–92%)**, average t+1.3s
+- `razorvine` cast from Sector B1 in **173/270 (64%, CI 58–70%)**,
+  average t+2.4s, 69% round win rate
+- `toxic-screen` cast from Sector B2 in **145/145 (100%)** during setup
+
+Aggregate results: `docs/grid-sentinels-lotus-aggregate.json`;
+real cast-position heatmap: `docs/grid-heatmap.svg`. Operator rows
+are Operator damage/kill *engagements* (only 14 in this slice — the
+brief card flags the thin sample instead of over-claiming), and real
+maps use a neutral 3x3 sector grid rather than uncalibrated callouts.
+
+Licence: the GRID starter data is for hackathon project building
+only, no redistribution. The data repo lives outside this project,
+derived extracts go to the git-ignored `data/grid_local/`, and only
+aggregates/charts are committed. Reproduce with:
+
+```bash
+STL_DATA_DIR=../grid-starter python3 tools/grid_adapter.py \
+  --team Sentinels --team-id 1079 --map lotus \
+  --series 2748757,2748765,2775960,2775974,2775991,2808412,2808414,2808423,2819681,2819690,2819696,2819703,2843062,2843070
+# then import data/grid_local/sentinels_lotus.csv in the dashboard
+```
+
+**Synthetic sample:** the bundled dataset
+(`data/sample_events.csv`, 1,402 events) is seeded simulation with
+fictional teams/maps, clearly labelled, so the full pipeline also
+runs offline with no data download. Any telemetry CSV with columns
 `match_id, round_no, team, map, side, event_type (utility|operator),
 ability, player_role, x, y (0–100 normalised), round_time_s, round_won`
-plus optional `player` (or `player_id`) for per-player profiles.
-GRID exports can be mapped onto this schema; GRID data is optional per
-the hackathon rules.
+plus optional `player` can be imported the same way.
 
 ## Methodology
 
@@ -103,6 +140,9 @@ analysis.py             pure analytics (heatmaps, tendencies, anti-strat)
 static/                 dashboard (vanilla HTML/CSS/JS, canvas heatmap)
 data/sample_events.csv  synthetic demo dataset
 tools/generate_sample.py  seeded data generator
+tools/grid_adapter.py     GRID starter-data adapter (real telemetry)
 tests/test_analysis.py  unit tests
-docs/                   verification log + heatmap evidence image
+docs/                   verification log, heatmap evidence, aggregate results
+.idea/                  PyCharm project files (committed as evidence)
+JETBRAINS_AI.md         JetBrains + AI workflow evidence record
 ```

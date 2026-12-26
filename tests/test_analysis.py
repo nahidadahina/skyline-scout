@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from analysis import (analyze, anti_strat, heatmap_grid,
                       operator_profiles_by_player, parse_csv, self_scout,
-                      wilson_interval, zone_tendencies)
+                      tactical_brief_card, wilson_interval, zone_tendencies)
 
 HEADER = ("match_id,round_no,team,map,side,event_type,ability,"
           "player_role,x,y,round_time_s,round_won\n")
@@ -129,5 +129,61 @@ class TestValidationAndPlayers(unittest.TestCase):
         self.assertTrue(self_scout([], {"sample": 0}))
 
 
+class TestBriefCard(unittest.TestCase):
+    def test_brief_card_top_actions_and_warnings(self) -> None:
+        rows = []
+        for i in range(121):  # strong, high-confidence habit
+            rows.append(f"M{i // 10},{i % 10 + 1},Nova,Harbor,defense,"
+                        "utility,Trapwire,Sentinel,70,55,12,1")
+        for i in range(47):
+            rows.append(f"M{i // 10},{i % 10 + 1},Nova,Harbor,defense,"
+                        "utility,Trapwire,Sentinel,15,25,12,0")
+        for i in range(3):  # thin sample must warn
+            rows.append(f"M9,{i + 1},Nova,Harbor,defense,utility,"
+                        "Camera,Sentinel,45,55,9,1")
+        for i in range(2):
+            rows.append(f"M9,{i + 4},Nova,Harbor,defense,utility,Camera,"
+                        "Sentinel,15,25,9,0")
+        events = parse_csv(make_csv(rows))
+        report = analyze(events, team="Nova", map_name="Harbor")
+        card = report["brief_card"]
+        self.assertEqual(card["top_tendencies"][0]["zone"], "B Link")
+        self.assertEqual(card["top_tendencies"][0]["confidence"], "high")
+        self.assertTrue(any("Pre-clear B Link" in a
+                            for a in card["adjustments"]))
+        self.assertTrue(any("Low sample" in w for w in card["warnings"]))
+        self.assertTrue(card["self_scout_weaknesses"])
+        self_card = tactical_brief_card(
+            report["tendencies"], report["operator_profile"], mode="self")
+        self.assertTrue(any("Vary" in a
+                            for a in self_card["adjustments"]))
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestGridAdapter(unittest.TestCase):
+    def test_normalise_and_sector_fallback(self) -> None:
+        from tools.grid_adapter import build_events, normalise
+        bounds = {"min": {"x": 0, "y": 0}, "max": {"x": 1000, "y": 2000}}
+        self.assertEqual(normalise(500, 1000, bounds), (50.0, 50.0))
+        self.assertEqual(normalise(-50, 9999, bounds), (0.0, 100.0))
+        rows = [{
+            "series": "1", "game": "abcdef012345", "round_no": 3,
+            "team_id": "1079", "player": "Zellsis", "side": "defense",
+            "event_type": "utility", "ability": "razorvine",
+            "pos": {"x": 500, "y": 200}, "bounds": bounds, "t": 2.4,
+            "round_won": True,
+        }, {
+            "series": "1", "game": "abcdef012345", "round_no": 3,
+            "team_id": "79", "player": "OXY", "side": "attack",
+            "event_type": "utility", "ability": "high-gear",
+            "pos": {"x": 100, "y": 100}, "bounds": bounds, "t": 5.0,
+            "round_won": False,
+        }]
+        events = build_events(rows, "Sentinels", "1079", "lotus")
+        self.assertEqual(len(events), 1)  # opponent row filtered out
+        self.assertEqual(events[0].map_name, "Lotus")
+        self.assertEqual(events[0].zone, "Sector B1")  # neutral grid
+        self.assertEqual(events[0].player, "Zellsis")

@@ -74,3 +74,11 @@ h3 { margin: 14px 0 4px; font-size: 15px; }
   .meta, .hint, header p { color: #444; }
   main { grid-template-columns: 1fr; }
 }
+.brief { border-color: #7c5a12; }
+.brief-row { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.brief-row .head { display: flex; justify-content: space-between; font-size: 15px; }
+.brief-row .share { color: var(--accent2); font-weight: 800; font-size: 18px; }
+.brief-action { margin-top: 5px; color: var(--good); font-size: 14px; line-height: 1.45; }
+.brief-warn { margin-top: 4px; color: var(--accent2); font-size: 13px; }
+.brief-list { margin: 6px 0 0; padding-left: 18px; }
+.brief-list li { margin: 6px 0; line-height: 1.5; font-size: 14px; }
