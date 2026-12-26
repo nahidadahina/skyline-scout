@@ -1,51 +1,88 @@
 # AI-Powered Workflow Story — Skyline Scout
 
-> Bonus prize write-up (Best AI-Powered Workflow Story). This describes
-> the actual workflow honestly; update the JetBrains section with the
-> final verified details before submitting.
+> Bonus prize write-up (Best AI-Powered Workflow Story). Everything
+> below actually happened and is checkable in this repository;
+> pending items are labelled pending.
 
 ## The setup
-Skyline Scout was built by a human entrant directing an AI coding agent
-(Muse), with **PyCharm Community Edition** as the JetBrains IDE for
-inspection, testing, and navigation. The human set the constraints that
-shaped the product: zero cost, zero dependencies, no third-party game
-assets, and — most importantly — no tactical claim without visible
-evidence.
 
-## How AI accelerated the build
+One human entrant, one AI coding agent (Muse), **PyCharm Community
+Edition 2025.2.3** as the JetBrains IDE, and a panel of external
+models used as independent reviewers. The human set constraints that
+shaped every AI decision: zero cost, zero dependencies, no
+third-party game assets, honest data labelling, and — the product
+principle — **no tactical claim without visible evidence**.
+
+## The loop that built it: propose → review → verify → ship
+
 1. **Rules-first planning.** The agent read the official rules and
-   Submission Specifics, then mapped Category 1's blueprint
-   (Utility Placement & Ability Analysis Engine + Operator Tendency
-   Profiler) onto a buildable scope for a solo entrant.
-2. **Statistics before UI.** Instead of chart-first development, the
-   agent implemented the evidence layer first: zone assignment, Wilson
-   confidence intervals, timing buckets, and an evidence threshold for
-   anti-strat calls — each covered by unit tests written alongside.
-3. **Honest synthetic data.** With no licensed match data available,
-   the agent wrote a seeded generator planting realistic habits
-   (fictional teams/maps), so the demo is evaluable offline and the
-   planted 72% Trapwire tendency proves the pipeline end-to-end.
-4. **Verification loop.** Tests, an API smoke test, and a rendered
-   heatmap evidence image were produced and checked before any
-   submission copy was drafted.
+   Submission Specifics, then mapped Category 1's blueprint (Utility
+   Placement & Ability Analysis + Operator Tendency Profiler) onto a
+   scope a solo entrant could finish.
+2. **Statistics before UI.** The evidence layer came first: zone
+   assignment, Wilson confidence intervals, timing buckets, and an
+   evidence bar (≥45% share, ≥12 events) below which the tool refuses
+   to recommend. Each piece landed with unit tests.
+3. **Multi-model review panel.** External GPT/Gemini models (via a
+   relay; identities as claimed by the relay) independently scored
+   the product as judges and reviewed the code. Their findings were
+   implemented, not just noted: strict CSV validation naming line
+   and field, header normalisation, NaN/inf rejection, per-player
+   Operator profiles, event-vs-round denominator clarity, self-scout
+   mode, coach exports, and the tactical brief card. Panel scores
+   rose from 6–7.2 to 8.4–8.7 across review rounds — and the panel
+   was also the source of the harshest deductions, which drove the
+   next round of work.
+4. **Real data, honestly.** When the official GRID starter data
+   turned out to be a public repo (no application needed), the agent
+   wrote an adapter mapping cast positions onto the schema and
+   validated on Sentinels/Lotus (14 series, 292 rounds, 5,182
+   events) and Cloud9/Lotus (13 series, 289 rounds, 4,985 events).
+   The traps were named in-product: GRID gives cast positions, not
+   landing spots; real maps use a neutral 3x3 sector grid instead of
+   invented callouts; derived extracts stay git-ignored per licence.
+5. **Holdout validation.** A later review round asked the question
+   pooled statistics can't answer: does the habit survive unseen
+   series? `tools/validate.py` freezes tendencies on the first 10
+   series and measures them unchanged on the rest
+   ([docs/VALIDATION.md](docs/VALIDATION.md)). Sentinels'
+   poison-cloud habit held (84% train → 95% holdout, 37/39);
+   Cloud9's boom-bot habit collapsed (76% → 25%) and stays in the
+   table — failures are evidence too.
+6. **Video as a decision chain.** The entrant rejected the first
+   demo cut ("too slow, too stiff"); narration was re-recorded at a
+   natural 142 WPM and the cut rebuilt around one scouting decision
+   on real GRID data (119s, public on YouTube).
 
 ## Where JetBrains tooling fit
-- PyCharm Community Edition 2025.2.3 (free) was installed in the build
-  environment and its formatter (`bin/format.sh` with the committed
-  `jetbrains-codestyle.xml` scheme) formatted all four Python sources —
-  real JetBrains tooling in the loop, not a logo in the README.
+
+- PyCharm's formatter (`bin/format.sh` with the committed
+  `jetbrains-codestyle.xml` scheme) formatted the Python sources;
+  the committed `.idea/` project and `docs/inspection/` report make
+  the IDE workflow reproducible. Formatting is not dressed up as an
+  AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
-  dependency-free Python that the IDE can analyse completely.
-  Inspections and the unit-test runner run from the PyCharm GUI; the
-  generated `.idea` folder should be committed as evidence, as the
-  hackathon encourages.
+  dependency-free Python the IDE can analyse completely, with the
+  unit-test suite (16 tests) runnable from the IDE.
+- **Junie run (2026-12-26):** after redeeming the hackathon's
+  All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
+  the holdout validation, found and fixed split/count/CI bugs, and
+  added edge-case regression tests: 12 -> 16 tests, all passing,
+  headline holdout numbers unchanged. Recorded in
+  [JETBRAINS_AI.md](JETBRAINS_AI.md). JetBrains Air was not used.
 
 ## What the human decided
-Category choice, the evidence-bar product principle, data-honesty
-labelling, and final submission under their own accounts. AI wrote
-code and drafts; the entrant owns the entry.
+
+Category, constraints, the evidence-bar principle, data-honesty
+labelling, rejecting the stiff video cut, and final submission
+under their own accounts. AI proposed and implemented; nothing
+shipped without tests and numeric checks passing.
 
 ## Lesson
-AI is fastest when the acceptance criteria are statistical, not
-aesthetic: "find the planted tendency and prove it with a confidence
-interval" is a test an agent can pass or fail objectively.
+
+AI is fastest when acceptance criteria are statistical, not
+aesthetic: "recover the planted tendency with a confidence
+interval", "freeze the rule and test it on series you haven't seen"
+are checks an agent can pass or fail objectively — and a review
+panel of other models is a cheap way to find out what a judge will
+deduct before the judge does.

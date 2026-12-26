@@ -1,14 +1,20 @@
 """Unit tests for analysis.py — run with: python3 -m unittest discover tests"""
 
+import json
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from analysis import (analyze, anti_strat, heatmap_grid,
-                      operator_profiles_by_player, parse_csv, self_scout,
-                      tactical_brief_card, wilson_interval, zone_tendencies)
+                      holdout_validation, operator_profiles_by_player,
+                      parse_csv, self_scout, tactical_brief_card,
+                      wilson_interval, zone_tendencies)
 
 HEADER = ("match_id,round_no,team,map,side,event_type,ability,"
           "player_role,x,y,round_time_s,round_won\n")
@@ -159,10 +165,6 @@ class TestBriefCard(unittest.TestCase):
                             for a in self_card["adjustments"]))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestGridAdapter(unittest.TestCase):
     def test_normalise_and_sector_fallback(self) -> None:
         from tools.grid_adapter import build_events, normalise
@@ -187,3 +189,108 @@ class TestGridAdapter(unittest.TestCase):
         self.assertEqual(events[0].map_name, "Lotus")
         self.assertEqual(events[0].zone, "Sector B1")  # neutral grid
         self.assertEqual(events[0].player, "Zellsis")
+
+
+class TestHoldoutValidation(unittest.TestCase):
+    def test_empty_training_set_does_not_select_holdout_tendencies(self) -> None:
+        events = parse_csv(make_csv([
+            "grid-1-game,1,T,Lotus,defense,operator,Operator,unknown,50,15,2,1",
+            "grid-2-game,1,T,Lotus,defense,utility,cloud,unknown,50,15,2,1",
+        ]))
+        result = holdout_validation(events, side="defense", train_series=1)
+        self.assertEqual(result["train_series"], ["1"])
+        self.assertEqual(result["holdout_series"], ["2"])
+        self.assertEqual(result["results"], [])
+        zero_train = holdout_validation(events, side="defense", train_series=0)
+        self.assertEqual(zero_train["train_series"], [])
+        self.assertEqual(zero_train["holdout_series"], ["1", "2"])
+        self.assertEqual(zero_train["results"], [])
+        self.assertEqual(holdout_validation([], side="attack")["results"], [])
+        no_holdout = holdout_validation(events, side="defense", train_series=2)
+        self.assertEqual(no_holdout["train_series"], ["1", "2"])
+        self.assertEqual(no_holdout["holdout_series"], [])
+        self.assertEqual(no_holdout["results"], [])
+
+    def test_negative_training_series_rejected(self) -> None:
+        with self.assertRaisesRegex(ValueError, "train_series"):
+            holdout_validation([], train_series=-1)
+
+    def test_frozen_tendency_measured_on_later_series(self) -> None:
+        rows = []
+        # 12 series; habit holds in train, breaks in holdout
+        for s in range(12):
+            for i in range(4):
+                x, y = (50, 15) if s < 10 else (15, 85)
+                rows.append(f"grid-{1000 + s}-abcdef012345,{i + 1},T,Lotus,"
+                            f"defense,utility,poison-cloud,unknown,{x},{y},2,1")
+        events = parse_csv(make_csv(rows))
+        result = holdout_validation(events, side="defense", train_series=10)
+        self.assertEqual(len(result["holdout_series"]), 2)
+        top = result["results"][0]
+        self.assertEqual(top["train_share"], 1.0)
+        self.assertEqual(top["holdout_share"], 0.0)  # failure stays visible
+        self.assertEqual((top["ability"], top["zone"]),
+                         ("poison-cloud", "Sector B1"))
+        self.assertEqual((top["holdout_hits"], top["holdout_sample"]), (0, 8))
+        self.assertEqual(top["holdout_ci_low"], 0.0)
+        self.assertGreater(top["holdout_ci_high"], 0.0)
+        self.assertEqual((top["series_with_habit_majority"],
+                          top["series_observed"]), (10, 12))
+        self.assertEqual(top["eligible_rounds"], 48)
+
+    def test_missing_ability_has_no_holdout_estimate(self) -> None:
+        events = parse_csv(make_csv([
+            "grid-1-game,1,T,Lotus,defense,utility,cloud,unknown,50,15,2,1",
+            "grid-1-game,1,T,Lotus,defense,utility,cloud,unknown,50,15,3,1",
+            "grid-2-game,1,T,Lotus,defense,utility,flash,unknown,15,85,2,1",
+            "grid-2-game,2,T,Lotus,defense,operator,Operator,unknown,50,15,2,1",
+            "grid-2-game,3,T,Lotus,attack,operator,Operator,unknown,50,15,2,1",
+        ]))
+        result = holdout_validation(events, side="defense", train_series=1)
+        self.assertEqual(result["train_series"], ["1"])
+        self.assertEqual(result["holdout_series"], ["2"])
+        self.assertEqual(len(result["results"]), 1)
+        top = result["results"][0]
+        self.assertEqual(top["ability"], "cloud")
+        self.assertEqual((top["holdout_hits"], top["holdout_sample"]), (0, 0))
+        self.assertIsNone(top["holdout_share"])
+        self.assertIsNone(top["holdout_ci_low"])
+        self.assertIsNone(top["holdout_ci_high"])
+        self.assertEqual((top["series_with_habit_majority"],
+                          top["series_observed"]), (1, 1))
+        self.assertEqual(top["train_sample"], 2)
+        self.assertEqual((top["cast_rounds"], top["eligible_rounds"]), (1, 3))
+
+    def test_validation_report_handles_missing_holdout_casts(self) -> None:
+        from tools import validate
+
+        rows = [f"grid-{i}-game,1,T,Lotus,defense,utility,cloud,unknown,"
+                "50,15,2,1" for i in range(1, 11)]
+        rows.append("grid-1-game,2,T,Lotus,defense,utility,bolt,unknown,"
+                    "50,15,2,1")
+        rows.append("grid-11-game,1,T,Lotus,defense,utility,flash,unknown,"
+                    "15,85,2,1")
+        rows.append("grid-11-game,2,T,Lotus,defense,utility,bolt,unknown,"
+                    "50,15,2,1")
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "events.csv").write_text(make_csv(rows), encoding="utf-8")
+            with patch.object(validate, "__file__", str(root / "tools/validate.py")), \
+                    patch.object(validate, "SLICES", [("T", "Lotus", "events.csv")]), \
+                    redirect_stdout(StringIO()):
+                validate.main()
+            report = json.loads((root / "docs/grid-validation.json").read_text(
+                encoding="utf-8"))
+            markdown = (root / "docs/VALIDATION.md").read_text(encoding="utf-8")
+        top = report["slices"][0]["sides"]["defense"]["results"][0]
+        self.assertIsNone(top["holdout_share"])
+        self.assertIsNone(top["holdout_ci_low"])
+        self.assertIn("no holdout casts", markdown)
+        self.assertIn("1/1 (100%, 95% CI", markdown)
+        self.assertIn("Eligible rounds include only rounds with observed events",
+                      markdown)
+
+
+if __name__ == "__main__":
+    unittest.main()

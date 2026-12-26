@@ -1,0 +1,1402 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "method": "Chronological series holdout: tendencies frozen on the first 10 series, measured unchanged on the remaining series. Cast positions, not landings. Eligible rounds include only rounds with observed events.",
+  "slices": [
+    {
+      "team": "Sentinels",
+      "map": "Lotus",
+      "sides": {
+        "defense": {
+          "side": "defense",
+          "series": [
+            "2748757",
+            "2748765",
+            "2775960",
+            "2775974",
+            "2775991",
+            "2808412",
+            "2808414",
+            "2808423",
+            "2819681",
+            "2819690",
+            "2819696",
+            "2819703",
+            "2843062",
+            "2843070"
+          ],
+          "train_series": [
+            "2748757",
+            "2748765",
+            "2775960",
+            "2775974",
+            "2775991",
+            "2808412",
+            "2808414",
+            "2808423",
+            "2819681",
+            "2819690"
+          ],
+          "holdout_series": [
+            "2819696",
+            "2819703",
+            "2843062",
+            "2843070"
+          ],
+          "results": [
+            {
+              "ability": "toxic-screen",
+              "zone": "Sector B2",
+              "train_hits": 105,
+              "train_sample": 105,
+              "train_share": 1.0,
+              "holdout_hits": 40,
+              "holdout_sample": 40,
+              "holdout_share": 1.0,
+              "holdout_ci_low": 0.912,
+              "holdout_ci_high": 1.0,
+              "series_with_habit_majority": 13,
+              "series_observed": 13,
+              "per_series": [
+                {
+                  "series": "2748765",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2775960",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2775974",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2775991",
+                  "hits": 8,
+                  "sample": 8
+                },
+                {
+                  "series": "2808412",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2808414",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2808423",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2819681",
+                  "hits": 13,
+                  "sample": 13
+                },
+                {
+                  "series": "2819690",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2819696",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2819703",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2843062",
+                  "hits": 11,
+                  "sample": 11
+                },
+                {
+                  "series": "2843070",
+                  "hits": 5,
+                  "sample": 5
+                }
+              ],
+              "cast_rounds": 145,
+              "eligible_rounds": 157
+            },
+            {
+              "ability": "poison-cloud",
+              "zone": "Sector B1",
+              "train_hits": 82,
+              "train_sample": 97,
+              "train_share": 0.845,
+              "holdout_hits": 37,
+              "holdout_sample": 39,
+              "holdout_share": 0.949,
+              "holdout_ci_low": 0.831,
+              "holdout_ci_high": 0.986,
+              "series_with_habit_majority": 12,
+              "series_observed": 13,
+              "per_series": [
+                {
+                  "series": "2748765",
+                  "hits": 11,
+                  "sample": 11
+                },
+                {
+                  "series": "2775960",
+                  "hits": 12,
+                  "sample": 13
+                },
+                {
+                  "series": "2775974",
+                  "hits": 2,
+                  "sample": 9
+                },
+                {
+                  "series": "2775991",
+                  "hits": 5,
+                  "sample": 8
+                },
+                {
+                  "series": "2808412",
+                  "hits": 10,
+                  "sample": 11
+                },
+                {
+                  "series": "2808414",
+                  "hits": 7,
+                  "sample": 9
+                },
+                {
+                  "series": "2808423",
+                  "hits": 10,
+                  "sample": 11
+                },
+                {
+                  "series": "2819681",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2819690",
+                  "hits": 13,
+                  "sample": 13
+                },
+                {
+                  "series": "2819696",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2819703",
+                  "hits": 11,
+                  "sample": 12
+                },
+                {
+                  "series": "2843062",
+                  "hits": 9,
+                  "sample": 10
+                },
+                {
+                  "series": "2843070",
+                  "hits": 5,
+                  "sample": 5
+                }
+              ],
+              "cast_rounds": 115,
+              "eligible_rounds": 157
+            },
+            {
+              "ability": "dimensional-drift",
+              "zone": "Sector C2",
+              "train_hits": 2,
+              "train_sample": 3,
+              "train_share": 0.667,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 1,
+              "series_observed": 2,
+              "per_series": [
+                {
+                  "series": "2748757",
+                  "hits": 2,
+                  "sample": 2
+                },
+                {
+                  "series": "2775991",
+                  "hits": 0,
+                  "sample": 1
+                }
+              ],
+              "cast_rounds": 2,
+              "eligible_rounds": 157
+            },
+            {
+              "ability": "razorvine",
+              "zone": "Sector B1",
+              "train_hits": 125,
+              "train_sample": 188,
+              "train_share": 0.665,
+              "holdout_hits": 48,
+              "holdout_sample": 82,
+              "holdout_share": 0.585,
+              "holdout_ci_low": 0.477,
+              "holdout_ci_high": 0.686,
+              "series_with_habit_majority": 8,
+              "series_observed": 12,
+              "per_series": [
+                {
+                  "series": "2748757",
+                  "hits": 21,
+                  "sample": 24
+                },
+                {
+                  "series": "2748765",
+                  "hits": 17,
+                  "sample": 25
+                },
+                {
+                  "series": "2775960",
+                  "hits": 11,
+                  "sample": 25
+                },
+                {
+                  "series": "2808412",
+                  "hits": 20,
+                  "sample": 23
+                },
+                {
+                  "series": "2808414",
+                  "hits": 14,
+                  "sample": 22
+                },
+                {
+                  "series": "2808423",
+                  "hits": 14,
+                  "sample": 21
+                },
+                {
+                  "series": "2819681",
+                  "hits": 18,
+                  "sample": 24
+                },
+                {
+                  "series": "2819690",
+                  "hits": 10,
+                  "sample": 24
+                },
+                {
+                  "series": "2819696",
+                  "hits": 10,
+                  "sample": 24
+                },
+                {
+                  "series": "2819703",
+                  "hits": 21,
+                  "sample": 25
+                },
+                {
+                  "series": "2843062",
+                  "hits": 10,
+                  "sample": 23
+                },
+                {
+                  "series": "2843070",
+                  "hits": 7,
+                  "sample": 10
+                }
+              ],
+              "cast_rounds": 104,
+              "eligible_rounds": 157
+            },
+            {
+              "ability": "viper's-pit",
+              "zone": "Sector C2",
+              "train_hits": 5,
+              "train_sample": 8,
+              "train_share": 0.625,
+              "holdout_hits": 3,
+              "holdout_sample": 3,
+              "holdout_share": 1.0,
+              "holdout_ci_low": 0.438,
+              "holdout_ci_high": 1.0,
+              "series_with_habit_majority": 8,
+              "series_observed": 11,
+              "per_series": [
+                {
+                  "series": "2775960",
+                  "hits": 0,
+                  "sample": 1
+                },
+                {
+                  "series": "2775974",
+                  "hits": 1,
+                  "sample": 1
+                },
+                {
+                  "series": "2775991",
+                  "hits": 1,
+                  "sample": 1
+                },
+                {
+                  "series": "2808412",
+                  "hits": 1,
+                  "sample": 1
+                },
+                {
+                  "series": "2808414",
+                  "hits": 1,
+                  "sample": 1
+                },
+                {
+                  "series": "2808423",
+                  "hits": 0,
+                  "sample": 1
+                },
+                {
+                  "series": "2819681",
+                  "hits": 0,
+                  "sample": 1
+                },
+                {
+                  "series": "2819690",
+                  "hits": 1,
+                  "sample": 1
+                },
+                {
+                  "series": "2819696",
+                  "hits": 1,
+                  "sample": 1
+                },
+                {
+                  "series": "2819703",
+                  "hits": 1,
+                  "sample": 1
+                },
+                {
+                  "series": "2843062",
+                  "hits": 1,
+                  "sample": 1
+                }
+              ],
+              "cast_rounds": 8,
+              "eligible_rounds": 157
+            }
+          ]
+        },
+        "attack": {
+          "side": "attack",
+          "series": [
+            "2748757",
+            "2748765",
+            "2775960",
+            "2775974",
+            "2775991",
+            "2808412",
+            "2808414",
+            "2808423",
+            "2819681",
+            "2819690",
+            "2819696",
+            "2819703",
+            "2843062",
+            "2843070"
+          ],
+          "train_series": [
+            "2748757",
+            "2748765",
+            "2775960",
+            "2775974",
+            "2775991",
+            "2808412",
+            "2808414",
+            "2808423",
+            "2819681",
+            "2819690"
+          ],
+          "holdout_series": [
+            "2819696",
+            "2819703",
+            "2843062",
+            "2843070"
+          ],
+          "results": [
+            {
+              "ability": "toxic-screen",
+              "zone": "Sector A3",
+              "train_hits": 84,
+              "train_sample": 85,
+              "train_share": 0.988,
+              "holdout_hits": 38,
+              "holdout_sample": 38,
+              "holdout_share": 1.0,
+              "holdout_ci_low": 0.908,
+              "holdout_ci_high": 1.0,
+              "series_with_habit_majority": 13,
+              "series_observed": 13,
+              "per_series": [
+                {
+                  "series": "2748765",
+                  "hits": 8,
+                  "sample": 8
+                },
+                {
+                  "series": "2775960",
+                  "hits": 8,
+                  "sample": 8
+                },
+                {
+                  "series": "2775974",
+                  "hits": 11,
+                  "sample": 12
+                },
+                {
+                  "series": "2775991",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2808412",
+                  "hits": 9,
+                  "sample": 9
+                },
+                {
+                  "series": "2808414",
+                  "hits": 10,
+                  "sample": 10
+                },
+                {
+                  "series": "2808423",
+                  "hits": 7,
+                  "sample": 7
+                },
+                {
+                  "series": "2819681",
+                  "hits": 13,
+                  "sample": 13
+                },
+                {
+                  "series": "2819690",
+                  "hits": 6,
+                  "sample": 6
+                },
+                {
+                  "series": "2819696",
+                  "hits": 9,
+                  "sample": 9
+                },
+                {
+                  "series": "2819703",
+                  "hits": 5,
+                  "sample": 5
+                },
+                {
+                  "series": "2843062",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2843070",
+                  "hits": 12,
+                  "sample": 12
+                }
+              ],
+              "cast_rounds": 122,
+              "eligible_rounds": 135
+            },
+            {
+              "ability": "fast-lane",
+              "zone": "Sector A3",
+              "train_hits": 6,
+              "train_sample": 7,
+              "train_share": 0.857,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 1,
+              "series_observed": 1,
+              "per_series": [
+                {
+                  "series": "2775974",
+                  "hits": 6,
+                  "sample": 7
+                }
+              ],
+              "cast_rounds": 6,
+              "eligible_rounds": 135
+            },
+            {
+              "ability": "high-gear",
+              "zone": "Sector A2",
+              "train_hits": 42,
+              "train_sample": 51,
+              "train_share": 0.824,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 1,
+              "series_observed": 1,
+              "per_series": [
+                {
+                  "series": "2775974",
+                  "hits": 42,
+                  "sample": 51
+                }
+              ],
+              "cast_rounds": 10,
+              "eligible_rounds": 135
+            },
+            {
+              "ability": "shear",
+              "zone": "Sector A2",
+              "train_hits": 41,
+              "train_sample": 57,
+              "train_share": 0.719,
+              "holdout_hits": 15,
+              "holdout_sample": 28,
+              "holdout_share": 0.536,
+              "holdout_ci_low": 0.358,
+              "holdout_ci_high": 0.705,
+              "series_with_habit_majority": 10,
+              "series_observed": 12,
+              "per_series": [
+                {
+                  "series": "2748757",
+                  "hits": 6,
+                  "sample": 9
+                },
+                {
+                  "series": "2748765",
+                  "hits": 3,
+                  "sample": 6
+                },
+                {
+                  "series": "2775960",
+                  "hits": 4,
+                  "sample": 6
+                },
+                {
+                  "series": "2808412",
+                  "hits": 4,
+                  "sample": 6
+                },
+                {
+                  "series": "2808414",
+                  "hits": 7,
+                  "sample": 8
+                },
+                {
+                  "series": "2808423",
+                  "hits": 5,
+                  "sample": 6
+                },
+                {
+                  "series": "2819681",
+                  "hits": 9,
+                  "sample": 11
+                },
+                {
+                  "series": "2819690",
+                  "hits": 3,
+                  "sample": 5
+                },
+                {
+                  "series": "2819696",
+                  "hits": 4,
+                  "sample": 7
+                },
+                {
+                  "series": "2819703",
+                  "hits": 3,
+                  "sample": 3
+                },
+                {
+                  "series": "2843062",
+                  "hits": 6,
+                  "sample": 10
+                },
+                {
+                  "series": "2843070",
+                  "hits": 2,
+                  "sample": 8
+                }
+              ],
+              "cast_rounds": 56,
+              "eligible_rounds": 135
+            },
+            {
+              "ability": "fakeout",
+              "zone": "Sector B1",
+              "train_hits": 11,
+              "train_sample": 16,
+              "train_share": 0.688,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 1,
+              "series_observed": 2,
+              "per_series": [
+                {
+                  "series": "2748757",
+                  "hits": 7,
+                  "sample": 8
+                },
+                {
+                  "series": "2775991",
+                  "hits": 4,
+                  "sample": 8
+                }
+              ],
+              "cast_rounds": 11,
+              "eligible_rounds": 135
+            }
+          ]
+        }
+      },
+      "brief_cards": {
+        "defense": {
+          "mode": "opponent",
+          "top_tendencies": [
+            {
+              "ability": "toxic-screen",
+              "zone": "Sector B2",
+              "hits": 145,
+              "sample": 145,
+              "hit_rounds": 145,
+              "share": 1.0,
+              "ci_low": 0.974,
+              "ci_high": 1.0,
+              "confidence": "high",
+              "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+              "warning": ""
+            },
+            {
+              "ability": "poison-cloud",
+              "zone": "Sector B1",
+              "hits": 119,
+              "sample": 136,
+              "hit_rounds": 115,
+              "share": 0.875,
+              "ci_low": 0.809,
+              "ci_high": 0.92,
+              "confidence": "high",
+              "action": "Pre-clear Sector B1 with recon/flash around t+1s before committing.",
+              "warning": ""
+            },
+            {
+              "ability": "razorvine",
+              "zone": "Sector B1",
+              "hits": 173,
+              "sample": 270,
+              "hit_rounds": 104,
+              "share": 0.641,
+              "ci_low": 0.582,
+              "ci_high": 0.696,
+              "confidence": "high",
+              "action": "Pre-clear Sector B1 with recon/flash around t+2s before committing.",
+              "warning": ""
+            }
+          ],
+          "adjustments": [
+            "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+            "Pre-clear Sector B1 with recon/flash around t+1s before committing.",
+            "Pre-clear Sector B1 with recon/flash around t+2s before committing.",
+            "Default with utility first into Sector B1: Operator holds it in 80% of rounds, early peek 20% (patient pixel angles)."
+          ],
+          "warnings": [],
+          "self_scout_weaknesses": [
+            "Predictable: our toxic-screen sits in Sector B2 in 145/145 events (100%, 95% CI 97%-100%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our poison-cloud sits in Sector B1 in 119/136 events (88%, 95% CI 81%-92%). An opponent who scouted us will pre-clear Sector B1 around t+1s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our razorvine sits in Sector B1 in 173/270 events (64%, 95% CI 58%-70%). An opponent who scouted us will pre-clear Sector B1 around t+2s. Practise a second setup and vary timing before this becomes a free read.",
+            "Operator tell: our unknown holds Sector B1 in 80% of Operator rounds, early peek 20% (patient pixel angles). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+          ]
+        },
+        "attack": {
+          "mode": "opponent",
+          "top_tendencies": [
+            {
+              "ability": "toxic-screen",
+              "zone": "Sector A3",
+              "hits": 122,
+              "sample": 123,
+              "hit_rounds": 122,
+              "share": 0.992,
+              "ci_low": 0.955,
+              "ci_high": 0.999,
+              "confidence": "high",
+              "action": "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+              "warning": ""
+            },
+            {
+              "ability": "high-gear",
+              "zone": "Sector A2",
+              "hits": 42,
+              "sample": 51,
+              "hit_rounds": 10,
+              "share": 0.824,
+              "ci_low": 0.697,
+              "ci_high": 0.904,
+              "confidence": "high",
+              "action": "Pre-clear Sector A2 with recon/flash around t+3s before committing.",
+              "warning": ""
+            },
+            {
+              "ability": "fakeout",
+              "zone": "Sector B1",
+              "hits": 11,
+              "sample": 16,
+              "hit_rounds": 11,
+              "share": 0.688,
+              "ci_low": 0.444,
+              "ci_high": 0.858,
+              "confidence": "low",
+              "action": "Pre-clear Sector B1 with recon/flash around t+37s before committing.",
+              "warning": "Low sample (16 events): treat as a hypothesis, scout more rounds before committing."
+            }
+          ],
+          "adjustments": [
+            "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+            "Pre-clear Sector A2 with recon/flash around t+3s before committing.",
+            "Pre-clear Sector B1 with recon/flash around t+37s before committing."
+          ],
+          "warnings": [
+            "fakeout in Sector B1: Low sample (16 events): treat as a hypothesis, scout more rounds before committing."
+          ],
+          "self_scout_weaknesses": [
+            "Predictable: our toxic-screen sits in Sector A3 in 122/123 events (99%, 95% CI 96%-100%). An opponent who scouted us will pre-clear Sector A3 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our high-gear sits in Sector A2 in 42/51 events (82%, 95% CI 70%-90%). An opponent who scouted us will pre-clear Sector A2 around t+3s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our fakeout sits in Sector B1 in 11/16 events (69%, 95% CI 44%-86%). An opponent who scouted us will pre-clear Sector B1 around t+37s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our shear sits in Sector A2 in 56/85 events (66%, 95% CI 55%-75%). An opponent who scouted us will pre-clear Sector A2 around t+11s. Practise a second setup and vary timing before this becomes a free read."
+          ]
+        }
+      }
+    },
+    {
+      "team": "Cloud9",
+      "map": "Lotus",
+      "sides": {
+        "defense": {
+          "side": "defense",
+          "series": [
+            "2748746",
+            "2748750",
+            "2748754",
+            "2775953",
+            "2775970",
+            "2775973",
+            "2819686",
+            "2819690",
+            "2819694",
+            "2819704",
+            "2843060",
+            "2843062",
+            "2843069"
+          ],
+          "train_series": [
+            "2748746",
+            "2748750",
+            "2748754",
+            "2775953",
+            "2775970",
+            "2775973",
+            "2819686",
+            "2819690",
+            "2819694",
+            "2819704"
+          ],
+          "holdout_series": [
+            "2843060",
+            "2843062",
+            "2843069"
+          ],
+          "results": [
+            {
+              "ability": "toxic-screen",
+              "zone": "Sector B2",
+              "train_hits": 36,
+              "train_sample": 36,
+              "train_share": 1.0,
+              "holdout_hits": 35,
+              "holdout_sample": 35,
+              "holdout_share": 1.0,
+              "holdout_ci_low": 0.901,
+              "holdout_ci_high": 1.0,
+              "series_with_habit_majority": 7,
+              "series_observed": 7,
+              "per_series": [
+                {
+                  "series": "2819686",
+                  "hits": 8,
+                  "sample": 8
+                },
+                {
+                  "series": "2819690",
+                  "hits": 6,
+                  "sample": 6
+                },
+                {
+                  "series": "2819694",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2819704",
+                  "hits": 10,
+                  "sample": 10
+                },
+                {
+                  "series": "2843060",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2843062",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2843069",
+                  "hits": 11,
+                  "sample": 11
+                }
+              ],
+              "cast_rounds": 71,
+              "eligible_rounds": 134
+            },
+            {
+              "ability": "cyber-cage",
+              "zone": "Sector B1",
+              "train_hits": 35,
+              "train_sample": 40,
+              "train_share": 0.875,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 2,
+              "series_observed": 2,
+              "per_series": [
+                {
+                  "series": "2775970",
+                  "hits": 18,
+                  "sample": 21
+                },
+                {
+                  "series": "2775973",
+                  "hits": 17,
+                  "sample": 19
+                }
+              ],
+              "cast_rounds": 20,
+              "eligible_rounds": 134
+            },
+            {
+              "ability": "boom-bot",
+              "zone": "Sector B3",
+              "train_hits": 16,
+              "train_sample": 21,
+              "train_share": 0.762,
+              "holdout_hits": 4,
+              "holdout_sample": 16,
+              "holdout_share": 0.25,
+              "holdout_ci_low": 0.102,
+              "holdout_ci_high": 0.495,
+              "series_with_habit_majority": 3,
+              "series_observed": 7,
+              "per_series": [
+                {
+                  "series": "2748746",
+                  "hits": 7,
+                  "sample": 8
+                },
+                {
+                  "series": "2748750",
+                  "hits": 1,
+                  "sample": 2
+                },
+                {
+                  "series": "2748754",
+                  "hits": 5,
+                  "sample": 7
+                },
+                {
+                  "series": "2775953",
+                  "hits": 3,
+                  "sample": 4
+                },
+                {
+                  "series": "2843060",
+                  "hits": 2,
+                  "sample": 6
+                },
+                {
+                  "series": "2843062",
+                  "hits": 1,
+                  "sample": 3
+                },
+                {
+                  "series": "2843069",
+                  "hits": 1,
+                  "sample": 7
+                }
+              ],
+              "cast_rounds": 20,
+              "eligible_rounds": 134
+            },
+            {
+              "ability": "armageddon",
+              "zone": "Sector B1",
+              "train_hits": 5,
+              "train_sample": 8,
+              "train_share": 0.625,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 2,
+              "series_observed": 5,
+              "per_series": [
+                {
+                  "series": "2748746",
+                  "hits": 3,
+                  "sample": 3
+                },
+                {
+                  "series": "2748754",
+                  "hits": 1,
+                  "sample": 1
+                },
+                {
+                  "series": "2775953",
+                  "hits": 0,
+                  "sample": 1
+                },
+                {
+                  "series": "2775970",
+                  "hits": 0,
+                  "sample": 1
+                },
+                {
+                  "series": "2775973",
+                  "hits": 1,
+                  "sample": 2
+                }
+              ],
+              "cast_rounds": 5,
+              "eligible_rounds": 134
+            },
+            {
+              "ability": "spycam",
+              "zone": "Sector B1",
+              "train_hits": 19,
+              "train_sample": 31,
+              "train_share": 0.613,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 2,
+              "series_observed": 2,
+              "per_series": [
+                {
+                  "series": "2775970",
+                  "hits": 10,
+                  "sample": 14
+                },
+                {
+                  "series": "2775973",
+                  "hits": 9,
+                  "sample": 17
+                }
+              ],
+              "cast_rounds": 19,
+              "eligible_rounds": 134
+            }
+          ]
+        },
+        "attack": {
+          "side": "attack",
+          "series": [
+            "2748746",
+            "2748750",
+            "2748754",
+            "2775953",
+            "2775970",
+            "2775973",
+            "2819686",
+            "2819690",
+            "2819694",
+            "2819704",
+            "2843060",
+            "2843062",
+            "2843069"
+          ],
+          "train_series": [
+            "2748746",
+            "2748750",
+            "2748754",
+            "2775953",
+            "2775970",
+            "2775973",
+            "2819686",
+            "2819690",
+            "2819694",
+            "2819704"
+          ],
+          "holdout_series": [
+            "2843060",
+            "2843062",
+            "2843069"
+          ],
+          "results": [
+            {
+              "ability": "shear",
+              "zone": "Sector A2",
+              "train_hits": 49,
+              "train_sample": 49,
+              "train_share": 1.0,
+              "holdout_hits": 35,
+              "holdout_sample": 37,
+              "holdout_share": 0.946,
+              "holdout_ci_low": 0.823,
+              "holdout_ci_high": 0.985,
+              "series_with_habit_majority": 7,
+              "series_observed": 7,
+              "per_series": [
+                {
+                  "series": "2819686",
+                  "hits": 14,
+                  "sample": 14
+                },
+                {
+                  "series": "2819690",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2819694",
+                  "hits": 11,
+                  "sample": 11
+                },
+                {
+                  "series": "2819704",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2843060",
+                  "hits": 13,
+                  "sample": 14
+                },
+                {
+                  "series": "2843062",
+                  "hits": 10,
+                  "sample": 11
+                },
+                {
+                  "series": "2843069",
+                  "hits": 12,
+                  "sample": 12
+                }
+              ],
+              "cast_rounds": 75,
+              "eligible_rounds": 155
+            },
+            {
+              "ability": "toxic-screen",
+              "zone": "Sector A3",
+              "train_hits": 40,
+              "train_sample": 44,
+              "train_share": 0.909,
+              "holdout_hits": 35,
+              "holdout_sample": 35,
+              "holdout_share": 1.0,
+              "holdout_ci_low": 0.901,
+              "holdout_ci_high": 1.0,
+              "series_with_habit_majority": 7,
+              "series_observed": 7,
+              "per_series": [
+                {
+                  "series": "2819686",
+                  "hits": 8,
+                  "sample": 12
+                },
+                {
+                  "series": "2819690",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2819694",
+                  "hits": 8,
+                  "sample": 8
+                },
+                {
+                  "series": "2819704",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2843060",
+                  "hits": 12,
+                  "sample": 12
+                },
+                {
+                  "series": "2843062",
+                  "hits": 11,
+                  "sample": 11
+                },
+                {
+                  "series": "2843069",
+                  "hits": 12,
+                  "sample": 12
+                }
+              ],
+              "cast_rounds": 75,
+              "eligible_rounds": 155
+            },
+            {
+              "ability": "trapwire",
+              "zone": "Sector A2",
+              "train_hits": 39,
+              "train_sample": 59,
+              "train_share": 0.661,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 2,
+              "series_observed": 2,
+              "per_series": [
+                {
+                  "series": "2775970",
+                  "hits": 20,
+                  "sample": 27
+                },
+                {
+                  "series": "2775973",
+                  "hits": 19,
+                  "sample": 32
+                }
+              ],
+              "cast_rounds": 27,
+              "eligible_rounds": 155
+            },
+            {
+              "ability": "poison-cloud",
+              "zone": "Sector A3",
+              "train_hits": 23,
+              "train_sample": 35,
+              "train_share": 0.657,
+              "holdout_hits": 18,
+              "holdout_sample": 28,
+              "holdout_share": 0.643,
+              "holdout_ci_low": 0.458,
+              "holdout_ci_high": 0.793,
+              "series_with_habit_majority": 5,
+              "series_observed": 7,
+              "per_series": [
+                {
+                  "series": "2819686",
+                  "hits": 8,
+                  "sample": 11
+                },
+                {
+                  "series": "2819690",
+                  "hits": 6,
+                  "sample": 10
+                },
+                {
+                  "series": "2819694",
+                  "hits": 1,
+                  "sample": 4
+                },
+                {
+                  "series": "2819704",
+                  "hits": 8,
+                  "sample": 10
+                },
+                {
+                  "series": "2843060",
+                  "hits": 8,
+                  "sample": 9
+                },
+                {
+                  "series": "2843062",
+                  "hits": 6,
+                  "sample": 11
+                },
+                {
+                  "series": "2843069",
+                  "hits": 4,
+                  "sample": 8
+                }
+              ],
+              "cast_rounds": 41,
+              "eligible_rounds": 155
+            },
+            {
+              "ability": "spycam",
+              "zone": "Sector A2",
+              "train_hits": 23,
+              "train_sample": 39,
+              "train_share": 0.59,
+              "holdout_hits": 0,
+              "holdout_sample": 0,
+              "holdout_share": null,
+              "holdout_ci_low": null,
+              "holdout_ci_high": null,
+              "series_with_habit_majority": 1,
+              "series_observed": 2,
+              "per_series": [
+                {
+                  "series": "2775970",
+                  "hits": 13,
+                  "sample": 17
+                },
+                {
+                  "series": "2775973",
+                  "hits": 10,
+                  "sample": 22
+                }
+              ],
+              "cast_rounds": 23,
+              "eligible_rounds": 155
+            }
+          ]
+        }
+      },
+      "brief_cards": {
+        "defense": {
+          "mode": "opponent",
+          "top_tendencies": [
+            {
+              "ability": "toxic-screen",
+              "zone": "Sector B2",
+              "hits": 71,
+              "sample": 71,
+              "hit_rounds": 71,
+              "share": 1.0,
+              "ci_low": 0.949,
+              "ci_high": 1.0,
+              "confidence": "high",
+              "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+              "warning": ""
+            },
+            {
+              "ability": "cyber-cage",
+              "zone": "Sector B1",
+              "hits": 35,
+              "sample": 40,
+              "hit_rounds": 20,
+              "share": 0.875,
+              "ci_low": 0.739,
+              "ci_high": 0.945,
+              "confidence": "medium",
+              "action": "Pre-clear Sector B1 with recon/flash around t+0s before committing.",
+              "warning": ""
+            },
+            {
+              "ability": "razorvine",
+              "zone": "Sector B1",
+              "hits": 85,
+              "sample": 131,
+              "hit_rounds": 54,
+              "share": 0.649,
+              "ci_low": 0.564,
+              "ci_high": 0.725,
+              "confidence": "high",
+              "action": "Pre-clear Sector B1 with recon/flash around t+2s before committing.",
+              "warning": ""
+            }
+          ],
+          "adjustments": [
+            "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+            "Pre-clear Sector B1 with recon/flash around t+0s before committing.",
+            "Pre-clear Sector B1 with recon/flash around t+2s before committing."
+          ],
+          "warnings": [],
+          "self_scout_weaknesses": [
+            "Predictable: our toxic-screen sits in Sector B2 in 71/71 events (100%, 95% CI 95%-100%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our cyber-cage sits in Sector B1 in 35/40 events (88%, 95% CI 74%-94%). An opponent who scouted us will pre-clear Sector B1 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our razorvine sits in Sector B1 in 85/131 events (65%, 95% CI 56%-72%). An opponent who scouted us will pre-clear Sector B1 around t+2s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our poison-cloud sits in Sector B1 in 38/60 events (63%, 95% CI 51%-74%). An opponent who scouted us will pre-clear Sector B1 around t+0s. Practise a second setup and vary timing before this becomes a free read."
+          ]
+        },
+        "attack": {
+          "mode": "opponent",
+          "top_tendencies": [
+            {
+              "ability": "shear",
+              "zone": "Sector A2",
+              "hits": 84,
+              "sample": 86,
+              "hit_rounds": 75,
+              "share": 0.977,
+              "ci_low": 0.919,
+              "ci_high": 0.994,
+              "confidence": "high",
+              "action": "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+              "warning": ""
+            },
+            {
+              "ability": "toxic-screen",
+              "zone": "Sector A3",
+              "hits": 75,
+              "sample": 79,
+              "hit_rounds": 75,
+              "share": 0.949,
+              "ci_low": 0.877,
+              "ci_high": 0.98,
+              "confidence": "high",
+              "action": "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+              "warning": ""
+            },
+            {
+              "ability": "trapwire",
+              "zone": "Sector A2",
+              "hits": 39,
+              "sample": 59,
+              "hit_rounds": 27,
+              "share": 0.661,
+              "ci_low": 0.534,
+              "ci_high": 0.769,
+              "confidence": "high",
+              "action": "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+              "warning": ""
+            }
+          ],
+          "adjustments": [
+            "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+            "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+            "Pre-clear Sector A2 with recon/flash around t+0s before committing."
+          ],
+          "warnings": [],
+          "self_scout_weaknesses": [
+            "Predictable: our shear sits in Sector A2 in 84/86 events (98%, 95% CI 92%-99%). An opponent who scouted us will pre-clear Sector A2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our toxic-screen sits in Sector A3 in 75/79 events (95%, 95% CI 88%-98%). An opponent who scouted us will pre-clear Sector A3 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our trapwire sits in Sector A2 in 39/59 events (66%, 95% CI 53%-77%). An opponent who scouted us will pre-clear Sector A2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our poison-cloud sits in Sector A3 in 41/63 events (65%, 95% CI 53%-76%). An opponent who scouted us will pre-clear Sector A3 around t+1s. Practise a second setup and vary timing before this becomes a free read.",
+            "Predictable: our spycam sits in Sector A2 in 23/39 events (59%, 95% CI 43%-73%). An opponent who scouted us will pre-clear Sector A2 around t+0s. Practise a second setup and vary timing before this becomes a free read."
+          ]
+        }
+      }
+    }
+  ]
+}

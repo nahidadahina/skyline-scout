@@ -1,0 +1,229 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Cloud9",
+  "map": "Lotus",
+  "side": "",
+  "series": [
+    "2748746",
+    "2748750",
+    "2748754",
+    "2775953",
+    "2775970",
+    "2775973",
+    "2819686",
+    "2819690",
+    "2819694",
+    "2819704",
+    "2843060",
+    "2843062",
+    "2843069",
+    "2972877",
+    "2972893",
+    "2972904",
+    "2972913",
+    "2972924",
+    "2972926",
+    "2972936"
+  ],
+  "evidence": {
+    "events": 4985,
+    "rounds": 289,
+    "matches": 13,
+    "utility_events": 4979,
+    "operator_events": 6
+  },
+  "tendencies": [
+    {
+      "ability": "shear",
+      "zone": "Sector A2",
+      "hits": 84,
+      "sample": 163,
+      "hit_rounds": 75,
+      "sample_rounds": 146,
+      "players": [
+        "Xeppaa"
+      ],
+      "share": 0.515,
+      "ci_low": 0.439,
+      "ci_high": 0.591,
+      "round_win_rate": 0.524,
+      "avg_time_s": 0.3
+    },
+    {
+      "ability": "cyber-cage",
+      "zone": "Sector B1",
+      "hits": 40,
+      "sample": 79,
+      "hit_rounds": 25,
+      "sample_rounds": 47,
+      "players": [
+        "neT"
+      ],
+      "share": 0.506,
+      "ci_low": 0.398,
+      "ci_high": 0.614,
+      "round_win_rate": 0.5,
+      "avg_time_s": 6.9
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector A3",
+      "hits": 75,
+      "sample": 150,
+      "hit_rounds": 75,
+      "sample_rounds": 150,
+      "players": [
+        "neT"
+      ],
+      "share": 0.5,
+      "ci_low": 0.421,
+      "ci_high": 0.579,
+      "round_win_rate": 0.52,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "razorvine",
+      "zone": "Sector B1",
+      "hits": 122,
+      "sample": 246,
+      "hit_rounds": 75,
+      "sample_rounds": 132,
+      "players": [
+        "Xeppaa"
+      ],
+      "share": 0.496,
+      "ci_low": 0.434,
+      "ci_high": 0.558,
+      "round_win_rate": 0.525,
+      "avg_time_s": 16.0
+    },
+    {
+      "ability": "relay-bolt",
+      "zone": "Sector B3",
+      "hits": 40,
+      "sample": 91,
+      "hit_rounds": 40,
+      "sample_rounds": 90,
+      "players": [
+        "OXY"
+      ],
+      "share": 0.44,
+      "ci_low": 0.342,
+      "ci_high": 0.542,
+      "round_win_rate": 0.55,
+      "avg_time_s": 17.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 6,
+    "timing_buckets": {
+      "0-20s": 0,
+      "20-40s": 4,
+      "40-70s": 0,
+      "70s+": 2
+    },
+    "early_share": 0.0,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector C3",
+        "count": 4,
+        "share": 0.667
+      },
+      {
+        "zone": "Sector B2",
+        "count": 2,
+        "share": 0.333
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.667
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 6,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 4,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C3",
+          "count": 4,
+          "share": 0.667
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.333
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.667,
+      "player": "OXY",
+      "team": "Cloud9",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "shear",
+        "zone": "Sector A2",
+        "hits": 84,
+        "sample": 163,
+        "hit_rounds": 75,
+        "share": 0.515,
+        "ci_low": 0.439,
+        "ci_high": 0.591,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "cyber-cage",
+        "zone": "Sector B1",
+        "hits": 40,
+        "sample": 79,
+        "hit_rounds": 25,
+        "share": 0.506,
+        "ci_low": 0.398,
+        "ci_high": 0.614,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+7s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector A3",
+        "hits": 75,
+        "sample": 150,
+        "hit_rounds": 75,
+        "share": 0.5,
+        "ci_low": 0.421,
+        "ci_high": 0.579,
+        "confidence": "high",
+        "action": "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+7s before committing.",
+      "Pre-clear Sector A3 with recon/flash around t+0s before committing."
+    ],
+    "warnings": [],
+    "self_scout_weaknesses": [
+      "Predictable: our shear sits in Sector A2 in 84/163 events (52%, 95% CI 44%-59%). An opponent who scouted us will pre-clear Sector A2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our cyber-cage sits in Sector B1 in 40/79 events (51%, 95% CI 40%-61%). An opponent who scouted us will pre-clear Sector B1 around t+7s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector A3 in 75/150 events (50%, 95% CI 42%-58%). An opponent who scouted us will pre-clear Sector A3 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our razorvine sits in Sector B1 in 122/246 events (50%, 95% CI 43%-56%). An opponent who scouted us will pre-clear Sector B1 around t+16s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

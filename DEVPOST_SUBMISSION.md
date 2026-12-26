@@ -1,7 +1,8 @@
 # Devpost submission draft — Skyline Scout
 
-> Draft only. Nothing has been submitted. Final submission uses the
-> entrant's own Devpost / GitHub / YouTube accounts.
+> Submitted 2026-12-26 under the entrant's own accounts; editable
+> until the deadline. This file tracks the live copy plus updates
+> queued for the next edit.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
 > Placement & Operator Profiler**
 > Deadline: Jan 12, 2027, 11:00 am Pacific (Jan 13, 03:00 Beijing)
@@ -40,7 +41,7 @@ those events into calls a coach can make in the veto room.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 11 unit tests.
+  exports. 16 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -49,7 +50,12 @@ those events into calls a coach can make in the veto room.
   173/270 (64%, CI 58-70%). Positions are cast positions (GRID
   provides no landing locations), Operator rows are damage/kill
   engagements, and only aggregates are committed per the data
-  licence.
+  licence. A second slice runs the unchanged pipeline on Cloud9 /
+  Lotus (13 series, 289 rounds, 4,985 events).
+- **Holdout validation:** tendencies frozen on the first 10 series
+  and measured unchanged on the rest (docs/VALIDATION.md).
+  Sentinels poison-cloud held (84% train → 95% holdout, 37/39);
+  Cloud9 boom-bot collapsed (76% → 25%) and stays in the table.
 
 ## How we built it
 Python standard library only — zero dependencies, runs offline with
@@ -95,7 +101,7 @@ Python, vanilla JavaScript, HTML/CSS canvas, PyCharm Community Edition.
 - Code repository: https://github.com/nahidadahina/skyline-scout
 - Working demo: run `python3 app.py`, open http://127.0.0.1:8765
   (or hosted demo URL — to be added)
-- Demo video: <YOUTUBE URL — to be added, < 3 minutes>
+- Demo video: https://youtu.be/peo_Wfx5_mI (119s, public)
 
 ## Methodology write-up
 Events are normalised to a 0–100 plane and assigned to named tactical

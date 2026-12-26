@@ -270,6 +270,78 @@ def zone_tendencies(events: list[Event], top_n: int = 5) -> list[dict]:
     return tendencies[:top_n]
 
 
+def series_key(match_id: str) -> str:
+    """Series identifier inside a match_id (GRID ids embed the series)."""
+    parts = match_id.split("-")
+    return parts[1] if len(parts) > 2 and parts[0] == "grid" else match_id
+
+
+def holdout_validation(events: list[Event], side: str = "",
+                       train_series: int = 10, top_n: int = 5) -> dict:
+    """Chronological holdout: freeze tendencies on early series, test late.
+
+    Observed series for the selected side are ordered by their numeric GRID
+    id (chronological for the starter data). Tendencies are selected on the
+    first ``train_series`` series only, then the same (ability, zone) share
+    is measured on the remaining series without retuning — so a habit that
+    was noise in training visibly fails instead of being re-picked. Also
+    reports the round-opportunity denominator: in how many observed rounds
+    on this side the cast happened at all. Rounds without any events cannot
+    be counted.
+    """
+    if train_series < 0:
+        raise ValueError("train_series must be non-negative")
+    observed = [e for e in events if not side or e.side == side]
+    util = [e for e in observed if e.event_type == "utility"]
+    series = sorted({series_key(e.match_id) for e in observed},
+                    key=lambda s: (len(s), s))
+    if len(series) <= train_series:
+        return {"side": side, "series": series, "train_series": series,
+                "holdout_series": [], "results": []}
+    train_ids, hold_ids = series[:train_series], series[train_series:]
+    train_id_set, hold_id_set = set(train_ids), set(hold_ids)
+    train = [e for e in util if series_key(e.match_id) in train_id_set]
+    hold = [e for e in util if series_key(e.match_id) in hold_id_set]
+    eligible_rounds = {(e.match_id, e.round_no) for e in observed}
+    results = []
+    for tendency in zone_tendencies(train, top_n=top_n):
+        ability, zone = tendency["ability"], tendency["zone"]
+        hold_ability = [e for e in hold if e.ability == ability]
+        hold_hits = [e for e in hold_ability if e.zone == zone]
+        per_series = []
+        for sid in series:
+            group = [e for e in util if e.ability == ability
+                     and series_key(e.match_id) == sid]
+            if group:
+                per_series.append({
+                    "series": sid,
+                    "hits": sum(1 for e in group if e.zone == zone),
+                    "sample": len(group),
+                })
+        cast_rounds = {(e.match_id, e.round_no) for e in util
+                       if e.ability == ability and e.zone == zone}
+        low, high = wilson_interval(len(hold_hits), len(hold_ability))
+        results.append({
+            "ability": ability, "zone": zone,
+            "train_hits": tendency["hits"], "train_sample": tendency["sample"],
+            "train_share": tendency["share"],
+            "holdout_hits": len(hold_hits),
+            "holdout_sample": len(hold_ability),
+            "holdout_share": round(len(hold_hits) / len(hold_ability), 3)
+            if hold_ability else None,
+            "holdout_ci_low": round(low, 3) if hold_ability else None,
+            "holdout_ci_high": round(high, 3) if hold_ability else None,
+            "series_with_habit_majority": sum(
+                1 for p in per_series if p["hits"] * 2 > p["sample"]),
+            "series_observed": len(per_series),
+            "per_series": per_series,
+            "cast_rounds": len(cast_rounds),
+            "eligible_rounds": len(eligible_rounds),
+        })
+    return {"side": side, "series": series, "train_series": train_ids,
+            "holdout_series": hold_ids, "results": results}
+
+
 def operator_profile(events: list[Event]) -> dict:
     """Summarise Operator setups: timing buckets, zones, aggression."""
     ops = [e for e in events if e.event_type == "operator"]

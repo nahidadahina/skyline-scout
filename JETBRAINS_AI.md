@@ -34,11 +34,17 @@ dependencies so any judge can evaluate it.
 - The committed `.idea/` project files let PyCharm open the project
   with the correct module/SDK settings; `docs/inspection/` holds the
   local inspection report.
-- **Pending (not yet claimed):** JetBrains AI Ultimate licence codes
-  are issued by the hackathon after registration; once redeemed, an
-  AI-assisted improvement inside PyCharm will be run and recorded here
-  with before/after test results. Formatting alone is not presented
-  as an AI contribution.
+- **Junie (JetBrains AI Ultimate, redeemed 2026-12-26):** Junie CLI
+  26.12.2 was run against this repository with the task: review
+  `holdout_validation`, add edge-case tests (empty train set, tendency
+  collapsing in holdout, missing ability), fix bugs found. Junie
+  corrected chronological split handling, observed-round counts and
+  missing-sample confidence intervals, rejected negative training
+  sizes, and added regression tests. Before: 12 tests. After:
+  **16 tests, all passing** (`python3 -m unittest discover -s tests`),
+  re-verified by the entrant's agent; holdout headline numbers
+  unchanged (poison-cloud 84% -> 95%, boom-bot 76% -> 25%).
+  JetBrains Air was not used.
 
 ## Human Review
 The entrant set the constraints (zero cost, zero dependencies, no
@@ -49,7 +55,9 @@ after tests and numeric checks passed.
 
 ## Verified Result
 - Unit tests: see `docs/inspection/inspection-report.md` for the
-  latest run (10 tests, all passing at time of writing).
+  latest run (16 tests, all passing).
 - Planted tendency recovered end-to-end: Trapwire in B Link
   121/168 events (72%, 95% CI 65–78%); Operator early peek 86%.
+- Real GRID validation on two slices (Sentinels + Cloud9, Lotus)
+  with chronological holdout: see `docs/VALIDATION.md`.
 - Zero third-party packages; `python3 app.py` runs the full product.

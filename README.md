@@ -5,7 +5,11 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 Coaches burn hours scrubbing VODs to learn where an opponent's Sentinel
 utility sits and when their Operator player peeks. Skyline Scout turns
 round-event telemetry into an instantly readable game plan — evidence,
-not impressions.
+not impressions. On real GRID data it finds, for example, that
+Sentinels cast defensive poison-cloud from one sector in 119/136
+events (88%) — and proves the habit survives unseen series
+(84% on the first 10 series, 95% on the held-out last 4;
+[docs/VALIDATION.md](docs/VALIDATION.md)).
 
 ![Sentinels on Lotus cast-sector heatmap](docs/grid-heatmap.svg)
 
@@ -76,6 +80,15 @@ tendencies (cast positions — GRID does not provide landing locations):
   average t+2.4s, 69% round win rate
 - `toxic-screen` cast from Sector B2 in **145/145 (100%)** during setup
 
+A second slice runs the unchanged pipeline on **Cloud9, Lotus,
+13 series / 289 rounds / 4,985 events**
+(`docs/grid-cloud9-lotus-aggregate.json`), and
+`tools/validate.py` runs a chronological holdout on both slices:
+tendencies frozen on the first 10 series, measured unchanged on the
+rest — including the habits that collapse (Cloud9 boom-bot 76% →
+25%), because a scouting tool that hides its misses is just
+impressions with charts.
+
 Aggregate results: `docs/grid-sentinels-lotus-aggregate.json`;
 real cast-position heatmap: `docs/grid-heatmap.svg`. Operator rows
 are Operator damage/kill *engagements* (only 14 in this slice — the
@@ -128,8 +141,7 @@ code-style scheme:
 ```
 
 Open the folder in PyCharm to get inspections, the unit-test runner, and
-refactoring over the typed, dependency-free codebase; commit the
-generated `.idea` folder as supporting evidence, per the hackathon's
+refactoring over the typed, dependency-free codebase; the committed `.idea` folder is supporting evidence, per the hackathon's
 encouragement. See `AI_SHOWCASE.md` for the AI-assisted workflow story.
 
 ## Project layout
@@ -141,6 +153,7 @@ static/                 dashboard (vanilla HTML/CSS/JS, canvas heatmap)
 data/sample_events.csv  synthetic demo dataset
 tools/generate_sample.py  seeded data generator
 tools/grid_adapter.py     GRID starter-data adapter (real telemetry)
+tools/validate.py         chronological holdout validation (aggregates)
 tests/test_analysis.py  unit tests
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
