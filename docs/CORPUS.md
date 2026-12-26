@@ -24,7 +24,11 @@ Every team x map slice with >= 8 series (126 slices of 1094 team x map combinati
 - **do-not-act** (282): collapsed on holdout — the habit moved; re-scout, do not plan around the old zone.
 - **no-evidence** (521): no holdout casts — the composition changed; the tool says so instead of guessing.
 
-Per-slice tendencies, verdicts and grades: [grid-corpus-summary.json](grid-corpus-summary.json). Headline slices with full per-series tables: [VALIDATION-EXPANDED.md](VALIDATION-EXPANDED.md).
+### Inside the act grade: team-specific or generic?
+
+Of the 190 act tendencies, the league baseline (modal sector of other teams, same map/side/ability) picks the **same zone for 172** and a **different zone for 4** (14 have no league casts). Cast-weighted holdout share, team zone vs league zone on the same tendencies: all act with league data **83.8% vs 82.1%** (6,663 holdout casts); different-zone subset **91.7% vs 1.7%** (4 tendencies, 121 holdout casts). Same-zone act tendencies confirm a generic league pattern; different-zone ones are where team-specific scouting earns its keep. Deep cases with coach actions: [act-cases.md](act-cases.md); full ranking in the JSON (`act_analysis.ranked_team_specific_cases`, scored by share difference x holdout sample).
+
+Per-slice tendencies, verdicts, grades and per-tendency league fields: [grid-corpus-summary.json](grid-corpus-summary.json). Headline slices with full per-series tables: [VALIDATION-EXPANDED.md](VALIDATION-EXPANDED.md).
 
 ## Largest slices
 

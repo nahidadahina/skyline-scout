@@ -189,6 +189,95 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(report["verdict_totals"]["untested"], 1)
         self.assertIn("N/A", markdown)
 
+    def test_per_tendency_league_fields_and_null_semantics(self):
+        train = {("T", "lotus", "defense", "x", "A"): 30,
+                 ("T", "lotus", "defense", "y", "A"): 5,
+                 ("T", "lotus", "defense", "z", "A"): 5,
+                 ("other", "lotus", "defense", "x", "B"): 9,
+                 ("other", "lotus", "defense", "z", "A"): 9}
+        hold = {("T", "lotus", "defense", "x", "A"): 24,
+                ("T", "lotus", "defense", "x", "B"): 6,
+                ("T", "lotus", "defense", "y", "A"): 3}
+        report, _ = run_corpus({"0": train, "6": hold})
+        rows = {r["ability"]: r
+                for r in report["slices"][0]["sides"]["defense"]}
+        # x: league modal zone B differs from team zone A.
+        self.assertEqual(rows["x"]["league_zone"], "B")
+        self.assertIs(rows["x"]["league_same_zone"], False)
+        self.assertEqual(rows["x"]["league_holdout_hits"], 6)
+        self.assertEqual(rows["x"]["league_holdout_share"], 0.2)
+        self.assertEqual(rows["x"]["action_grade"], "act")
+        # y: holdout casts but no other-team casts -> league nulls.
+        for field in ("league_zone", "league_same_zone",
+                      "league_holdout_hits", "league_holdout_share"):
+            self.assertIsNone(rows["y"][field], field)
+        # z: league casts exist but no holdout casts -> league nulls.
+        self.assertEqual(rows["z"]["holdout_sample"], 0)
+        for field in ("league_zone", "league_same_zone",
+                      "league_holdout_hits", "league_holdout_share"):
+            self.assertIsNone(rows["z"][field], field)
+
+    def test_act_analysis_counts_weighting_and_ranking(self):
+        def row(ability, grade, hits, sample, league_zone, league_hits):
+            return {"team": "Team", "map": "Lotus", "side": "defense",
+                    "ability": ability, "zone": "A",
+                    "train_hits": hits, "train_sample": sample,
+                    "train_share": round(hits / sample, 3),
+                    "holdout_hits": hits, "holdout_sample": sample,
+                    "holdout_share": round(hits / sample, 3),
+                    "holdout_ci_low": 0.6, "holdout_ci_high": 0.9,
+                    "action_grade": grade, "league_zone": league_zone,
+                    "league_same_zone": league_zone == "A"
+                    if league_zone else None,
+                    "league_holdout_hits": league_hits,
+                    "league_holdout_share":
+                        round(league_hits / sample, 3)
+                        if league_hits is not None else None}
+        tested = [
+            row("same", "act", 24, 30, "A", 24),
+            row("diff-big", "act", 40, 50, "B", 5),
+            row("diff-small", "act", 18, 20, "B", 2),
+            row("diff-behind", "act", 21, 40, "B", 25),
+            row("no-league", "act", 20, 25, None, None),
+            row("watch-diff", "watch", 9, 10, "B", 0),
+        ]
+        a = corpus.act_analysis(tested)
+        self.assertEqual(a["act_total"], 5)
+        self.assertEqual((a["league_same_zone"],
+                          a["league_different_zone"],
+                          a["league_unknown"]), (1, 3, 1))
+        self.assertEqual(a["league_same_zone"]
+                         + a["league_different_zone"]
+                         + a["league_unknown"], a["act_total"])
+        all_act = a["all_act_with_league"]
+        self.assertEqual(all_act["tendencies"], 4)
+        self.assertEqual(all_act["holdout_sample"], 140)
+        self.assertEqual(all_act["team_cast_weighted_share"],
+                         round(103 / 140, 3))
+        self.assertEqual(all_act["league_cast_weighted_share"],
+                         round(56 / 140, 3))
+        diff = a["different_zone"]
+        self.assertEqual(diff["tendencies"], 3)
+        self.assertEqual(diff["team_cast_weighted_share"],
+                         round(79 / 110, 3))
+        self.assertEqual(diff["league_cast_weighted_share"],
+                         round(32 / 110, 3))
+        ranked = a["ranked_team_specific_cases"]
+        # diff-behind (team share below league) is excluded; ranking
+        # is by difference x sample = excess hits (35 before 16).
+        self.assertEqual([r["ability"] for r in ranked],
+                         ["diff-big", "diff-small"])
+        self.assertEqual(ranked[0]["score"], 35.0)
+        self.assertEqual(ranked[0]["difference"], 0.7)
+        self.assertEqual(a["different_zone_team_ahead"], 2)
+
+    def test_act_analysis_empty_is_reported_without_crashing(self):
+        a = corpus.act_analysis([])
+        self.assertEqual(a["act_total"], 0)
+        self.assertIsNone(
+            a["all_act_with_league"]["team_cast_weighted_share"])
+        self.assertEqual(a["ranked_team_specific_cases"], [])
+
     def test_missing_league_evidence_is_unknown_not_zero(self):
         casts = {("T", "lotus", "defense", "x", "A"): 1}
         report, markdown = run_corpus({"0": casts, "6": casts})

@@ -1,0 +1,554 @@
+{
+ "source": "Derived from docs/grid-corpus-summary.json (tools/corpus.py over the GRID starter data; aggregates only, no raw data). Every number below reproduces from that file's per-tendency rows; tests/test_act_cases.py verifies it.",
+ "method": "act = held on holdout, >=20 holdout casts, Wilson CI low >= 50%. League zone = modal cast sector of all OTHER teams on the same map/side/ability over the slice's train series (i.e. the opponents faced in those series), scored on this team's holdout casts. League fields are null when there are no holdout casts or no other-team casts. Score = (team holdout share - league holdout share) x holdout sample = excess holdout casts in the team zone vs the league zone.",
+ "selection": "Strict team-specific act cases (act grade, league zone different, holdout sample >=20) number only 4 in the whole corpus; all of them are listed, ranked by score. To reach a usable case set without relabelling, three further act cases with NO league baseline (no other-team casts in the train series) are listed separately as act_no_league_baseline — strong team habits generic prep cannot describe, but not proven different from a league pattern. Counterexamples show a generic same-zone act habit, a collapsed habit, and a different-zone habit that only earns watch grade.",
+ "act_headline": {
+  "act_total": 190,
+  "league_same_zone": 172,
+  "league_different_zone": 4,
+  "league_unknown": 14,
+  "all_act_with_league": {
+   "tendencies": 176,
+   "holdout_sample": 6663,
+   "team_hits": 5581,
+   "team_cast_weighted_share": 0.838,
+   "league_hits": 5472,
+   "league_cast_weighted_share": 0.821,
+   "difference": 0.016
+  },
+  "same_zone": {
+   "tendencies": 172,
+   "holdout_sample": 6542,
+   "team_hits": 5470,
+   "team_cast_weighted_share": 0.836,
+   "league_hits": 5470,
+   "league_cast_weighted_share": 0.836,
+   "difference": 0.0
+  },
+  "different_zone": {
+   "tendencies": 4,
+   "holdout_sample": 121,
+   "team_hits": 111,
+   "team_cast_weighted_share": 0.917,
+   "league_hits": 2,
+   "league_cast_weighted_share": 0.017,
+   "difference": 0.901
+  }
+ },
+ "strong_cases": [
+  {
+   "kind": "act_different_zone",
+   "team": "FlyQuest Red",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "toxic-screen",
+   "zone": "Sector B2",
+   "league_zone": "Sector A2",
+   "league_same_zone": false,
+   "action_grade": "act",
+   "verdict": "held",
+   "slice_series": 12,
+   "train_series": 8,
+   "holdout_series": 4,
+   "train_hits": 23,
+   "train_sample": 24,
+   "train_share": 0.958,
+   "holdout_hits": 49,
+   "holdout_sample": 52,
+   "holdout_share": 0.942,
+   "holdout_ci_low": 0.844,
+   "holdout_ci_high": 0.98,
+   "league_holdout_hits": 0,
+   "league_holdout_share": 0.0,
+   "difference": 0.942,
+   "score": 49.0,
+   "callout": {
+    "sector": "Sector B2",
+    "super_region": null,
+    "label_confidence": "low",
+    "callouts_inside": [
+     {
+      "name": "Courtyard",
+      "super_region": "Mid"
+     },
+     {
+      "name": "Site",
+      "super_region": "B"
+     },
+     {
+      "name": "Sewer",
+      "super_region": "A"
+     },
+     {
+      "name": "Garage",
+      "super_region": "C"
+     },
+     {
+      "name": "Lobby",
+      "super_region": "A"
+     },
+     {
+      "name": "Doors",
+      "super_region": "Mid"
+     }
+    ],
+    "note": "Sector B2 on Haven is mixed/empty in the calibration map (label_confidence=low); no single super-region label is claimed — brief the sector only."
+   },
+   "coach_action": "Plan the Haven attack around a Viper wall cast from Sector B2, not the league-typical Sector A2: expect the wall setup/timing from B2, bait or force the wall early before committing to a site hit, and clear B2 on rotations. Sector B2 has no single callout super-region in the calibration map, so brief it as 'Sector B2' and pin the exact wall line on VOD.",
+   "caveat": "Toxic Screen's cast sector is where Viper stood, not where the wall runs; the wall line itself must come from VOD. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  },
+  {
+   "kind": "act_different_zone",
+   "team": "Evil Geniuses",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "poison-cloud",
+   "zone": "Sector B1",
+   "league_zone": "Sector B2",
+   "league_same_zone": false,
+   "action_grade": "act",
+   "verdict": "held",
+   "slice_series": 8,
+   "train_series": 6,
+   "holdout_series": 2,
+   "train_hits": 71,
+   "train_sample": 72,
+   "train_share": 0.986,
+   "holdout_hits": 23,
+   "holdout_sample": 26,
+   "holdout_share": 0.885,
+   "holdout_ci_low": 0.71,
+   "holdout_ci_high": 0.96,
+   "league_holdout_hits": 0,
+   "league_holdout_share": 0.0,
+   "difference": 0.885,
+   "score": 23.0,
+   "callout": {
+    "sector": "Sector B1",
+    "super_region": "C",
+    "label_confidence": "medium_super_region_only",
+    "callouts_inside": [
+     {
+      "name": "Main",
+      "super_region": "C"
+     },
+     {
+      "name": "Site",
+      "super_region": "C"
+     },
+     {
+      "name": "Bend",
+      "super_region": "C"
+     },
+     {
+      "name": "Waterfall",
+      "super_region": "C"
+     },
+     {
+      "name": "Door",
+      "super_region": "C"
+     }
+    ],
+    "note": "All callout anchors inside Sector B1 on Lotus are in the C super-region (label_confidence=medium_super_region_only): the sector may be briefed as 'C super-region', not as any single callout."
+   },
+   "coach_action": "Expect the defensive Poison Cloud to be cast from Sector B1 (C super-region on Lotus) rather than the league-typical Sector B2: time C-side entries around the orb (force it early or wait out its fuel), and do not assume the orb covers the same choke a B2-cast orb would. Confirm the landing spot on VOD before building a set play around it.",
+   "caveat": "Poison Cloud is thrown/launched, so cast sector and landing sector can differ more than for placed utility. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  },
+  {
+   "kind": "act_different_zone",
+   "team": "G2 Esports",
+   "map": "Split",
+   "side": "defense",
+   "ability": "toxic-screen",
+   "zone": "Sector B1",
+   "league_zone": "Sector B2",
+   "league_same_zone": false,
+   "action_grade": "act",
+   "verdict": "held",
+   "slice_series": 8,
+   "train_series": 6,
+   "holdout_series": 2,
+   "train_hits": 54,
+   "train_sample": 54,
+   "train_share": 1.0,
+   "holdout_hits": 22,
+   "holdout_sample": 23,
+   "holdout_share": 0.957,
+   "holdout_ci_low": 0.79,
+   "holdout_ci_high": 0.992,
+   "league_holdout_hits": 0,
+   "league_holdout_share": 0.0,
+   "difference": 0.957,
+   "score": 22.0,
+   "callout": {
+    "sector": "Sector B1",
+    "super_region": null,
+    "label_confidence": "low",
+    "callouts_inside": [
+     {
+      "name": "Spawn",
+      "super_region": "Defender Side"
+     },
+     {
+      "name": "Stairs",
+      "super_region": "B"
+     }
+    ],
+    "note": "Sector B1 on Split is mixed/empty in the calibration map (label_confidence=low); no single super-region label is claimed — brief the sector only."
+   },
+   "coach_action": "Brief the Split attack for a Viper wall cast from Sector B1, not the league-typical Sector B2: prepare wall-timing plays (bait, wait out, or hit before the wall is up) aimed at a B1 setup, and check B1 when clearing for the Viper. Neither sector has a single callout super-region, so keep the brief at sector level until VOD pins the wall line.",
+   "caveat": "Toxic Screen's cast sector is where Viper stood, not where the wall runs. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  },
+  {
+   "kind": "act_different_zone",
+   "team": "Wadadaa",
+   "map": "Sunset",
+   "side": "defense",
+   "ability": "shear",
+   "zone": "Sector B1",
+   "league_zone": "Sector C2",
+   "league_same_zone": false,
+   "action_grade": "act",
+   "verdict": "held",
+   "slice_series": 9,
+   "train_series": 6,
+   "holdout_series": 3,
+   "train_hits": 26,
+   "train_sample": 28,
+   "train_share": 0.929,
+   "holdout_hits": 17,
+   "holdout_sample": 20,
+   "holdout_share": 0.85,
+   "holdout_ci_low": 0.64,
+   "holdout_ci_high": 0.948,
+   "league_holdout_hits": 2,
+   "league_holdout_share": 0.1,
+   "difference": 0.75,
+   "score": 15.0,
+   "callout": {
+    "sector": "Sector B1",
+    "super_region": null,
+    "label_confidence": "low",
+    "callouts_inside": [
+     {
+      "name": "Market",
+      "super_region": "B"
+     },
+     {
+      "name": "Boba",
+      "super_region": "B"
+     },
+     {
+      "name": "Top",
+      "super_region": "Mid"
+     },
+     {
+      "name": "Bottom",
+      "super_region": "Mid"
+     }
+    ],
+    "note": "Sector B1 on Sunset is mixed/empty in the calibration map (label_confidence=low); no single super-region label is claimed — brief the sector only."
+   },
+   "coach_action": "Expect the defensive Shear to be cast from Sector B1 rather than the league-typical Sector C2: probe B1-side approaches with utility before committing bodies through them, and do not spend the same clearing utility on C2 that a generic Sunset prep would. Verify the exact Shear placement on VOD; neither sector carries a single super-region label.",
+   "caveat": "Shear's cast sector shows where it was deployed from; the trigger line's exact position needs VOD. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  },
+  {
+   "kind": "act_no_league_baseline",
+   "team": "G2 Esports",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "toxic-screen",
+   "zone": "Sector A2",
+   "league_zone": null,
+   "league_same_zone": null,
+   "action_grade": "act",
+   "verdict": "held",
+   "slice_series": 12,
+   "train_series": 8,
+   "holdout_series": 4,
+   "train_hits": 12,
+   "train_sample": 12,
+   "train_share": 1.0,
+   "holdout_hits": 40,
+   "holdout_sample": 42,
+   "holdout_share": 0.952,
+   "holdout_ci_low": 0.842,
+   "holdout_ci_high": 0.987,
+   "league_holdout_hits": null,
+   "league_holdout_share": null,
+   "difference": null,
+   "score": null,
+   "callout": {
+    "sector": "Sector A2",
+    "super_region": "C",
+    "label_confidence": "medium_super_region_only",
+    "callouts_inside": [
+     {
+      "name": "Site",
+      "super_region": "C"
+     },
+     {
+      "name": "Cubby",
+      "super_region": "C"
+     },
+     {
+      "name": "Window",
+      "super_region": "C"
+     },
+     {
+      "name": "Long",
+      "super_region": "C"
+     }
+    ],
+    "note": "All callout anchors inside Sector A2 on Haven are in the C super-region (label_confidence=medium_super_region_only): the sector may be briefed as 'C super-region', not as any single callout."
+   },
+   "coach_action": "No league baseline exists here (no other team in the train series cast Toxic Screen on Haven defense), so generic prep says nothing: brief from this team's own habit — wall cast from Sector A2 (C super-region on Haven) in 40 of 42 holdout casts. Time C-side hits around that wall and verify the wall line on VOD.",
+   "caveat": "Absence of a league baseline reflects opponent compositions in the train series (no opposing Viper casts), not proof that no other team plays this way. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  },
+  {
+   "kind": "act_no_league_baseline",
+   "team": "Teevee",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "alarmbot",
+   "zone": "Sector B3",
+   "league_zone": null,
+   "league_same_zone": null,
+   "action_grade": "act",
+   "verdict": "held",
+   "slice_series": 13,
+   "train_series": 9,
+   "holdout_series": 4,
+   "train_hits": 4,
+   "train_sample": 6,
+   "train_share": 0.667,
+   "holdout_hits": 45,
+   "holdout_sample": 52,
+   "holdout_share": 0.865,
+   "holdout_ci_low": 0.747,
+   "holdout_ci_high": 0.933,
+   "league_holdout_hits": null,
+   "league_holdout_share": null,
+   "difference": null,
+   "score": null,
+   "callout": {
+    "sector": "Sector B3",
+    "super_region": null,
+    "label_confidence": "low",
+    "callouts_inside": [
+     {
+      "name": "Spawn",
+      "super_region": "Attacker Side"
+     },
+     {
+      "name": "Garden",
+      "super_region": "A"
+     },
+     {
+      "name": "Window",
+      "super_region": "Mid"
+     }
+    ],
+    "note": "Sector B3 on Haven is mixed/empty in the calibration map (label_confidence=low); no single super-region label is claimed — brief the sector only."
+   },
+   "coach_action": "No league baseline (no other team in the train series cast Alarmbot on Haven attack): brief from the team's own habit — Alarmbot cast from Sector B3 on attack, i.e. flank/info coverage originating in B3. Clear or destroy the bot before late-round flanks through that sector and note its timing; B3 has no single super-region label, so pin the exact spot on VOD.",
+   "caveat": "Absence of a league baseline reflects opponent compositions in the train series, not proof of uniqueness league-wide. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  },
+  {
+   "kind": "act_no_league_baseline",
+   "team": "Wadadaa",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "shear",
+   "zone": "Sector A2",
+   "league_zone": null,
+   "league_same_zone": null,
+   "action_grade": "act",
+   "verdict": "held",
+   "slice_series": 11,
+   "train_series": 8,
+   "holdout_series": 3,
+   "train_hits": 63,
+   "train_sample": 73,
+   "train_share": 0.863,
+   "holdout_hits": 32,
+   "holdout_sample": 36,
+   "holdout_share": 0.889,
+   "holdout_ci_low": 0.747,
+   "holdout_ci_high": 0.956,
+   "league_holdout_hits": null,
+   "league_holdout_share": null,
+   "difference": null,
+   "score": null,
+   "callout": {
+    "sector": "Sector A2",
+    "super_region": "B",
+    "label_confidence": "medium_super_region_only",
+    "callouts_inside": [
+     {
+      "name": "Main",
+      "super_region": "B"
+     }
+    ],
+    "note": "All callout anchors inside Sector A2 on Ascent are in the B super-region (label_confidence=medium_super_region_only): the sector may be briefed as 'B super-region', not as any single callout."
+   },
+   "coach_action": "No league baseline (no other team in the train series cast Shear on Ascent attack): brief from the team's own habit — Shear cast from Sector A2 (B super-region on Ascent) on attack. Expect B-side flank/post-plant Shear coverage originating in A2, probe before retaking through it, and confirm the exact placement on VOD.",
+   "caveat": "Absence of a league baseline reflects opponent compositions in the train series, not proof of uniqueness league-wide. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  }
+ ],
+ "counterexamples": [
+  {
+   "kind": "generic_act_same_zone",
+   "team": "Team Liquid Visa",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "cyber-cage",
+   "zone": "Sector A2",
+   "league_zone": "Sector A2",
+   "league_same_zone": true,
+   "action_grade": "act",
+   "verdict": "held",
+   "slice_series": 21,
+   "train_series": 14,
+   "holdout_series": 7,
+   "train_hits": 91,
+   "train_sample": 132,
+   "train_share": 0.689,
+   "holdout_hits": 74,
+   "holdout_sample": 118,
+   "holdout_share": 0.627,
+   "holdout_ci_low": 0.537,
+   "holdout_ci_high": 0.709,
+   "league_holdout_hits": 74,
+   "league_holdout_share": 0.627,
+   "difference": 0.0,
+   "score": 0.0,
+   "callout": {
+    "sector": "Sector A2",
+    "super_region": "C",
+    "label_confidence": "medium_super_region_only",
+    "callouts_inside": [
+     {
+      "name": "Site",
+      "super_region": "C"
+     },
+     {
+      "name": "Cubby",
+      "super_region": "C"
+     },
+     {
+      "name": "Window",
+      "super_region": "C"
+     },
+     {
+      "name": "Long",
+      "super_region": "C"
+     }
+    ],
+    "note": "All callout anchors inside Sector A2 on Haven are in the C super-region (label_confidence=medium_super_region_only): the sector may be briefed as 'C super-region', not as any single callout."
+   },
+   "coach_action": "This is an act-grade habit, but the league modal zone is the same Sector A2 (C super-region on Haven): standard league prep already covers it. Build the usual C-side cage-timing plan; do not spend team-specific anti-strat time here.",
+   "caveat": "Same-zone does not mean weak — the habit held on 74/118 holdout casts. It means the edge is generic, not scouted. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  },
+  {
+   "kind": "collapsed_do_not_act",
+   "team": "Made In Brazil",
+   "map": "Split",
+   "side": "defense",
+   "ability": "toxic-screen",
+   "zone": "Sector B1",
+   "league_zone": "Sector B2",
+   "league_same_zone": false,
+   "action_grade": "do-not-act",
+   "verdict": "collapsed",
+   "slice_series": 17,
+   "train_series": 12,
+   "holdout_series": 5,
+   "train_hits": 61,
+   "train_sample": 102,
+   "train_share": 0.598,
+   "holdout_hits": 0,
+   "holdout_sample": 56,
+   "holdout_share": 0.0,
+   "holdout_ci_low": 0.0,
+   "holdout_ci_high": 0.064,
+   "league_holdout_hits": 47,
+   "league_holdout_share": 0.839,
+   "difference": -0.839,
+   "score": -47.0,
+   "callout": {
+    "sector": "Sector B1",
+    "super_region": null,
+    "label_confidence": "low",
+    "callouts_inside": [
+     {
+      "name": "Spawn",
+      "super_region": "Defender Side"
+     },
+     {
+      "name": "Stairs",
+      "super_region": "B"
+     }
+    ],
+    "note": "Sector B1 on Split is mixed/empty in the calibration map (label_confidence=low); no single super-region label is claimed — brief the sector only."
+   },
+   "coach_action": "Do not build anything around the old Sector B1 wall habit: it collapsed to 0/56 on holdout while the league-typical Sector B2 collected 83.9% of casts — the setup moved to the generic spot. Re-scout current series before briefing a wall plan.",
+   "caveat": "A collapsed tendency is evidence the habit moved, not evidence about where it will be next series. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  },
+  {
+   "kind": "watch_different_zone",
+   "team": "Gentle Mates (2)",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "high-gear",
+   "zone": "Sector B3",
+   "league_zone": "Sector C2",
+   "league_same_zone": false,
+   "action_grade": "watch",
+   "verdict": "held",
+   "slice_series": 8,
+   "train_series": 6,
+   "holdout_series": 2,
+   "train_hits": 238,
+   "train_sample": 341,
+   "train_share": 0.698,
+   "holdout_hits": 47,
+   "holdout_sample": 82,
+   "holdout_share": 0.573,
+   "holdout_ci_low": 0.465,
+   "holdout_ci_high": 0.675,
+   "league_holdout_hits": 6,
+   "league_holdout_share": 0.073,
+   "difference": 0.5,
+   "score": 41.0,
+   "callout": {
+    "sector": "Sector B3",
+    "super_region": null,
+    "label_confidence": "low",
+    "callouts_inside": [
+     {
+      "name": "Spawn",
+      "super_region": "Attacker Side"
+     },
+     {
+      "name": "Garden",
+      "super_region": "A"
+     },
+     {
+      "name": "Window",
+      "super_region": "Mid"
+     }
+    ],
+    "note": "Sector B3 on Haven is mixed/empty in the calibration map (label_confidence=low); no single super-region label is claimed — brief the sector only."
+   },
+   "coach_action": "Different-zone is not automatically act-grade: this habit held (47/82 from Sector B3 vs league Sector C2) but its CI crosses 50%, so note it and verify on VOD before committing utility to a B3-specific plan.",
+   "caveat": "Watch grade = held but not proven more-likely-than-not at 95% confidence; treat as a lead, not a plan. Cast position, not landing/setup location: GRID gives where the ability was cast from, and a 3x3 sector is coarse (roughly a third of the map per axis). Use the sector to aim VOD review and timing plans, not as an exact lineup or trap location."
+  }
+ ],
+ "caveats": [
+  "Positions are cast positions; GRID provides no landing or setup locations. Cast sector != landing sector, especially for thrown/launched utility.",
+  "Zones are a neutral 3x3 sector grid: one sector spans roughly a third of the map per axis. A super-region label is only claimed where docs/callout-map.json marks the sector medium_super_region_only; mixed/empty sectors and uncalibrated maps (Summit) get no callout label.",
+  "The league baseline pools other teams from the slice's train series only (the opponents faced), not every team in the corpus; a null league baseline usually means opposing compositions never cast that ability on that map/side.",
+  "Holdout shares are measured on the slice's later series; rosters, patches and compositions change, so act grade is evidence about the sampled period, not a guarantee."
+ ]
+}

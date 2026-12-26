@@ -52,7 +52,17 @@ principle — **no tactical claim without visible evidence**.
 6. **Video as a decision chain.** The entrant rejected the first
    demo cut ("too slow, too stiff"); narration was re-recorded at a
    natural 142 WPM and the cut rebuilt around one scouting decision
-   on real GRID data (119s, public on YouTube).
+   on real GRID data (v3 public on YouTube; v4 full-corpus cut
+   ready to upload).
+7. **Corpus scale + act-grade honesty.** The pipeline then parsed
+   the full starter corpus (817/817 series, 1,342,453 casts, 160
+   teams, 13 maps), froze 1,260 tendencies across 126 slices
+   (61.8% held vs a 61.2% league baseline), graded them for action
+   (act 190), calibrated callout super-regions on 12 maps, and
+   published the uncomfortable decomposition: 172 of 190 act habits
+   are league-generic, only 4 are team-specific — where they are,
+   the team zone collects 91.7% of holdout casts vs the league
+   zone's 1.7% (docs/act-cases.md).
 
 ## Where JetBrains tooling fit
 
@@ -63,16 +73,16 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (65 tests) runnable from the IDE.
+  unit-test suite (76 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and
   added edge-case regression tests: 12 -> 16 tests, all passing,
-  headline holdout numbers unchanged. Four more Junie tasks followed:
+  headline holdout numbers unchanged. Five more Junie tasks followed:
   the cross-team comparison feature (16 -> 23 tests), corpus-tool
   review, expansion-tool review, and a docs consistency checker
-  (23 -> 52 tests), and a sixth implemented the replay-scrubbing
-  pure-logic core (suite now 65 tests, all passing), each scoped to
+  (23 -> 52 tests), and the sixth implemented the replay-scrubbing
+  pure-logic core (suite now 76 tests, all passing), each scoped to
   named files and independently re-verified. Recorded in
   [JETBRAINS_AI.md](JETBRAINS_AI.md). JetBrains Air was not used.
 

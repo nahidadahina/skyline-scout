@@ -10,8 +10,9 @@
 > 61.8% of tested held vs 61.2% league baseline); action grades
 > act 190 / watch 267 / do-not-act 282 / no-evidence 521; callout
 > calibration on 12 maps (super-region, anchor-verified); Junie six
-> real tasks; 65 unit tests; aggregate-derived replay-scrubbing
-> prototype on the live demo (labelled not a real round); upload
+> real tasks; 76 unit tests; aggregate-derived replay-scrubbing
+> prototype on the live demo (labelled not a real round); act deep cases (docs/act-cases.md: 172/190 act habits are
+> league-generic, 4 different-zone cases 91.7% vs 1.7%); upload
 > video v4 (docs/skyline-scout-demo-v4.mp4, 141s) and swap the
 > Devpost demo-video URL. The bullets below are the paste-ready
 > text.
@@ -53,7 +54,7 @@ those events into calls a coach can make in the veto room.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 65 unit tests.
+  exports. 76 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -106,7 +107,14 @@ those events into calls a coach can make in the veto room.
   sector) of 61.2% / 64.4%, reported honestly: at sector granularity
   most habits are league-wide meta, so every tendency carries an
   action grade (**act 190 / watch 267 / do-not-act 282 /
-  no-evidence 521**) instead of a bare claim.
+  no-evidence 521**) instead of a bare claim. Inside the 190
+  act-grade tendencies, the league baseline picks the same zone for
+  172 and a different zone for only 4 (14 have no league baseline);
+  cast-weighted holdout share is 83.8% vs 82.1% overall and
+  91.7% vs 1.7% on the different-zone subset — most act habits are
+  generic meta, the team-specific few are extreme, and every one is
+  listed with coach actions and counterexamples in
+  docs/act-cases.md.
 
 ## How we built it
 Python standard library only — zero dependencies, runs offline with
@@ -140,10 +148,12 @@ Coaches don't need more charts; they need fewer, defensible claims.
 Every number in Skyline Scout carries its sample size.
 
 ## What's next
-Calibrated real-map callouts replacing the neutral sector grid (one
-map verified with a coach before expanding), round-by-round replay
-scrubbing, and more GRID slices (more teams, further maps beyond
-Lotus/Ascent, attack-side executes) through the same adapter.
+Finer tactical resolution inside the sector (landing/setup
+positions GRID does not provide, verified against VOD), real
+round replay from event streams (today's scrubbing prototype is
+aggregate-derived and labelled as such), coach feedback on the
+act-grade briefs, and a JetBrains Air cloud task to complement the
+six Junie CLI tasks.
 
 ## Built with
 Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI (JetBrains AI Ultimate).

@@ -49,7 +49,7 @@
   <nav class="judge-nav" aria-label="30-second tour">
     <span class="judge-nav-label">30-second tour:</span>
     <a href="#tendencies">1 · Tendency cards</a>
-    <a href="#validation">2 · Holdout validation</a>
+    <a href="#validation">2 · Holdout + act cases</a>
     <a href="#replay">3 · Replay prototype</a>
     <a href="#honesty">4 · Honesty box</a>
   </nav>
@@ -123,6 +123,32 @@
     <strong>act 190</strong> (held, ≥20 holdout casts, CI low ≥50%) · <strong>watch 267</strong> ·
     <strong>do-not-act 282</strong> (collapsed) · <strong>no-evidence 521</strong>.
     Full report: <a href="docs/CORPUS.md">docs/CORPUS.md</a>.</p>
+  </section>
+
+  <section class="card" id="act-cases" aria-labelledby="act-cases-h">
+    <h2 id="act-cases-h">Act-grade deep cases <span class="hint">where team-specific scouting beats the league pattern — and where it doesn't</span></h2>
+    <p class="meta">Of the <strong>190 act-grade tendencies</strong> (held on holdout, ≥20 holdout casts,
+    Wilson CI low ≥50%), the league baseline — modal cast sector of <em>other</em> teams on the same
+    map/side/ability — picks the <strong>same zone for 172</strong>, a <strong>different zone for only 4</strong>,
+    and does not exist for 14. Cast-weighted holdout share, team zone vs league zone:
+    all act with league data <strong>83.8% vs 82.1%</strong> (176 tendencies, 6,663 casts);
+    the different-zone subset <strong>91.7% vs 1.7%</strong> (4 tendencies, 121 casts).
+    Honest read: most act habits are generic league meta generic prep already covers; the few
+    team-specific ones are extreme. Every different-zone case in the corpus:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Team · map · side</th><th>Ability from sector</th><th>Train → holdout</th><th>League zone share</th></tr></thead>
+      <tbody>
+        <tr><td>FlyQuest Red · Haven · defense</td><td>toxic-screen · Sector B2</td><td>23/24 (95.8%) → 49/52 (94.2%, CI 84–98%)</td><td>A2 · 0/52 (0%)</td></tr>
+        <tr><td>Evil Geniuses · Lotus · defense</td><td>poison-cloud · Sector B1 (C super-region)</td><td>71/72 (98.6%) → 23/26 (88.5%, CI 71–96%)</td><td>B2 · 0/26 (0%)</td></tr>
+        <tr><td>G2 Esports · Split · defense</td><td>toxic-screen · Sector B1</td><td>54/54 (100%) → 22/23 (95.7%, CI 79–99%)</td><td>B2 · 0/23 (0%)</td></tr>
+        <tr><td>Wadadaa · Sunset · defense</td><td>shear · Sector B1</td><td>26/28 (92.9%) → 17/20 (85.0%, CI 64–95%)</td><td>C2 · 2/20 (10%)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="meta">Counterexamples stay in: Team Liquid Visa's act cyber-cage on Haven is the same zone
+    the league picks (generic prep covers it); Made In Brazil's Split toxic-screen collapsed
+    61/102 → 0/56 on holdout while the league zone collected 83.9% (graded do-not-act).
+    Coach actions, no-baseline cases and caveats (cast sector ≠ landing/wall line):
+    <a href="docs/act-cases.md">docs/act-cases.md</a> · <a href="docs/act-cases.json">act-cases.json</a>.</p>
   </section>
 
   <section class="card" id="callouts" aria-labelledby="callouts-h">

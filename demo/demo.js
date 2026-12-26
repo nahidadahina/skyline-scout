@@ -173,8 +173,9 @@ async function load() {
     `${a.evidence.rounds} rounds \u00b7 ${a.evidence.events.toLocaleString("en-US")} events`;
   const loaded = [data.sen, data.c9, data.g2].filter(Boolean);
   if (loaded.length) {
-    $("evidenceLine").textContent =
-      loaded.map(ev).join("  |  ") + " (GRID starter data, aggregates only)";
+    const el = $("evidenceLine");
+    el.textContent = el.textContent.trim() + " Headline evidence: " +
+      loaded.map(ev).join("  |  ") + " (GRID starter data, aggregates only).";
   }
   const tryRender = (fn, id, label) => {
     try { fn(); } catch (err) {

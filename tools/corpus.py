@@ -230,6 +230,88 @@ def action_grade(verdict: str, hold_hits: int, hold_sample: int) -> str:
     return "watch"
 
 
+def _cast_weighted(rows: list[dict]) -> dict:
+    """Team-zone vs league-zone cast-weighted holdout shares."""
+    sample = sum(r["holdout_sample"] for r in rows)
+    team_hits = sum(r["holdout_hits"] for r in rows)
+    league_hits = sum(r["league_holdout_hits"] for r in rows)
+    return {
+        "tendencies": len(rows),
+        "holdout_sample": sample,
+        "team_hits": team_hits,
+        "team_cast_weighted_share": round(team_hits / sample, 3)
+        if sample else None,
+        "league_hits": league_hits,
+        "league_cast_weighted_share": round(league_hits / sample, 3)
+        if sample else None,
+        "difference": round((team_hits - league_hits) / sample, 3)
+        if sample else None,
+    }
+
+
+def act_analysis(tested: list[dict]) -> dict:
+    """League comparison restricted to action-grade 'act' tendencies.
+
+    Rows in ``tested`` carry team/map/side plus the per-tendency league
+    fields. An act tendency whose league zone differs from the team's
+    frozen zone is team-specific evidence: generic league scouting
+    would have pointed a coach at a different sector. Ranked cases
+    score (team holdout share - league holdout share) x holdout
+    sample, which equals the excess holdout casts collected by the
+    team zone over the league zone.
+    """
+    act = [t for t in tested if t["action_grade"] == "act"]
+    with_league = [t for t in act if t["league_zone"] is not None]
+    same = [t for t in with_league if t["league_same_zone"]]
+    different = [t for t in with_league if not t["league_same_zone"]]
+    ranked = []
+    for t in different:
+        diff = (t["holdout_hits"] - t["league_holdout_hits"]) \
+            / t["holdout_sample"]
+        if diff <= 0:
+            continue
+        ranked.append({
+            "team": t["team"], "map": t["map"], "side": t["side"],
+            "ability": t["ability"], "zone": t["zone"],
+            "league_zone": t["league_zone"],
+            "train_hits": t["train_hits"],
+            "train_sample": t["train_sample"],
+            "train_share": t["train_share"],
+            "holdout_hits": t["holdout_hits"],
+            "holdout_sample": t["holdout_sample"],
+            "holdout_share": t["holdout_share"],
+            "holdout_ci_low": t["holdout_ci_low"],
+            "holdout_ci_high": t["holdout_ci_high"],
+            "league_holdout_hits": t["league_holdout_hits"],
+            "league_holdout_share": t["league_holdout_share"],
+            "difference": round(diff, 3),
+            "score": round(diff * t["holdout_sample"], 3),
+        })
+    ranked.sort(key=lambda r: (r["score"], r["difference"],
+                               r["holdout_sample"]), reverse=True)
+    return {
+        "definition": "act = held, >=20 holdout casts, Wilson CI low "
+                      ">= 50%. League zone = modal sector of all OTHER "
+                      "teams on the same map/side/ability over the "
+                      "slice's train series, scored on this team's "
+                      "holdout casts. Cast-weighted shares weight each "
+                      "tendency by its holdout sample; team and league "
+                      "shares always use the same tendency subset. "
+                      "Ranked score = (team holdout share - league "
+                      "holdout share) x holdout sample = excess "
+                      "holdout casts in the team zone vs league zone.",
+        "act_total": len(act),
+        "league_same_zone": len(same),
+        "league_different_zone": len(different),
+        "league_unknown": len(act) - len(with_league),
+        "different_zone_team_ahead": len(ranked),
+        "all_act_with_league": _cast_weighted(with_league),
+        "same_zone": _cast_weighted(same),
+        "different_zone": _cast_weighted(different),
+        "ranked_team_specific_cases": ranked,
+    }
+
+
 def binom_held_prob(n: int, p: float) -> float:
     """P(share >= 50%) for Binomial(n, p) — no-change expectation."""
     if n <= 0:
@@ -419,6 +501,26 @@ def main() -> None:
                 grade_totals[grade] += 1
                 low, high = wilson_interval(hold_hits, hold_sample) \
                     if hold_sample else (None, None)
+                league_zone = league_modal.get(ability)
+                # League fields are null without holdout casts or
+                # without other-team (league) casts for this ability:
+                # unknown is reported as unknown, never as zero.
+                if hold_sample and league_zone is not None:
+                    league_hits = hold_counts.get((ability, league_zone), 0)
+                    league_fields = {
+                        "league_zone": league_zone,
+                        "league_same_zone": league_zone == zone,
+                        "league_holdout_hits": league_hits,
+                        "league_holdout_share":
+                            round(league_hits / hold_sample, 3),
+                    }
+                else:
+                    league_fields = {
+                        "league_zone": None,
+                        "league_same_zone": None,
+                        "league_holdout_hits": None,
+                        "league_holdout_share": None,
+                    }
                 row = {"ability": ability, "zone": zone,
                        "train_hits": t["hits"],
                        "train_sample": t["sample"],
@@ -429,24 +531,24 @@ def main() -> None:
                        if hold_sample else None,
                        "holdout_ci_low": round(low, 3) if low is not None else None,
                        "holdout_ci_high": round(high, 3) if high is not None else None,
-                       "verdict": verdict, "action_grade": grade}
+                       "verdict": verdict, "action_grade": grade,
+                       **league_fields}
                 rows.append(row)
                 if hold_sample:
                     train_total = sum(t["zone_counts"].values())
-                    league_zone = league_modal.get(ability)
-                    league_hits = hold_counts.get(
-                        (ability, league_zone), 0) if league_zone else 0
                     tested.append({**row,
+                                   "team": entry["team"],
+                                   "map": entry["map"], "side": side,
                                    "train_zone_herfindahl":
                                        sum((n / train_total) ** 2
                                            for n in
                                            t["zone_counts"].values()),
-                                   "league_zone": league_zone,
-                                   "league_same_zone":
-                                       league_zone == zone,
-                                   "league_holdout_hits": league_hits,
-                                   "league_holdout_share":
-                                       league_hits / hold_sample})
+                                   # Exact (unrounded) share for the
+                                   # league baseline aggregates.
+                                   "league_holdout_share_exact":
+                                       league_fields["league_holdout_hits"]
+                                       / hold_sample
+                                       if league_zone is not None else None})
             entry["sides"][side] = rows
         slice_rows.append(entry)
 
@@ -489,7 +591,7 @@ def main() -> None:
         "league_baseline": {
             "held_rate": round(
                 sum(1 for t in league_tested
-                    if t["league_holdout_share"] >= 0.5) / n_league, 3)
+                    if t["league_holdout_share_exact"] >= 0.5) / n_league, 3)
             if n_league else None,
             "cast_weighted_share": round(
                 sum(t["league_holdout_hits"] for t in league_tested)
@@ -544,19 +646,27 @@ def main() -> None:
                                 ("act", "watch", "do-not-act",
                                  "no-evidence")},
         "baselines": baselines,
+        "act_analysis": act_analysis(tested),
         "slices": slice_rows,
     }
     (ROOT / "docs" / "grid-corpus-summary.json").write_text(
         json.dumps(report, indent=1), encoding="utf-8")
     print(json.dumps({"verdict_totals": report["verdict_totals"],
                       "action_grade_totals": report["action_grade_totals"],
-                      "baselines": baselines}, indent=2))
+                      "baselines": baselines,
+                      "act_analysis": {
+                          k: v for k, v in report["act_analysis"].items()
+                          if k != "ranked_team_specific_cases"},
+                      "ranked_team_specific_top10":
+                          report["act_analysis"]
+                          ["ranked_team_specific_cases"][:10]}, indent=2))
     write_markdown(report)
     print("wrote docs/grid-corpus-summary.json and docs/CORPUS.md")
 
 
 def write_markdown(report: dict) -> None:
     t, b = report["totals"], report["baselines"]
+    a = report["act_analysis"]
     v, g = report["verdict_totals"], report["action_grade_totals"]
     pct = lambda value: f"{value:.1%}" if value is not None else "N/A"
     decimal = lambda value: f"{value:.3f}" if value is not None else "N/A"
@@ -632,7 +742,33 @@ def write_markdown(report: dict) -> None:
         f"- **no-evidence** ({g['no-evidence']}): no holdout casts — "
         "the composition changed; the tool says so instead of guessing.",
         "",
-        "Per-slice tendencies, verdicts and grades: "
+        "### Inside the act grade: team-specific or generic?",
+        "",
+        f"Of the {a['act_total']} act tendencies, the league baseline "
+        f"(modal sector of other teams, same map/side/ability) picks "
+        f"the **same zone for {a['league_same_zone']}** and a "
+        f"**different zone for {a['league_different_zone']}**"
+        + (f" ({a['league_unknown']} have no league casts)"
+           if a["league_unknown"] else "")
+        + ". Cast-weighted holdout share, team zone vs league zone "
+        f"on the same tendencies: all act with league data "
+        f"**{pct(a['all_act_with_league']['team_cast_weighted_share'])} "
+        f"vs {pct(a['all_act_with_league']['league_cast_weighted_share'])}** "
+        f"({a['all_act_with_league']['holdout_sample']:,} holdout casts); "
+        f"different-zone subset "
+        f"**{pct(a['different_zone']['team_cast_weighted_share'])} vs "
+        f"{pct(a['different_zone']['league_cast_weighted_share'])}** "
+        f"({a['different_zone']['tendencies']} tendencies, "
+        f"{a['different_zone']['holdout_sample']:,} holdout casts). "
+        "Same-zone act tendencies confirm a generic league pattern; "
+        "different-zone ones are where team-specific scouting earns "
+        "its keep. Deep cases with coach actions: "
+        "[act-cases.md](act-cases.md); full ranking in the JSON "
+        "(`act_analysis.ranked_team_specific_cases`, scored by "
+        "share difference x holdout sample).",
+        "",
+        "Per-slice tendencies, verdicts, grades and per-tendency "
+        "league fields: "
         "[grid-corpus-summary.json](grid-corpus-summary.json). "
         "Headline slices with full per-series tables: "
         "[VALIDATION-EXPANDED.md](VALIDATION-EXPANDED.md).",

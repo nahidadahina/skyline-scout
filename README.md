@@ -77,7 +77,7 @@ python3 -m http.server 8000
 
 ![Utility heatmap evidence](docs/heatmap-evidence.svg)
 
-Demo video v2 (decision-chain cut, 119s) is linked from the Devpost submission.
+Demo video v3 is linked from the Devpost submission; v4 (141s, full-corpus cut) is ready to upload and swap in.
 JetBrains + AI workflow evidence: [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
 ## Run it (zero dependencies)
@@ -169,7 +169,7 @@ sector of other teams, same map/side/ability: 61.2% held, 64.4% of
 casts) — at sector granularity most habits are league-wide meta, so
 tendencies carry action grades (**act 190 / watch 267 / do-not-act 282 /
 no-evidence 521**) instead of bare claims:
-[docs/CORPUS.md](docs/CORPUS.md),
+[docs/CORPUS.md](docs/CORPUS.md) and [docs/act-cases.md](docs/act-cases.md),
 [docs/grid-corpus-summary.json](docs/grid-corpus-summary.json).
 
 **Expanded coverage: 26 team×map slices.** The unchanged pipeline
@@ -277,7 +277,7 @@ tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    65 unit tests (analysis, corpus, tools, docs, replay)
+tests/                    76 unit tests (analysis, corpus, tools, docs, replay)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

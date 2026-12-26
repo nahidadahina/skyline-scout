@@ -66,7 +66,7 @@ submission under their own accounts. AI output was accepted only
 after tests and numeric checks passed.
 
 ## Verified Result
-- Unit tests: 65 tests, all passing after Junie round 6 below
+- Unit tests: 76 tests, all passing after Junie round 6 below
   (52 after rounds 3-5, 23 after round 2)
   (`python3 -m unittest discover -s tests`); the inspection report in
   `docs/inspection/inspection-report.md` predates that round.
