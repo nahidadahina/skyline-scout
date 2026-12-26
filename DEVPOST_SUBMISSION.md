@@ -1,8 +1,12 @@
 # Devpost submission draft — Skyline Scout
 
 > Submitted 2026-12-26 under the entrant's own accounts; editable
-> until the deadline. This file tracks the live copy plus updates
-> queued for the next edit.
+> until the deadline. QUEUED FOR UNIFIED EDIT (do not edit Devpost
+> piecemeal): Junie = Yes; AI tools text with Junie CLI evidence;
+> 16 tests; three GRID slices incl. G2; Operator pooled 73 with
+> dominance caveat; holdout sentence incl. G2; live demo URL
+> https://nahidadahina.github.io/skyline-scout/ (after Pages enabled);
+> coach brief example link.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
 > Placement & Operator Profiler**
 > Deadline: Jan 12, 2027, 11:00 am Pacific (Jan 13, 03:00 Beijing)
@@ -51,11 +55,17 @@ those events into calls a coach can make in the veto room.
   provides no landing locations), Operator rows are damage/kill
   engagements, and only aggregates are committed per the data
   licence. A second slice runs the unchanged pipeline on Cloud9 /
-  Lotus (13 series, 289 rounds, 4,985 events).
+  Lotus (13 series, 289 rounds, 4,985 events), and a third slice
+  G2 Esports / Lotus (12 series, 265 rounds, 4,846 events;
+  defensive toxic-screen 146/146 and attack toxic-screen 119/119,
+  both 100%). Operator engagements pooled across slices: 73,
+  G2/JAWGEMO-dominated, thin samples flagged (docs/operator-profile.md).
 - **Holdout validation:** tendencies frozen on the first 10 series
   and measured unchanged on the rest (docs/VALIDATION.md).
   Sentinels poison-cloud held (84% train → 95% holdout, 37/39);
-  Cloud9 boom-bot collapsed (76% → 25%) and stays in the table.
+  Cloud9 boom-bot collapsed (76% → 25%) and stays in the table;
+  G2 toxic-screen held at 100% on both sides while dimensional-drift
+  collapsed 57% → 0/3, also kept.
 
 ## How we built it
 Python standard library only — zero dependencies, runs offline with
@@ -95,12 +105,12 @@ scrubbing, and more GRID slices (more teams/maps, attack-side
 executes) through the same adapter.
 
 ## Built with
-Python, vanilla JavaScript, HTML/CSS canvas, PyCharm Community Edition.
+Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI (JetBrains AI Ultimate).
 
 ## Try it
 - Code repository: https://github.com/nahidadahina/skyline-scout
+- Live demo (static, real aggregates): https://nahidadahina.github.io/skyline-scout/
 - Working demo: run `python3 app.py`, open http://127.0.0.1:8765
-  (or hosted demo URL — to be added)
 - Demo video: https://youtu.be/peo_Wfx5_mI (119s, public)
 
 ## Methodology write-up

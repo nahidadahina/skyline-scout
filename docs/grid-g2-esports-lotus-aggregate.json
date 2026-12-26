@@ -1,0 +1,308 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "G2 Esports",
+  "map": "Lotus",
+  "side": "",
+  "evidence": {
+    "events": 4846,
+    "rounds": 265,
+    "matches": 12,
+    "utility_events": 4793,
+    "operator_events": 53
+  },
+  "tendencies": [
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector B2",
+      "hits": 146,
+      "sample": 265,
+      "hit_rounds": 146,
+      "sample_rounds": 265,
+      "players": [
+        "BABYBAY",
+        "Player 1",
+        "leaf"
+      ],
+      "share": 0.551,
+      "ci_low": 0.491,
+      "ci_high": 0.61,
+      "round_win_rate": 0.589,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "nightfall",
+      "zone": "Sector B3",
+      "hits": 8,
+      "sample": 17,
+      "hit_rounds": 8,
+      "sample_rounds": 17,
+      "players": [
+        "JonahP"
+      ],
+      "share": 0.471,
+      "ci_low": 0.262,
+      "ci_high": 0.69,
+      "round_win_rate": 0.75,
+      "avg_time_s": 47.2
+    },
+    {
+      "ability": "seize",
+      "zone": "Sector B3",
+      "hits": 36,
+      "sample": 77,
+      "hit_rounds": 36,
+      "sample_rounds": 76,
+      "players": [
+        "JonahP"
+      ],
+      "share": 0.468,
+      "ci_low": 0.36,
+      "ci_high": 0.578,
+      "round_win_rate": 0.472,
+      "avg_time_s": 29.7
+    },
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector B2",
+      "hits": 3,
+      "sample": 7,
+      "hit_rounds": 3,
+      "sample_rounds": 7,
+      "players": [
+        "BABYBAY",
+        "leaf"
+      ],
+      "share": 0.429,
+      "ci_low": 0.158,
+      "ci_high": 0.75,
+      "round_win_rate": 0.333,
+      "avg_time_s": 72.0
+    },
+    {
+      "ability": "fast-lane",
+      "zone": "Sector B3",
+      "hits": 7,
+      "sample": 17,
+      "hit_rounds": 7,
+      "sample_rounds": 17,
+      "players": [
+        "JAWGEMO"
+      ],
+      "share": 0.412,
+      "ci_low": 0.216,
+      "ci_high": 0.64,
+      "round_win_rate": 0.429,
+      "avg_time_s": 17.6
+    }
+  ],
+  "operator_profile": {
+    "sample": 53,
+    "timing_buckets": {
+      "0-20s": 19,
+      "20-40s": 11,
+      "40-70s": 9,
+      "70s+": 14
+    },
+    "early_share": 0.358,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector B1",
+        "count": 15,
+        "share": 0.283
+      },
+      {
+        "zone": "Sector B3",
+        "count": 12,
+        "share": 0.226
+      },
+      {
+        "zone": "Sector C3",
+        "count": 10,
+        "share": 0.189
+      },
+      {
+        "zone": "Sector B2",
+        "count": 4,
+        "share": 0.075
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.868
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 42,
+      "timing_buckets": {
+        "0-20s": 17,
+        "20-40s": 10,
+        "40-70s": 9,
+        "70s+": 6
+      },
+      "early_share": 0.405,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 12,
+          "share": 0.286
+        },
+        {
+          "zone": "Sector B3",
+          "count": 10,
+          "share": 0.238
+        },
+        {
+          "zone": "Sector C3",
+          "count": 10,
+          "share": 0.238
+        },
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.095
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.833,
+      "player": "JAWGEMO",
+      "team": "G2 Esports",
+      "role": "unknown"
+    },
+    {
+      "sample": 9,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 1,
+        "40-70s": 0,
+        "70s+": 6
+      },
+      "early_share": 0.222,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 3,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.222
+        },
+        {
+          "zone": "Sector A1",
+          "count": 2,
+          "share": 0.222
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.222
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "leaf",
+      "team": "G2 Esports",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B3",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "Player 1",
+      "team": "G2 Esports",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector B2",
+        "hits": 146,
+        "sample": 265,
+        "hit_rounds": 146,
+        "share": 0.551,
+        "ci_low": 0.491,
+        "ci_high": 0.61,
+        "confidence": "high",
+        "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "nightfall",
+        "zone": "Sector B3",
+        "hits": 8,
+        "sample": 17,
+        "hit_rounds": 8,
+        "share": 0.471,
+        "ci_low": 0.262,
+        "ci_high": 0.69,
+        "confidence": "low",
+        "action": "Pre-clear Sector B3 with recon/flash around t+47s before committing.",
+        "warning": "Low sample (17 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "seize",
+        "zone": "Sector B3",
+        "hits": 36,
+        "sample": 77,
+        "hit_rounds": 36,
+        "share": 0.468,
+        "ci_low": 0.36,
+        "ci_high": 0.578,
+        "confidence": "high",
+        "action": "Pre-clear Sector B3 with recon/flash around t+30s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B3 with recon/flash around t+47s before committing.",
+      "Pre-clear Sector B3 with recon/flash around t+30s before committing.",
+      "Default with utility first into Sector B1: Operator holds it in 28% of rounds, early peek 36% (mixed timing)."
+    ],
+    "warnings": [
+      "nightfall in Sector B3: Low sample (17 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our toxic-screen sits in Sector B2 in 146/265 events (55%, 95% CI 49%-61%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our nightfall sits in Sector B3 in 8/17 events (47%, 95% CI 26%-69%). An opponent who scouted us will pre-clear Sector B3 around t+47s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our seize sits in Sector B3 in 36/77 events (47%, 95% CI 36%-58%). An opponent who scouted us will pre-clear Sector B3 around t+30s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts.",
+  "series_requested": [
+    "2748750",
+    "2775955",
+    "2775968",
+    "2775972",
+    "2775992",
+    "2775993",
+    "2808422",
+    "2808430",
+    "2808432",
+    "2819681",
+    "2819704",
+    "2843071"
+  ],
+  "series_note": "series_requested is the adapter input list; evidence.matches is the number of series that actually produced events for this team/map."
+}

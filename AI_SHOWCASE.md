@@ -30,7 +30,7 @@ principle — **no tactical claim without visible evidence**.
    and field, header normalisation, NaN/inf rejection, per-player
    Operator profiles, event-vs-round denominator clarity, self-scout
    mode, coach exports, and the tactical brief card. Panel scores
-   rose from 6–7.2 to 8.4–8.7 across review rounds — and the panel
+   were used only as background sanity checks (panel scores are not evidence) — and the panel
    was also the source of the harshest deductions, which drove the
    next round of work.
 4. **Real data, honestly.** When the official GRID starter data

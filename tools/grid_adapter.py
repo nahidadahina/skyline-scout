@@ -258,7 +258,8 @@ def main() -> None:
         "source": "GRID starter data (Sky's The Limit 2026), "
                   "hackathon use only; aggregates only, no raw data",
         "team": args.team, "map": args.map.title(), "side": args.side,
-        "series": args.series.split(","),
+        "series_requested": args.series.split(","),
+        "series_note": "series_requested is the adapter input list; evidence.matches is the number of series that actually produced events for this team/map.",
         "evidence": report["evidence"],
         "tendencies": report["tendencies"],
         "operator_profile": report["operator_profile"],

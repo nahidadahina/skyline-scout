@@ -17,6 +17,7 @@ from analysis import analyze, holdout_validation, parse_csv  # noqa: E402
 SLICES = [
     ("Sentinels", "Lotus", "data/grid_local/sentinels_lotus.csv"),
     ("Cloud9", "Lotus", "data/grid_local/cloud9_lotus.csv"),
+    ("G2 Esports", "Lotus", "data/grid_local/g2_lotus.csv"),
 ]
 
 

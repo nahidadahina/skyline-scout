@@ -45,3 +45,25 @@ Chronological holdout: tendencies are frozen on the first 10 series and measured
 | trapwire | Sector A2 | 39/59 (66%) | no holdout casts | 2/2 | 27/155 |
 | poison-cloud | Sector A3 | 23/35 (66%) | 18/28 (64%, 95% CI 46%-79%) | 5/7 | 41/155 |
 | spycam | Sector A2 | 23/39 (59%) | no holdout casts | 1/2 | 23/155 |
+
+## G2 Esports — Lotus
+
+### defense (train 10 series → holdout 2)
+
+| Ability | Zone | Train | Holdout | Series majority | Cast rounds / eligible |
+|---|---|---|---|---|---|
+| toxic-screen | Sector B2 | 122/122 (100%) | 24/24 (100%, 95% CI 86%-100%) | 12/12 | 146/146 |
+| shock-bolt | Sector B3 | 8/12 (67%) | no holdout casts | 1/1 | 6/146 |
+| fast-lane | Sector B3 | 4/7 (57%) | no holdout casts | 1/1 | 4/146 |
+| owl-drone | Sector B3 | 5/9 (56%) | no holdout casts | 1/1 | 5/146 |
+| seize | Sector B3 | 17/31 (55%) | 9/12 (75%, 95% CI 47%-91%) | 3/5 | 26/146 |
+
+### attack (train 10 series → holdout 2)
+
+| Ability | Zone | Train | Holdout | Series majority | Cast rounds / eligible |
+|---|---|---|---|---|---|
+| toxic-screen | Sector A3 | 100/100 (100%) | 19/19 (100%, 95% CI 83%-100%) | 12/12 | 119/119 |
+| hunter's-fury | Sector A3 | 1/1 (100%) | no holdout casts | 1/1 | 1/119 |
+| poison-cloud | Sector A3 | 48/82 (58%) | 9/17 (53%, 95% CI 31%-74%) | 5/12 | 57/119 |
+| dimensional-drift | Sector A2 | 8/14 (57%) | 0/3 (0%, 95% CI 0%-56%) | 3/10 | 8/119 |
+| fast-lane | Sector A3 | 5/10 (50%) | no holdout casts | 0/1 | 5/119 |

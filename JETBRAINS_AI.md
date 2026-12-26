@@ -4,6 +4,18 @@ Honest record of what JetBrains tooling and AI assistance actually did
 on Skyline Scout. Nothing here is claimed beyond what was run and
 verified; pending items are labelled pending.
 
+## Junie evidence card (30-second check)
+
+| Item | Record |
+|---|---|
+| Tool | Junie CLI 26.12.2, JetBrains AI Ultimate (hackathon codes redeemed 2026-12-26) |
+| Task given | Review `holdout_validation`, add edge-case tests (empty train set, collapsing tendency, missing ability), fix bugs found |
+| Bugs Junie found & fixed | Chronological split handling, observed-round counts, missing-sample confidence intervals, negative training size rejection |
+| Files changed | `analysis.py`, `tools/validate.py`, `tests/test_analysis.py` |
+| Tests | 12 → **16, all passing** (`python3 -m unittest discover -s tests`), re-verified after the run |
+| Headline numbers | Unchanged: poison-cloud 84% → 95% holdout, boom-bot 76% → 25% |
+| Not used | JetBrains Air (declared honestly) |
+
 ## Problem
 Coaches need opponent utility/Operator tendencies as evidence, not
 impressions: every claim must show hits/sample, a confidence interval,
@@ -58,6 +70,6 @@ after tests and numeric checks passed.
   latest run (16 tests, all passing).
 - Planted tendency recovered end-to-end: Trapwire in B Link
   121/168 events (72%, 95% CI 65–78%); Operator early peek 86%.
-- Real GRID validation on two slices (Sentinels + Cloud9, Lotus)
+- Real GRID validation on three slices (Sentinels + Cloud9 + G2 Esports, Lotus)
   with chronological holdout: see `docs/VALIDATION.md`.
 - Zero third-party packages; `python3 app.py` runs the full product.

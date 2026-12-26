@@ -3,22 +3,6 @@
   "team": "Sentinels",
   "map": "Lotus",
   "side": "",
-  "series": [
-    "2748757",
-    "2748765",
-    "2775960",
-    "2775974",
-    "2775991",
-    "2808412",
-    "2808414",
-    "2808423",
-    "2819681",
-    "2819690",
-    "2819696",
-    "2819703",
-    "2843062",
-    "2843070"
-  ],
   "evidence": {
     "events": 5182,
     "rounds": 292,
@@ -638,5 +622,22 @@
         "Predictable: our shear sits in Sector A2 in 56/85 events (66%, 95% CI 55%-75%). An opponent who scouted us will pre-clear Sector A2 around t+11s. Practise a second setup and vary timing before this becomes a free read."
       ]
     }
-  }
+  },
+  "series_requested": [
+    "2748757",
+    "2748765",
+    "2775960",
+    "2775974",
+    "2775991",
+    "2808412",
+    "2808414",
+    "2808423",
+    "2819681",
+    "2819690",
+    "2819696",
+    "2819703",
+    "2843062",
+    "2843070"
+  ],
+  "series_note": "series_requested is the adapter input list; evidence.matches is the number of series that actually produced events for this team/map."
 }

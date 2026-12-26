@@ -3,28 +3,6 @@
   "team": "Cloud9",
   "map": "Lotus",
   "side": "",
-  "series": [
-    "2748746",
-    "2748750",
-    "2748754",
-    "2775953",
-    "2775970",
-    "2775973",
-    "2819686",
-    "2819690",
-    "2819694",
-    "2819704",
-    "2843060",
-    "2843062",
-    "2843069",
-    "2972877",
-    "2972893",
-    "2972904",
-    "2972913",
-    "2972924",
-    "2972926",
-    "2972936"
-  ],
   "evidence": {
     "events": 4985,
     "rounds": 289,
@@ -225,5 +203,28 @@
       "Predictable: our razorvine sits in Sector B1 in 122/246 events (50%, 95% CI 43%-56%). An opponent who scouted us will pre-clear Sector B1 around t+16s. Practise a second setup and vary timing before this becomes a free read."
     ]
   },
-  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts.",
+  "series_requested": [
+    "2748746",
+    "2748750",
+    "2748754",
+    "2775953",
+    "2775970",
+    "2775973",
+    "2819686",
+    "2819690",
+    "2819694",
+    "2819704",
+    "2843060",
+    "2843062",
+    "2843069",
+    "2972877",
+    "2972893",
+    "2972904",
+    "2972913",
+    "2972924",
+    "2972926",
+    "2972936"
+  ],
+  "series_note": "series_requested is the adapter input list; evidence.matches is the number of series that actually produced events for this team/map."
 }
