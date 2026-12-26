@@ -10,7 +10,8 @@
 > 61.8% of tested held vs 61.2% league baseline); action grades
 > act 190 / watch 267 / do-not-act 282 / no-evidence 521; callout
 > calibration on 12 maps (super-region, anchor-verified); Junie six
-> real tasks; 76 unit tests; aggregate-derived replay-scrubbing
+> CLI tasks + one JetBrains Air cloud task (PR #1 merged, Air = Yes);
+> narrative rebuilt around baseline deviations / do-not-act; aggregate-derived replay-scrubbing
 > prototype on the live demo (labelled not a real round); act deep cases (docs/act-cases.md: 172/190 act habits are
 > league-generic, 4 different-zone cases 91.7% vs 1.7%); upload
 > video v4 (docs/skyline-scout-demo-v4.mp4, 141s) and swap the
@@ -24,17 +25,27 @@
 Skyline Scout
 
 ## Tagline
-Turn opponent telemetry into evidence-backed anti-strats, Operator
-tendencies, and utility heatmaps — with optional self-scouting.
+Spot what breaks from league meta — and know when not to act.
 
 ## Inspiration
-Before every match, VALORANT and Game Changers coaches scrub hours of
-VODs to answer two questions: where does their Sentinel utility live,
-and when does their Operator player peek? The answers exist in telemetry,
-but raw event dumps don't coach anyone. We built the tool that turns
-those events into calls a coach can make in the veto room.
+A frequent utility pattern is not necessarily an opponent weakness —
+it may simply be how the league plays the map. Before every match,
+coaches scrub hours of VODs to learn where Sentinel utility lives and
+when the Operator peeks; Skyline Scout tests which of those habits are
+actually opponent-specific, which are league defaults, and which have
+already collapsed — so the veto-room call rests on evidence, not
+impressions.
 
 ## What it does
+- **Baseline-deviation audit (the headline):** 1,260 tendencies frozen
+  across 126 team×map slices and measured unchanged on unseen series
+  against a league baseline. Honest result: 61.8% held vs 61.2%
+  baseline — most habits are league meta. Of 190 act-grade tendencies,
+  172 are same-zone **default confirmations**, 14 have no baseline, and
+  only 4 point elsewhere (team zone 91.7% vs league zone 1.7% of
+  holdout casts — striking but small-sample, 121 casts, presented as
+  such). 282 tendencies collapsed and are graded **do not act**; 521
+  are **no evidence**, not quiet failures.
 - Utility placement heatmap over abstract map callouts, Operator setups
   plotted on top.
 - Tendency cards that always show their evidence: hits/sample, share,
@@ -54,7 +65,7 @@ those events into calls a coach can make in the veto room.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 76 unit tests.
+  exports. 97 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -116,6 +127,16 @@ those events into calls a coach can make in the veto room.
   listed with coach actions and counterexamples in
   docs/act-cases.md.
 
+- **Conditional deviation, honestly:** four predeclared condition
+families (round phase, score state, half, pistol cycle) were tested
+in the same frozen/holdout frame ([docs/conditional-deviation.md](docs/conditional-deviation.md)).
+Half (+2.97pp, 95% CI +1.35 to +5.02) and score state (+2.01pp,
+CI +0.44 to +3.52) widen the team-vs-league gap; round phase and
+pistol cycle do not (CIs include 0). The mechanism matters: the gain
+comes mostly from the league baseline getting weaker in smaller
+condition buckets, not from teams becoming more predictable — so we
+report it as a baseline caveat, not a selling point.
+
 ## How we built it
 Python standard library only — zero dependencies, runs offline with
 `python3 app.py`. `analysis.py` holds pure, unit-tested analytics
@@ -127,6 +148,10 @@ scheme, and the typed, dependency-free codebase is built for PyCharm
 inspections and its test runner. AI coding agents assisted
 with implementation, independent product/code review, and copy editing,
 tests, and docs under human direction — see `AI_SHOWCASE.md`.
+Junie CLI ran six real tasks; one JetBrains Air cloud task (entrant
+logged in personally, only this repo authorized) reviewed Operator
+profiling, added 5 edge-case tests, found no production bug, and
+merged as PR #1 (76 -> 81 tests at merge).
 
 ## Challenges
 - Honest uncertainty: a 3/4 habit must not look like a 121/168 habit.
@@ -152,11 +177,11 @@ Finer tactical resolution inside the sector (landing/setup
 positions GRID does not provide, verified against VOD), real
 round replay from event streams (today's scrubbing prototype is
 aggregate-derived and labelled as such), coach feedback on the
-act-grade briefs, and a JetBrains Air cloud task to complement the
-six Junie CLI tasks.
+act-grade briefs, and deeper conditional-deviation analysis
+(score state, round phase) on top of the baseline audit.
 
 ## Built with
-Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI (JetBrains AI Ultimate).
+Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI + JetBrains Air (JetBrains AI Ultimate).
 
 ## Try it
 - Code repository: https://github.com/nahidadahina/skyline-scout

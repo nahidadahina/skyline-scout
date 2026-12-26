@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skyline Scout — VALORANT scouting tendencies that survived holdout validation</title>
+<title>Skyline Scout — what breaks from league meta, and when not to act</title>
 <meta name="description" content="VALORANT tactical scouting on real GRID data: utility tendency cards with 95% confidence intervals, chronological holdout validation (misses included), and an honesty box. Aggregates only, no raw data, no backend.">
 <meta name="theme-color" content="#0a1626">
 <link rel="canonical" href="https://nahidadahina.github.io/skyline-scout/">
@@ -11,8 +11,8 @@
 <!-- Social preview (GitHub Pages URL; update if the Pages domain changes) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skyline Scout">
-<meta property="og:title" content="Skyline Scout — scouting tendencies with evidence, not impressions">
-<meta property="og:description" content="Sentinels cast defensive poison-cloud from Sector B1 in 88% of events on Lotus, and the habit survived unseen series (84% → 95%). When a habit collapses (76% → 25%), we show that too. Real GRID aggregates, 95% CIs, holdout validation.">
+<meta property="og:title" content="Skyline Scout — spot what breaks from league meta, and know when not to act">
+<meta property="og:description" content="Most opponent habits are league meta (61.8% held vs 61.2% league baseline). Skyline Scout audits 1,260 tendencies on unseen series, flags 282 collapses as do-not-act, and surfaces the few different-zone signals — with sample sizes.">
 <meta property="og:url" content="https://nahidadahina.github.io/skyline-scout/">
 <meta property="og:image" content="https://nahidadahina.github.io/skyline-scout/docs/grid-heatmap.svg">
 <meta property="og:image:alt" content="3x3 sector heatmap of Sentinels utility cast positions on Lotus; Sector B1 hottest with 371 casts">
@@ -28,28 +28,29 @@
 <header class="hero">
   <div class="brand"><div class="logo" aria-hidden="true">S</div>
     <div><h1>Skyline Scout</h1>
-    <p>VALORANT tactical scouting — utility tendencies with evidence, not impressions.</p></div>
+    <p>What does this opponent do <em>differently</em>? Spot what breaks from league meta — and know when not to act.</p></div>
   </div>
   <p class="badge">Static live demo · real GRID aggregates · no backend, no raw data</p>
 
-  <p class="conclusion">Sentinels cast defensive <strong>poison-cloud from Sector B1 in 88%</strong>
-  of events on Lotus — and the habit <strong>survived unseen series (84% → 95%)</strong>.
-  When a habit collapses instead (Cloud9 boom-bot <strong>76% → 25%</strong>), we show that too.</p>
+  <p class="conclusion">Skyline Scout compares a team's utility habits against <strong>league defaults</strong>,
+  tests them on series it has never seen, and flags the tendencies that should stay out of the game plan.
+  Most habits are league meta — <strong>61.8% held vs a 61.2% league baseline</strong> — so we lead with
+  deviations and collapse warnings, not frequent patterns.</p>
 
   <ul class="big-numbers" aria-label="Headline numbers">
-    <li class="big"><span class="num">88%</span>
-      <span class="cap">Sentinels poison-cloud → Sector B1, defense<br>119/136 events · 95% CI 81–92%</span></li>
-    <li class="big"><span class="num">100%</span>
-      <span class="cap">Sentinels toxic-screen → Sector B2, defense<br>145/145 events · 95% CI 97–100%</span></li>
-    <li class="big"><span class="num">84%→95%</span>
-      <span class="cap">poison-cloud habit on held-out series<br>train 82/97 → holdout 37/39</span></li>
-    <li class="big warn"><span class="num">76%→25%</span>
-      <span class="cap">Cloud9 boom-bot habit that collapsed<br>train 16/21 → holdout 4/16 — kept, not hidden</span></li>
+    <li class="big warn"><span class="num">282</span>
+      <span class="cap">tendencies collapsed on unseen series<br><strong>do not act</strong> — kept out of the brief</span></li>
+    <li class="big"><span class="num">4</span>
+      <span class="cap">different-zone signals vs league baseline<br>small sample: 121 holdout casts · 91.7% vs 1.7%</span></li>
+    <li class="big"><span class="num">172</span>
+      <span class="cap">same-zone act habits = default confirmations<br>generic prep already covers them</span></li>
+    <li class="big"><span class="num">817/817</span>
+      <span class="cap">GRID series audited · 1,342,453 casts<br>1,260 tendencies frozen, tested unseen</span></li>
   </ul>
   <nav class="judge-nav" aria-label="30-second tour">
     <span class="judge-nav-label">30-second tour:</span>
     <a href="#tendencies">1 · Tendency cards</a>
-    <a href="#validation">2 · Holdout + act cases</a>
+    <a href="#act-cases">2 · Deviations + do-not-act</a>
     <a href="#replay">3 · Replay prototype</a>
     <a href="#honesty">4 · Honesty box</a>
   </nav>
@@ -126,15 +127,15 @@
   </section>
 
   <section class="card" id="act-cases" aria-labelledby="act-cases-h">
-    <h2 id="act-cases-h">Act-grade deep cases <span class="hint">where team-specific scouting beats the league pattern — and where it doesn't</span></h2>
+    <h2 id="act-cases-h">Where this opponent differs <span class="hint">different-zone signals, default confirmations, and what not to act on</span></h2>
     <p class="meta">Of the <strong>190 act-grade tendencies</strong> (held on holdout, ≥20 holdout casts,
     Wilson CI low ≥50%), the league baseline — modal cast sector of <em>other</em> teams on the same
     map/side/ability — picks the <strong>same zone for 172</strong>, a <strong>different zone for only 4</strong>,
     and does not exist for 14. Cast-weighted holdout share, team zone vs league zone:
     all act with league data <strong>83.8% vs 82.1%</strong> (176 tendencies, 6,663 casts);
     the different-zone subset <strong>91.7% vs 1.7%</strong> (4 tendencies, 121 casts).
-    Honest read: most act habits are generic league meta generic prep already covers; the few
-    team-specific ones are extreme. Every different-zone case in the corpus:</p>
+    Honest read: the 172 same-zone act habits are <strong>default confirmations</strong> — generic prep already covers them;
+    the few different-zone signals are extreme but small-sample. Every different-zone case in the corpus:</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Team · map · side</th><th>Ability from sector</th><th>Train → holdout</th><th>League zone share</th></tr></thead>
       <tbody>
@@ -144,6 +145,12 @@
         <tr><td>Wadadaa · Sunset · defense</td><td>shear · Sector B1</td><td>26/28 (92.9%) → 17/20 (85.0%, CI 64–95%)</td><td>C2 · 2/20 (10%)</td></tr>
       </tbody>
     </table></div>
+    <p class="meta"><strong>Conditional deviation check:</strong> four predeclared condition families
+    (round phase, score state, half, pistol cycle) tested in the same frame — half (+2.97pp) and
+    score state (+2.01pp) widen the team-vs-league gap with CIs excluding 0; round phase and pistol
+    cycle do not. The gain comes mostly from the league baseline weakening in smaller buckets, not
+    teams becoming more predictable, so we report it as a caveat, not a feature:
+    <a href="docs/conditional-deviation.md">docs/conditional-deviation.md</a>.</p>
     <p class="meta">Counterexamples stay in: Team Liquid Visa's act cyber-cage on Haven is the same zone
     the league picks (generic prep covers it); Made In Brazil's Split toxic-screen collapsed
     61/102 → 0/56 on holdout while the league zone collected 83.9% (graded do-not-act).

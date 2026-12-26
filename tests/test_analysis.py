@@ -73,8 +73,8 @@ class TestAnalysis(unittest.TestCase):
         calls = anti_strat(report["tendencies"], report["operator_profile"])
         self.assertTrue(any("Operator watch" in c for c in calls))
 
+
     def test_operator_profile_timing_bucket_boundaries(self) -> None:
-        # Bucket upper bounds are inclusive; values just above move on.
         cases = ((20, "0-20s"), (20.001, "20-40s"),
                  (40, "20-40s"), (40.001, "40-70s"),
                  (70, "40-70s"), (70.001, "70s+"))

@@ -14,7 +14,7 @@ verified; pending items are labelled pending.
 | Files changed | `analysis.py`, `tools/validate.py`, `tests/test_analysis.py` |
 | Tests | 12 → **16, all passing** (`python3 -m unittest discover -s tests`), re-verified after the run |
 | Headline numbers | Unchanged: poison-cloud 84% → 95% holdout, boom-bot 76% → 25% |
-| Not used | JetBrains Air (declared honestly) |
+| JetBrains Air | One real cloud task run by the entrant (2026-12-27): Operator profiling review, PR #1 merged, 76 → 81 tests (see Air section below) |
 
 ## Problem
 Coaches need opponent utility/Operator tendencies as evidence, not
@@ -56,7 +56,7 @@ dependencies so any judge can evaluate it.
   **16 tests, all passing** (`python3 -m unittest discover -s tests`),
   re-verified by the entrant's agent; holdout headline numbers
   unchanged (poison-cloud 84% -> 95%, boom-bot 76% -> 25%).
-  JetBrains Air was not used.
+  JetBrains Air was used later; see the Air section below.
 
 ## Human Review
 The entrant set the constraints (zero cost, zero dependencies, no
@@ -66,7 +66,7 @@ submission under their own accounts. AI output was accepted only
 after tests and numeric checks passed.
 
 ## Verified Result
-- Unit tests: 76 tests, all passing after Junie round 6 below
+- Unit tests: 97 tests, all passing (76 after Junie round 6, 81 after the Air task, +16 conditional-deviation tests)
   (52 after rounds 3-5, 23 after round 2)
   (`python3 -m unittest discover -s tests`); the inspection report in
   `docs/inspection/inspection-report.md` predates that round.
@@ -150,7 +150,7 @@ committed slice aggregates exactly (`tools/corpus.py --check-slices`,
 26/26) before the full 817-series run; headline corpus numbers
 (1,342,453 casts, 457/282/521 verdicts, 61.8% held vs 61.2% league
 baseline) read back from `docs/grid-corpus-summary.json`. JetBrains Air
-still not used.
+Air followed later; see below.
 
 ## Junie round 6 — replay scrubbing core (2026-12-27)
 
@@ -195,5 +195,30 @@ still not used.
   local app, so judges see the prototype without running anything;
   the prototype is labelled aggregate-derived in the UI, the data
   file and the honesty box, and reconstructs no real round.
-  JetBrains Air still not used (no user login performed; Junie CLI
-  was available, so no Air fallback was needed).
+  JetBrains Air followed after this round; see below.
+
+## JetBrains Air cloud task — Operator profiling review (2026-12-27)
+
+- **Setup (entrant personally):** logged in at
+  <https://air.jetbrains.cloud>, authorized **only** the
+  `nahidadahina/skyline-scout` repository, and started a Junie cloud
+  task. No other repository was connected.
+- **Task given:** review Operator profiling edge cases in
+  `analysis.py` (`operator_profile` / `operator_profiles_by_player`)
+  and add tests for what was uncovered; fix any real bug found.
+- **Result:** no production bug found; `analysis.py` unchanged. Five
+  tests added to `tests/test_analysis.py`: timing-bucket boundaries
+  (20/40/70s inclusive, just-above moves on), empty and
+  no-Operator-events profiles, style thresholds inclusive at
+  early-share 0.5/0.25, unnamed-player exclusion with equal-sample
+  order preserved, and first-seen tie handling for top zones and
+  primary role.
+- **Evidence:** PR #1 "Add operator profile tests for buckets,
+  styles, and ties" — branch
+  `air/operator-profiling-review-and-tests-01a2b354-1`, commit
+  `68ecc1695165be7e8f3645dcb146c22eb10b7754`, +70/−1 lines, 1 file,
+  merged by the entrant into `main`. Suite **76 → 81 tests, all
+  passing** at merge; the same five tests are synced into the local
+  checkout so later pushes do not conflict.
+- **Honest scope:** one small, real cloud task. It complements the
+  six Junie CLI tasks; it is not claimed as more than it was.

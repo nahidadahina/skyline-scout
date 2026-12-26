@@ -54,15 +54,23 @@ principle — **no tactical claim without visible evidence**.
    natural 142 WPM and the cut rebuilt around one scouting decision
    on real GRID data (v3 public on YouTube; v4 full-corpus cut
    ready to upload).
-7. **Corpus scale + act-grade honesty.** The pipeline then parsed
+7. **How AI review challenged our most flattering metric.** The pipeline then parsed
    the full starter corpus (817/817 series, 1,342,453 casts, 160
    teams, 13 maps), froze 1,260 tendencies across 126 slices
    (61.8% held vs a 61.2% league baseline), graded them for action
    (act 190), calibrated callout super-regions on 12 maps, and
-   published the uncomfortable decomposition: 172 of 190 act habits
-   are league-generic, only 4 are team-specific — where they are,
-   the team zone collects 91.7% of holdout casts vs the league
-   zone's 1.7% (docs/act-cases.md).
+   An adversarial multi-model review then attacked the headline:
+   did an "act" grade identify something distinctive about an
+   opponent, or merely confirm a league-wide habit? The baseline
+   decomposition answered it — 172 of 190 act habits are
+   league-generic (now labelled default confirmations), only 4 are
+   different-zone signals (team zone 91.7% vs league zone 1.7% of
+   121 holdout casts, docs/act-cases.md), and 282 tendencies
+   collapsed into do-not-act. Instead of burying that, we rebuilt
+   the product narrative around it: deviations first, collapse
+   warnings prominent, defaults demoted. The best use of AI here
+   was not generating code faster; it was finding where our claim
+   exceeded our evidence before a judge did.
 
 ## Where JetBrains tooling fit
 
@@ -73,7 +81,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (76 tests) runnable from the IDE.
+  unit-test suite (97 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and
@@ -82,9 +90,18 @@ principle — **no tactical claim without visible evidence**.
   the cross-team comparison feature (16 -> 23 tests), corpus-tool
   review, expansion-tool review, and a docs consistency checker
   (23 -> 52 tests), and the sixth implemented the replay-scrubbing
-  pure-logic core (suite now 76 tests, all passing), each scoped to
+  pure-logic core (suite 76 at that point), each scoped to
   named files and independently re-verified. Recorded in
-  [JETBRAINS_AI.md](JETBRAINS_AI.md). JetBrains Air was not used.
+  [JETBRAINS_AI.md](JETBRAINS_AI.md).
+- **JetBrains Air cloud task (2026-12-27):** the entrant personally
+  logged in at air.jetbrains.cloud, authorized only this repository,
+  and ran a Junie cloud task reviewing Operator profiling edge cases.
+  It added 5 tests (timing-bucket boundaries, empty/no-Operator
+  events, style thresholds, unnamed-player exclusion, tie handling),
+  found no production bug, and landed as PR #1
+  (branch `air/operator-profiling-review-and-tests-01a2b354-1`,
+  commit `68ecc16`), merged by the entrant: suite 76 -> 81 tests,
+  all passing, `analysis.py` unchanged.
 
 ## What the human decided
 

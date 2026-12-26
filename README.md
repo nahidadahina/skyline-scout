@@ -2,14 +2,20 @@
 
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VAL/GC).
 
-Coaches burn hours scrubbing VODs to learn where an opponent's Sentinel
-utility sits and when their Operator player peeks. Skyline Scout turns
-round-event telemetry into an instantly readable game plan — evidence,
-not impressions. On real GRID data it finds, for example, that
-Sentinels cast defensive poison-cloud from one sector in 119/136
-events (88%) — and proves the habit survives unseen series
-(84% on the first 10 series, 95% on the held-out last 4;
-[docs/VALIDATION.md](docs/VALIDATION.md)).
+Skyline Scout is a VALORANT scouting tool that asks a harder question
+than "what does this opponent do often?": **what do they do differently
+from the league — and does it survive series the tool has never seen?**
+Across the full GRID starter corpus (817/817 series, 1,342,453 utility
+casts), we froze 1,260 tendencies and tested them on unseen series:
+457 held, **282 collapsed (do not act)**, 521 had no holdout evidence.
+Most habits turned out to be league meta — **61.8% held versus a 61.2%
+league baseline** — so Skyline Scout leads with baseline deviations
+(only 4 different-zone signals, 121 holdout casts, 91.7% vs 1.7%),
+labels the 172 same-zone act habits as **default confirmations**, and
+tells coaches when not to act. Zero dependencies, Python standard
+library. Example habit, for scale: Sentinels cast defensive
+poison-cloud from one sector in 119/136 events (88%) on Lotus, and it
+survived unseen series (84% → 95%; [docs/VALIDATION.md](docs/VALIDATION.md)).
 
 ![Sentinels on Lotus cast-sector heatmap](docs/grid-heatmap.svg)
 
@@ -185,6 +191,16 @@ Example contrast: attack `toxic-screen` is near-deterministic for
 NRG/Evil Geniuses/MIBR (98–100% → 100% on holdout) yet collapsed
 90% → 11% for VISA KRÜ Blaze on Bind.
 
+**Conditional deviation, honestly:** four predeclared condition
+families (round phase, score state, half, pistol cycle) were tested
+in the same frozen/holdout frame ([docs/conditional-deviation.md](docs/conditional-deviation.md)).
+Half (+2.97pp, 95% CI +1.35 to +5.02) and score state (+2.01pp,
+CI +0.44 to +3.52) widen the team-vs-league gap; round phase and
+pistol cycle do not (CIs include 0). The mechanism matters: the gain
+comes mostly from the league baseline getting weaker in smaller
+condition buckets, not from teams becoming more predictable — so we
+report it as a baseline caveat, not a selling point.
+
 **Callout calibration.** GRID coordinates are game world
 coordinates; the transform to valorant-api.com minimap callouts is
 anchor-verified on 12 maps (Lotus, Ascent, Haven, Split, Bind, Pearl,
@@ -254,8 +270,12 @@ repo: holdout-validation bug fixes (12→16 tests), the cross-team
 comparison feature (16→23), corpus-tool review + tests, expansion-tool
 review + tests, the docs consistency checker (→52 tests), and the
 replay-scrubbing pure-logic core (`replay_timeline` / `events_visible_at`
-+ tests; suite now 65, all passing). Full record with diffs and verification:
-[JETBRAINS_AI.md](JETBRAINS_AI.md). JetBrains Air was not used.
++ tests). **JetBrains Air** then ran one real cloud task: the entrant
+logged in personally at air.jetbrains.cloud, authorized only this
+repo, and a Junie cloud task reviewed Operator profiling edge cases,
+added 5 tests, found no production bug, and merged as PR #1
+(commit `68ecc16`; suite 76 → 81 at merge). Full record with diffs
+and verification: [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
 Open the folder in PyCharm to get inspections, the unit-test runner, and
 refactoring over the typed, dependency-free codebase; the committed `.idea` folder is supporting evidence, per the hackathon's
@@ -277,7 +297,7 @@ tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    76 unit tests (analysis, corpus, tools, docs, replay)
+tests/                    97 unit tests (analysis, corpus, tools, docs, replay, conditional)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record
