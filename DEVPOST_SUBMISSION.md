@@ -13,9 +13,11 @@
 > CLI tasks + one JetBrains Air cloud task (PR #1 merged, Air = Yes);
 > narrative rebuilt around baseline deviations / do-not-act; aggregate-derived replay-scrubbing
 > prototype on the live demo (labelled not a real round); act deep cases (docs/act-cases.md: 173/190 act habits are
-> league-generic, 3 different-zone cases 93.1% vs 0.0%); upload
-> video v4 (docs/skyline-scout-demo-v4.mp4, 141s) and swap the
-> Devpost demo-video URL. The bullets below are the paste-ready
+> league-generic, 3 different-zone cases 93.1% vs 0.0%); callout-level
+> binning rerun (docs/callout-binning.md: 7 different-callout act
+> signals, stability trade-off stated); 101 tests; render video v5
+> from VIDEO_SCRIPT.md (v4 narration superseded) or upload v4, swap
+> the Devpost demo-video URL. The bullets below are the paste-ready
 > text.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
 > Placement & Operator Profiler**
