@@ -72,6 +72,22 @@ principle — **no tactical claim without visible evidence**.
    was not generating code faster; it was finding where our claim
    exceeded our evidence before a judge did.
 
+8. **Adopting a rival model's experiment — and saying so.** An external
+   GPT reviewer proposed a multi-feature hierarchical team-conditional
+   model (map/side, ability, phase, half, score state, pistol cycle)
+   against the league-conditional baseline. We implemented, ran and
+   documented it rather than claiming the idea: **2.251% relative
+   log-loss gain (95% CI [1.984%, 2.535%])** on 136,546 holdout casts
+   (126 slices, 227 holdout series; top-1 38.780% vs 37.502%;
+   [docs/feature-model.md](docs/feature-model.md)). The write-up keeps
+   the caveats attached — opponent-conditioned league baseline,
+   frozen-fit CI, prior exploration limiting confirmatory claims — and
+   the result is reported as an adopted benchmark that confirms a
+   modest personalization gain, not as our original model proposal and
+   not as a rescue of the 282 do-not-act collapses. Crediting the
+   source is part of the workflow story: the panel's job was to find
+   what we were missing, including a better experiment.
+
 ## Where JetBrains tooling fit
 
 - PyCharm's formatter (`bin/format.sh` with the committed
@@ -81,7 +97,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (101 tests) runnable from the IDE.
+  unit-test suite (140 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and

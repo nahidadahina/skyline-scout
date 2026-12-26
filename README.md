@@ -14,7 +14,15 @@ measured against a league baseline: most habits are league meta
 (**61.8% held versus a 61.1% league baseline**, supporting evidence,
 not the headline), same-zone act habits are labelled **default
 confirmations**, and the few extreme different-zone signals are
-presented with their small samples attached. Zero dependencies, Python standard
+presented with their small samples attached. And the team-specific edge
+that remains is real but modest: in an adopted external multi-feature
+experiment (proposed by a GPT reviewer, implemented and evaluated here —
+see [AI_SHOWCASE.md](AI_SHOWCASE.md)), a hierarchical team-conditional
+model beats the league-conditional baseline by **2.251% relative
+log-loss (95% CI [1.984%, 2.535%])** on 136,546 holdout casts across
+126 slices / 227 holdout series (top-1 38.780% vs 37.502%;
+[docs/feature-model.md](docs/feature-model.md), caveats included).
+Zero dependencies, Python standard
 library. Example habit, for scale: Sentinels cast defensive
 poison-cloud from one sector in 119/136 events (88%) on Lotus, and it
 survived unseen series (84% → 95%; [docs/VALIDATION.md](docs/VALIDATION.md)).
@@ -204,6 +212,26 @@ Example contrast: attack `toxic-screen` is near-deterministic for
 NRG/Evil Geniuses/MIBR (98–100% → 100% on holdout) yet collapsed
 90% → 11% for VISA KRÜ Blaze on Bind.
 
+**Multi-feature model (adopted experiment).** A hierarchical
+team-conditional model — smoothing from uniform through map/side,
+ability, phase, half, score state and pistol cycle, with exact team
+counts shrunk toward the league-conditional prior — improves relative
+log-loss by **2.251% (95% CI [1.984%, 2.535%])** over the
+league-conditional baseline on **136,546 holdout casts** (126 slices,
+227 holdout series; top-1 38.780% vs 37.502%). The experiment design
+came from an external GPT reviewer; we implemented, ran and documented
+it, and report it as an adopted benchmark, not an original proposal.
+Caveats, stated in full in [docs/feature-model.md](docs/feature-model.md):
+"league" here means other teams in the same training series
+(opponent-conditioned, not a representative league), the frozen-fit
+bootstrap CI does not capture training uncertainty, and prior
+exploration limits confirmatory claims. Team-only conditional (d)
+actually scored lower log-loss than hierarchical (e) under both
+weightings (cast 1.581263 vs 1.588873), so hierarchical superiority
+over team-only conditioning is not demonstrated. It confirms a modest
+personalization gain under this protocol — it does not rescue the 282
+collapsed tendencies above.
+
 **Conditional deviation, honestly:** four predeclared condition
 families (round phase, score state, half, pistol cycle) were tested
 in the same frozen/holdout frame ([docs/conditional-deviation.md](docs/conditional-deviation.md)).
@@ -310,7 +338,7 @@ tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    101 unit tests (analysis, corpus, tools, docs, replay, conditional)
+tests/                    140 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

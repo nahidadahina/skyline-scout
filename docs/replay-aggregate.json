@@ -1,0 +1,1468 @@
+{
+  "team": "Sentinels",
+  "map": "Lotus",
+  "side": "defense",
+  "source_kind": "aggregate_cast_time_bins",
+  "is_real_round": false,
+  "bin_s": 2.0,
+  "duration_s": 100.0,
+  "sample": {
+    "casts_total_slice": 2845,
+    "casts_in_window": 2795,
+    "casts_after_window": 50,
+    "rounds": 157,
+    "series": 14
+  },
+  "generated_by": "python3 tools/build_replay.py --aggregate (counts binned from the local derived CSV in gitignored data/grid_local/; counts only, safe to commit)",
+  "note": "Aggregate cast-time timeline, NOT a single round and NOT a replay of any one round. Each bin counts utility casts by Sentinels on Lotus (defense) across every round in the slice, by 3x3 cast sector and ability; times are seconds since freezetime end (setup casts clamp to t=0, hence the first-bin spike). Scrubbing shows cumulative density — how much utility has typically been thrown by that point — not a sequence any single round followed. Cast positions only; GRID provides no landing locations. Casts at/after 100s are counted in sample.casts_after_window, outside the scrub window.",
+  "bins": [
+    {
+      "t0_s": 0.0,
+      "t1_s": 2.0,
+      "count": 1147,
+      "sectors": {
+        "Sector B1": 407,
+        "Sector B2": 266,
+        "Sector B3": 348,
+        "Sector C1": 5,
+        "Sector C2": 48,
+        "Sector C3": 73
+      },
+      "abilities": {
+        "razorvine": 235,
+        "toxic-screen": 145,
+        "poison-cloud": 131,
+        "dark-cover": 129,
+        "shear": 129,
+        "high-gear": 89,
+        "haunt": 71,
+        "seize": 30,
+        "guided-salvo": 26,
+        "paint-shells": 25,
+        "shrouded-step": 24,
+        "paranoia": 19,
+        "gatecrash": 17,
+        "boom-bot": 16,
+        "blindside": 10,
+        "blast-pack": 9,
+        "flashpoint": 9,
+        "prowler": 9,
+        "fault-line": 7,
+        "snake-bite": 6,
+        "relay-bolt": 4,
+        "special-delivery": 3,
+        "arc-rose": 2,
+        "aftershock": 1,
+        "stealth-drone": 1
+      }
+    },
+    {
+      "t0_s": 2.0,
+      "t1_s": 4.0,
+      "count": 58,
+      "sectors": {
+        "Sector A1": 2,
+        "Sector B1": 8,
+        "Sector B2": 6,
+        "Sector B3": 40,
+        "Sector C2": 2
+      },
+      "abilities": {
+        "shrouded-step": 16,
+        "haunt": 8,
+        "prowler": 8,
+        "dark-cover": 7,
+        "razorvine": 7,
+        "paranoia": 4,
+        "blindside": 1,
+        "fault-line": 1,
+        "gatecrash": 1,
+        "high-gear": 1,
+        "seize": 1,
+        "shear": 1,
+        "snake-bite": 1,
+        "stealth-drone": 1
+      }
+    },
+    {
+      "t0_s": 4.0,
+      "t1_s": 6.0,
+      "count": 37,
+      "sectors": {
+        "Sector B1": 13,
+        "Sector B2": 3,
+        "Sector B3": 21
+      },
+      "abilities": {
+        "haunt": 10,
+        "dark-cover": 5,
+        "prowler": 5,
+        "shrouded-step": 5,
+        "arc-rose": 4,
+        "razorvine": 3,
+        "flashpoint": 2,
+        "blast-pack": 1,
+        "paint-shells": 1,
+        "paranoia": 1
+      }
+    },
+    {
+      "t0_s": 6.0,
+      "t1_s": 8.0,
+      "count": 45,
+      "sectors": {
+        "Sector B1": 7,
+        "Sector B2": 6,
+        "Sector B3": 30,
+        "Sector C3": 2
+      },
+      "abilities": {
+        "prowler": 13,
+        "haunt": 7,
+        "boom-bot": 5,
+        "dark-cover": 3,
+        "paint-shells": 3,
+        "razorvine": 3,
+        "blast-pack": 1,
+        "fakeout": 1,
+        "fault-line": 1,
+        "gatecrash": 1,
+        "guided-salvo": 1,
+        "paranoia": 1,
+        "relay-bolt": 1,
+        "seize": 1,
+        "shear": 1,
+        "snake-bite": 1,
+        "special-delivery": 1
+      }
+    },
+    {
+      "t0_s": 8.0,
+      "t1_s": 10.0,
+      "count": 33,
+      "sectors": {
+        "Sector B1": 5,
+        "Sector B2": 8,
+        "Sector B3": 17,
+        "Sector C2": 1,
+        "Sector C3": 2
+      },
+      "abilities": {
+        "prowler": 10,
+        "boom-bot": 3,
+        "dark-cover": 3,
+        "haunt": 3,
+        "shrouded-step": 3,
+        "blast-pack": 2,
+        "snake-bite": 2,
+        "stealth-drone": 2,
+        "arc-rose": 1,
+        "blindside": 1,
+        "flashpoint": 1,
+        "paranoia": 1,
+        "showstopper": 1
+      }
+    },
+    {
+      "t0_s": 10.0,
+      "t1_s": 12.0,
+      "count": 31,
+      "sectors": {
+        "Sector A1": 1,
+        "Sector B1": 8,
+        "Sector B2": 2,
+        "Sector B3": 15,
+        "Sector C1": 2,
+        "Sector C2": 1,
+        "Sector C3": 2
+      },
+      "abilities": {
+        "dark-cover": 12,
+        "prowler": 4,
+        "shrouded-step": 3,
+        "arc-rose": 2,
+        "blast-pack": 2,
+        "boom-bot": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "haunt": 1,
+        "paranoia": 1,
+        "relay-bolt": 1,
+        "seize": 1,
+        "snake-bite": 1
+      }
+    },
+    {
+      "t0_s": 12.0,
+      "t1_s": 14.0,
+      "count": 41,
+      "sectors": {
+        "Sector B1": 9,
+        "Sector B2": 7,
+        "Sector B3": 16,
+        "Sector C1": 3,
+        "Sector C2": 1,
+        "Sector C3": 5
+      },
+      "abilities": {
+        "dark-cover": 14,
+        "prowler": 7,
+        "arc-rose": 5,
+        "snake-bite": 3,
+        "fault-line": 2,
+        "paranoia": 2,
+        "shrouded-step": 2,
+        "special-delivery": 2,
+        "blast-pack": 1,
+        "fast-lane": 1,
+        "from-the-shadows": 1,
+        "nightfall": 1
+      }
+    },
+    {
+      "t0_s": 14.0,
+      "t1_s": 16.0,
+      "count": 46,
+      "sectors": {
+        "Sector B1": 17,
+        "Sector B2": 6,
+        "Sector B3": 19,
+        "Sector C2": 2,
+        "Sector C3": 2
+      },
+      "abilities": {
+        "dark-cover": 20,
+        "prowler": 5,
+        "arc-rose": 4,
+        "snake-bite": 3,
+        "haunt": 2,
+        "paranoia": 2,
+        "razorvine": 2,
+        "seize": 2,
+        "aftershock": 1,
+        "blast-pack": 1,
+        "boom-bot": 1,
+        "fault-line": 1,
+        "paint-shells": 1,
+        "shrouded-step": 1
+      }
+    },
+    {
+      "t0_s": 16.0,
+      "t1_s": 18.0,
+      "count": 47,
+      "sectors": {
+        "Sector B1": 12,
+        "Sector B2": 5,
+        "Sector B3": 21,
+        "Sector C1": 2,
+        "Sector C2": 1,
+        "Sector C3": 6
+      },
+      "abilities": {
+        "dark-cover": 23,
+        "prowler": 6,
+        "shrouded-step": 5,
+        "arc-rose": 4,
+        "paranoia": 2,
+        "snake-bite": 2,
+        "armageddon": 1,
+        "dimensional-drift": 1,
+        "fault-line": 1,
+        "razorvine": 1,
+        "seize": 1
+      }
+    },
+    {
+      "t0_s": 18.0,
+      "t1_s": 20.0,
+      "count": 32,
+      "sectors": {
+        "Sector B1": 4,
+        "Sector B2": 7,
+        "Sector B3": 13,
+        "Sector C3": 8
+      },
+      "abilities": {
+        "dark-cover": 17,
+        "prowler": 5,
+        "paint-shells": 2,
+        "paranoia": 2,
+        "seize": 2,
+        "gatecrash": 1,
+        "haunt": 1,
+        "shrouded-step": 1,
+        "snake-bite": 1
+      }
+    },
+    {
+      "t0_s": 20.0,
+      "t1_s": 22.0,
+      "count": 35,
+      "sectors": {
+        "Sector B1": 7,
+        "Sector B2": 5,
+        "Sector B3": 15,
+        "Sector C2": 3,
+        "Sector C3": 5
+      },
+      "abilities": {
+        "dark-cover": 10,
+        "prowler": 9,
+        "paranoia": 2,
+        "razorvine": 2,
+        "shrouded-step": 2,
+        "snake-bite": 2,
+        "stealth-drone": 2,
+        "aftershock": 1,
+        "blast-pack": 1,
+        "boom-bot": 1,
+        "fault-line": 1,
+        "gatecrash": 1,
+        "paint-shells": 1
+      }
+    },
+    {
+      "t0_s": 22.0,
+      "t1_s": 24.0,
+      "count": 33,
+      "sectors": {
+        "Sector B1": 10,
+        "Sector B2": 3,
+        "Sector B3": 13,
+        "Sector C3": 7
+      },
+      "abilities": {
+        "dark-cover": 12,
+        "shrouded-step": 6,
+        "arc-rose": 3,
+        "paranoia": 3,
+        "prowler": 2,
+        "blast-pack": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "from-the-shadows": 1,
+        "razorvine": 1,
+        "seize": 1,
+        "special-delivery": 1
+      }
+    },
+    {
+      "t0_s": 24.0,
+      "t1_s": 26.0,
+      "count": 25,
+      "sectors": {
+        "Sector B1": 5,
+        "Sector B2": 2,
+        "Sector B3": 9,
+        "Sector C1": 1,
+        "Sector C3": 8
+      },
+      "abilities": {
+        "dark-cover": 8,
+        "snake-bite": 4,
+        "prowler": 2,
+        "shrouded-step": 2,
+        "arc-rose": 1,
+        "blast-pack": 1,
+        "blindside": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "paint-shells": 1,
+        "paranoia": 1,
+        "razorvine": 1,
+        "stealth-drone": 1
+      }
+    },
+    {
+      "t0_s": 26.0,
+      "t1_s": 28.0,
+      "count": 26,
+      "sectors": {
+        "Sector B1": 4,
+        "Sector B2": 1,
+        "Sector B3": 9,
+        "Sector C1": 3,
+        "Sector C2": 4,
+        "Sector C3": 5
+      },
+      "abilities": {
+        "dark-cover": 5,
+        "arc-rose": 4,
+        "prowler": 3,
+        "shrouded-step": 3,
+        "paranoia": 2,
+        "blast-pack": 1,
+        "boom-bot": 1,
+        "fakeout": 1,
+        "from-the-shadows": 1,
+        "razorvine": 1,
+        "seize": 1,
+        "shear": 1,
+        "snake-bite": 1,
+        "special-delivery": 1
+      }
+    },
+    {
+      "t0_s": 28.0,
+      "t1_s": 30.0,
+      "count": 28,
+      "sectors": {
+        "Sector B1": 5,
+        "Sector B2": 5,
+        "Sector B3": 10,
+        "Sector C1": 1,
+        "Sector C2": 4,
+        "Sector C3": 3
+      },
+      "abilities": {
+        "dark-cover": 5,
+        "stealth-drone": 5,
+        "prowler": 4,
+        "paint-shells": 3,
+        "arc-rose": 2,
+        "boom-bot": 2,
+        "seize": 2,
+        "snake-bite": 2,
+        "paranoia": 1,
+        "shrouded-step": 1,
+        "viper's-pit": 1
+      }
+    },
+    {
+      "t0_s": 30.0,
+      "t1_s": 32.0,
+      "count": 34,
+      "sectors": {
+        "Sector B1": 9,
+        "Sector B2": 8,
+        "Sector B3": 9,
+        "Sector C2": 2,
+        "Sector C3": 6
+      },
+      "abilities": {
+        "dark-cover": 8,
+        "paranoia": 4,
+        "snake-bite": 4,
+        "paint-shells": 3,
+        "prowler": 3,
+        "seize": 3,
+        "razorvine": 2,
+        "shrouded-step": 2,
+        "arc-rose": 1,
+        "boom-bot": 1,
+        "fault-line": 1,
+        "stealth-drone": 1,
+        "steel-garden": 1
+      }
+    },
+    {
+      "t0_s": 32.0,
+      "t1_s": 34.0,
+      "count": 53,
+      "sectors": {
+        "Sector A2": 1,
+        "Sector A3": 1,
+        "Sector B1": 23,
+        "Sector B2": 5,
+        "Sector B3": 9,
+        "Sector C1": 4,
+        "Sector C2": 2,
+        "Sector C3": 8
+      },
+      "abilities": {
+        "dark-cover": 14,
+        "arc-rose": 5,
+        "prowler": 5,
+        "snake-bite": 3,
+        "aftershock": 2,
+        "blindside": 2,
+        "fault-line": 2,
+        "haunt": 2,
+        "paint-shells": 2,
+        "paranoia": 2,
+        "shrouded-step": 2,
+        "stealth-drone": 2,
+        "steel-garden": 2,
+        "blast-pack": 1,
+        "boom-bot": 1,
+        "fast-lane": 1,
+        "gatecrash": 1,
+        "nightfall": 1,
+        "razorvine": 1,
+        "seize": 1,
+        "special-delivery": 1
+      }
+    },
+    {
+      "t0_s": 34.0,
+      "t1_s": 36.0,
+      "count": 58,
+      "sectors": {
+        "Sector A1": 1,
+        "Sector B1": 11,
+        "Sector B2": 6,
+        "Sector B3": 16,
+        "Sector C1": 3,
+        "Sector C2": 6,
+        "Sector C3": 15
+      },
+      "abilities": {
+        "dark-cover": 16,
+        "arc-rose": 6,
+        "shrouded-step": 5,
+        "snake-bite": 4,
+        "aftershock": 3,
+        "boom-bot": 3,
+        "paint-shells": 3,
+        "prowler": 3,
+        "seize": 3,
+        "guided-salvo": 2,
+        "blast-pack": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "from-the-shadows": 1,
+        "gatecrash": 1,
+        "haunt": 1,
+        "nightfall": 1,
+        "paranoia": 1,
+        "razorvine": 1,
+        "viper's-pit": 1
+      }
+    },
+    {
+      "t0_s": 36.0,
+      "t1_s": 38.0,
+      "count": 43,
+      "sectors": {
+        "Sector B1": 10,
+        "Sector B2": 13,
+        "Sector B3": 7,
+        "Sector C2": 4,
+        "Sector C3": 9
+      },
+      "abilities": {
+        "dark-cover": 7,
+        "prowler": 7,
+        "arc-rose": 4,
+        "snake-bite": 3,
+        "stealth-drone": 3,
+        "boom-bot": 2,
+        "flashpoint": 2,
+        "from-the-shadows": 2,
+        "gatecrash": 2,
+        "paint-shells": 2,
+        "paranoia": 2,
+        "dimensional-drift": 1,
+        "fault-line": 1,
+        "poison-cloud": 1,
+        "razorvine": 1,
+        "rolling-thunder": 1,
+        "shrouded-step": 1,
+        "steel-garden": 1
+      }
+    },
+    {
+      "t0_s": 38.0,
+      "t1_s": 40.0,
+      "count": 41,
+      "sectors": {
+        "Sector A1": 1,
+        "Sector B1": 5,
+        "Sector B2": 3,
+        "Sector B3": 14,
+        "Sector C1": 1,
+        "Sector C2": 4,
+        "Sector C3": 13
+      },
+      "abilities": {
+        "dark-cover": 10,
+        "prowler": 5,
+        "blast-pack": 3,
+        "seize": 3,
+        "arc-rose": 2,
+        "flashpoint": 2,
+        "paint-shells": 2,
+        "paranoia": 2,
+        "showstopper": 2,
+        "armageddon": 1,
+        "boom-bot": 1,
+        "fakeout": 1,
+        "fault-line": 1,
+        "from-the-shadows": 1,
+        "haunt": 1,
+        "nightfall": 1,
+        "razorvine": 1,
+        "shrouded-step": 1,
+        "viper's-pit": 1
+      }
+    },
+    {
+      "t0_s": 40.0,
+      "t1_s": 42.0,
+      "count": 44,
+      "sectors": {
+        "Sector B1": 7,
+        "Sector B2": 7,
+        "Sector B3": 8,
+        "Sector C1": 2,
+        "Sector C2": 9,
+        "Sector C3": 11
+      },
+      "abilities": {
+        "dark-cover": 8,
+        "arc-rose": 6,
+        "prowler": 5,
+        "paint-shells": 4,
+        "blast-pack": 3,
+        "paranoia": 2,
+        "razorvine": 2,
+        "snake-bite": 2,
+        "blindside": 1,
+        "boom-bot": 1,
+        "fakeout": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "guided-salvo": 1,
+        "haunt": 1,
+        "seize": 1,
+        "shrouded-step": 1,
+        "special-delivery": 1,
+        "stealth-drone": 1,
+        "steel-garden": 1
+      }
+    },
+    {
+      "t0_s": 42.0,
+      "t1_s": 44.0,
+      "count": 40,
+      "sectors": {
+        "Sector B1": 8,
+        "Sector B2": 5,
+        "Sector B3": 9,
+        "Sector C1": 5,
+        "Sector C2": 3,
+        "Sector C3": 10
+      },
+      "abilities": {
+        "dark-cover": 8,
+        "haunt": 6,
+        "prowler": 5,
+        "paranoia": 3,
+        "snake-bite": 3,
+        "arc-rose": 2,
+        "blast-pack": 2,
+        "paint-shells": 2,
+        "showstopper": 2,
+        "shrouded-step": 2,
+        "boom-bot": 1,
+        "fakeout": 1,
+        "flashpoint": 1,
+        "from-the-shadows": 1,
+        "seize": 1
+      }
+    },
+    {
+      "t0_s": 44.0,
+      "t1_s": 46.0,
+      "count": 49,
+      "sectors": {
+        "Sector B1": 11,
+        "Sector B2": 8,
+        "Sector B3": 7,
+        "Sector C1": 5,
+        "Sector C2": 8,
+        "Sector C3": 10
+      },
+      "abilities": {
+        "dark-cover": 15,
+        "arc-rose": 6,
+        "haunt": 6,
+        "fault-line": 3,
+        "fakeout": 2,
+        "guided-salvo": 2,
+        "paint-shells": 2,
+        "seize": 2,
+        "snake-bite": 2,
+        "steel-garden": 2,
+        "blast-pack": 1,
+        "boom-bot": 1,
+        "dimensional-drift": 1,
+        "gatecrash": 1,
+        "poison-cloud": 1,
+        "prowler": 1,
+        "stealth-drone": 1
+      }
+    },
+    {
+      "t0_s": 46.0,
+      "t1_s": 48.0,
+      "count": 53,
+      "sectors": {
+        "Sector A1": 1,
+        "Sector B1": 9,
+        "Sector B2": 9,
+        "Sector B3": 11,
+        "Sector C1": 7,
+        "Sector C2": 3,
+        "Sector C3": 13
+      },
+      "abilities": {
+        "haunt": 9,
+        "dark-cover": 8,
+        "paint-shells": 5,
+        "arc-rose": 4,
+        "blast-pack": 4,
+        "guided-salvo": 4,
+        "seize": 4,
+        "aftershock": 2,
+        "flashpoint": 2,
+        "from-the-shadows": 2,
+        "paranoia": 2,
+        "prowler": 2,
+        "blindside": 1,
+        "fakeout": 1,
+        "fault-line": 1,
+        "poison-cloud": 1,
+        "shrouded-step": 1
+      }
+    },
+    {
+      "t0_s": 48.0,
+      "t1_s": 50.0,
+      "count": 44,
+      "sectors": {
+        "Sector A2": 1,
+        "Sector B1": 8,
+        "Sector B2": 4,
+        "Sector B3": 12,
+        "Sector C1": 3,
+        "Sector C2": 5,
+        "Sector C3": 11
+      },
+      "abilities": {
+        "dark-cover": 12,
+        "haunt": 6,
+        "prowler": 6,
+        "paranoia": 4,
+        "shrouded-step": 3,
+        "fault-line": 2,
+        "guided-salvo": 2,
+        "seize": 2,
+        "arc-rose": 1,
+        "fakeout": 1,
+        "from-the-shadows": 1,
+        "snake-bite": 1,
+        "special-delivery": 1,
+        "stealth-drone": 1,
+        "steel-garden": 1
+      }
+    },
+    {
+      "t0_s": 50.0,
+      "t1_s": 52.0,
+      "count": 39,
+      "sectors": {
+        "Sector A1": 1,
+        "Sector B1": 11,
+        "Sector B2": 5,
+        "Sector B3": 10,
+        "Sector C1": 2,
+        "Sector C2": 2,
+        "Sector C3": 8
+      },
+      "abilities": {
+        "dark-cover": 7,
+        "arc-rose": 5,
+        "boom-bot": 4,
+        "haunt": 4,
+        "paranoia": 4,
+        "shrouded-step": 3,
+        "blast-pack": 2,
+        "paint-shells": 2,
+        "snake-bite": 2,
+        "blindside": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "from-the-shadows": 1,
+        "seize": 1,
+        "viper's-pit": 1
+      }
+    },
+    {
+      "t0_s": 52.0,
+      "t1_s": 54.0,
+      "count": 44,
+      "sectors": {
+        "Sector B1": 8,
+        "Sector B2": 4,
+        "Sector B3": 11,
+        "Sector C1": 5,
+        "Sector C2": 6,
+        "Sector C3": 10
+      },
+      "abilities": {
+        "haunt": 8,
+        "dark-cover": 6,
+        "arc-rose": 4,
+        "paranoia": 4,
+        "boom-bot": 3,
+        "fault-line": 3,
+        "paint-shells": 3,
+        "guided-salvo": 2,
+        "prowler": 2,
+        "blindside": 1,
+        "fakeout": 1,
+        "flashpoint": 1,
+        "gatecrash": 1,
+        "razorvine": 1,
+        "seize": 1,
+        "shrouded-step": 1,
+        "snake-bite": 1,
+        "special-delivery": 1
+      }
+    },
+    {
+      "t0_s": 54.0,
+      "t1_s": 56.0,
+      "count": 29,
+      "sectors": {
+        "Sector B1": 9,
+        "Sector B2": 5,
+        "Sector B3": 4,
+        "Sector C1": 3,
+        "Sector C3": 8
+      },
+      "abilities": {
+        "arc-rose": 4,
+        "dark-cover": 4,
+        "paranoia": 3,
+        "blast-pack": 2,
+        "boom-bot": 2,
+        "paint-shells": 2,
+        "prowler": 2,
+        "shrouded-step": 2,
+        "special-delivery": 2,
+        "armageddon": 1,
+        "fakeout": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "haunt": 1,
+        "showstopper": 1
+      }
+    },
+    {
+      "t0_s": 56.0,
+      "t1_s": 58.0,
+      "count": 39,
+      "sectors": {
+        "Sector B1": 3,
+        "Sector B2": 7,
+        "Sector B3": 8,
+        "Sector C1": 4,
+        "Sector C2": 8,
+        "Sector C3": 9
+      },
+      "abilities": {
+        "dark-cover": 6,
+        "haunt": 6,
+        "prowler": 4,
+        "snake-bite": 4,
+        "arc-rose": 3,
+        "boom-bot": 3,
+        "guided-salvo": 3,
+        "paranoia": 3,
+        "seize": 2,
+        "blast-pack": 1,
+        "fault-line": 1,
+        "razorvine": 1,
+        "shrouded-step": 1,
+        "viper's-pit": 1
+      }
+    },
+    {
+      "t0_s": 58.0,
+      "t1_s": 60.0,
+      "count": 25,
+      "sectors": {
+        "Sector B1": 6,
+        "Sector B2": 4,
+        "Sector B3": 2,
+        "Sector C1": 3,
+        "Sector C2": 4,
+        "Sector C3": 6
+      },
+      "abilities": {
+        "arc-rose": 3,
+        "boom-bot": 2,
+        "guided-salvo": 2,
+        "paint-shells": 2,
+        "paranoia": 2,
+        "snake-bite": 2,
+        "dark-cover": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "haunt": 1,
+        "high-gear": 1,
+        "nightfall": 1,
+        "prowler": 1,
+        "razorvine": 1,
+        "seize": 1,
+        "showstopper": 1,
+        "shrouded-step": 1,
+        "steel-garden": 1
+      }
+    },
+    {
+      "t0_s": 60.0,
+      "t1_s": 62.0,
+      "count": 32,
+      "sectors": {
+        "Sector A2": 1,
+        "Sector B1": 5,
+        "Sector B2": 4,
+        "Sector B3": 4,
+        "Sector C1": 3,
+        "Sector C2": 3,
+        "Sector C3": 12
+      },
+      "abilities": {
+        "arc-rose": 5,
+        "dark-cover": 4,
+        "paranoia": 4,
+        "blast-pack": 3,
+        "guided-salvo": 2,
+        "haunt": 2,
+        "high-gear": 2,
+        "shrouded-step": 2,
+        "snake-bite": 2,
+        "boom-bot": 1,
+        "fault-line": 1,
+        "paint-shells": 1,
+        "prowler": 1,
+        "rolling-thunder": 1,
+        "seize": 1
+      }
+    },
+    {
+      "t0_s": 62.0,
+      "t1_s": 64.0,
+      "count": 40,
+      "sectors": {
+        "Sector A3": 1,
+        "Sector B1": 8,
+        "Sector B2": 8,
+        "Sector B3": 1,
+        "Sector C1": 6,
+        "Sector C2": 6,
+        "Sector C3": 10
+      },
+      "abilities": {
+        "dark-cover": 20,
+        "paint-shells": 3,
+        "seize": 3,
+        "arc-rose": 2,
+        "paranoia": 2,
+        "snake-bite": 2,
+        "aftershock": 1,
+        "boom-bot": 1,
+        "guided-salvo": 1,
+        "haunt": 1,
+        "nightfall": 1,
+        "prowler": 1,
+        "razorvine": 1,
+        "shrouded-step": 1
+      }
+    },
+    {
+      "t0_s": 64.0,
+      "t1_s": 66.0,
+      "count": 39,
+      "sectors": {
+        "Sector B1": 9,
+        "Sector B2": 9,
+        "Sector B3": 4,
+        "Sector C1": 1,
+        "Sector C2": 9,
+        "Sector C3": 7
+      },
+      "abilities": {
+        "dark-cover": 7,
+        "blast-pack": 3,
+        "prowler": 3,
+        "snake-bite": 3,
+        "arc-rose": 2,
+        "boom-bot": 2,
+        "guided-salvo": 2,
+        "paint-shells": 2,
+        "paranoia": 2,
+        "special-delivery": 2,
+        "viper's-pit": 2,
+        "aftershock": 1,
+        "blindside": 1,
+        "fast-lane": 1,
+        "haunt": 1,
+        "high-gear": 1,
+        "nightfall": 1,
+        "relay-bolt": 1,
+        "seize": 1,
+        "shrouded-step": 1
+      }
+    },
+    {
+      "t0_s": 66.0,
+      "t1_s": 68.0,
+      "count": 40,
+      "sectors": {
+        "Sector B1": 9,
+        "Sector B2": 3,
+        "Sector B3": 4,
+        "Sector C1": 4,
+        "Sector C2": 3,
+        "Sector C3": 17
+      },
+      "abilities": {
+        "dark-cover": 7,
+        "haunt": 7,
+        "arc-rose": 5,
+        "nightfall": 3,
+        "blast-pack": 2,
+        "prowler": 2,
+        "shrouded-step": 2,
+        "snake-bite": 2,
+        "aftershock": 1,
+        "fast-lane": 1,
+        "fault-line": 1,
+        "flashpoint": 1,
+        "paint-shells": 1,
+        "paranoia": 1,
+        "razorvine": 1,
+        "relay-bolt": 1,
+        "seize": 1,
+        "special-delivery": 1
+      }
+    },
+    {
+      "t0_s": 68.0,
+      "t1_s": 70.0,
+      "count": 31,
+      "sectors": {
+        "Sector B1": 6,
+        "Sector B2": 1,
+        "Sector B3": 3,
+        "Sector C1": 2,
+        "Sector C2": 5,
+        "Sector C3": 14
+      },
+      "abilities": {
+        "haunt": 6,
+        "blast-pack": 5,
+        "dark-cover": 3,
+        "shrouded-step": 3,
+        "boom-bot": 2,
+        "seize": 2,
+        "arc-rose": 1,
+        "fault-line": 1,
+        "from-the-shadows": 1,
+        "gatecrash": 1,
+        "nightfall": 1,
+        "paint-shells": 1,
+        "paranoia": 1,
+        "relay-bolt": 1,
+        "showstopper": 1,
+        "snake-bite": 1
+      }
+    },
+    {
+      "t0_s": 70.0,
+      "t1_s": 72.0,
+      "count": 29,
+      "sectors": {
+        "Sector B1": 7,
+        "Sector B2": 5,
+        "Sector B3": 4,
+        "Sector C1": 3,
+        "Sector C2": 1,
+        "Sector C3": 9
+      },
+      "abilities": {
+        "dark-cover": 8,
+        "arc-rose": 3,
+        "haunt": 3,
+        "paint-shells": 3,
+        "blast-pack": 2,
+        "guided-salvo": 2,
+        "prowler": 2,
+        "snake-bite": 2,
+        "fault-line": 1,
+        "paranoia": 1,
+        "razorvine": 1,
+        "rolling-thunder": 1
+      }
+    },
+    {
+      "t0_s": 72.0,
+      "t1_s": 74.0,
+      "count": 30,
+      "sectors": {
+        "Sector B1": 9,
+        "Sector B2": 2,
+        "Sector B3": 5,
+        "Sector C1": 1,
+        "Sector C2": 1,
+        "Sector C3": 12
+      },
+      "abilities": {
+        "dark-cover": 6,
+        "blast-pack": 4,
+        "boom-bot": 4,
+        "arc-rose": 3,
+        "haunt": 2,
+        "seize": 2,
+        "aftershock": 1,
+        "blindside": 1,
+        "fakeout": 1,
+        "guided-salvo": 1,
+        "high-gear": 1,
+        "nightfall": 1,
+        "prowler": 1,
+        "snake-bite": 1,
+        "stealth-drone": 1
+      }
+    },
+    {
+      "t0_s": 74.0,
+      "t1_s": 76.0,
+      "count": 36,
+      "sectors": {
+        "Sector B1": 6,
+        "Sector B2": 4,
+        "Sector B3": 1,
+        "Sector C1": 2,
+        "Sector C2": 9,
+        "Sector C3": 14
+      },
+      "abilities": {
+        "dark-cover": 7,
+        "arc-rose": 4,
+        "prowler": 3,
+        "blast-pack": 2,
+        "blindside": 2,
+        "boom-bot": 2,
+        "flashpoint": 2,
+        "snake-bite": 2,
+        "steel-garden": 2,
+        "viper's-pit": 2,
+        "aftershock": 1,
+        "armageddon": 1,
+        "fault-line": 1,
+        "high-gear": 1,
+        "paint-shells": 1,
+        "paranoia": 1,
+        "showstopper": 1,
+        "shrouded-step": 1
+      }
+    },
+    {
+      "t0_s": 76.0,
+      "t1_s": 78.0,
+      "count": 34,
+      "sectors": {
+        "Sector B1": 6,
+        "Sector B2": 2,
+        "Sector B3": 5,
+        "Sector C1": 2,
+        "Sector C2": 10,
+        "Sector C3": 9
+      },
+      "abilities": {
+        "arc-rose": 8,
+        "dark-cover": 4,
+        "paint-shells": 4,
+        "paranoia": 3,
+        "boom-bot": 2,
+        "from-the-shadows": 2,
+        "haunt": 2,
+        "seize": 2,
+        "snake-bite": 2,
+        "aftershock": 1,
+        "flashpoint": 1,
+        "nightfall": 1,
+        "poison-cloud": 1,
+        "prowler": 1
+      }
+    },
+    {
+      "t0_s": 78.0,
+      "t1_s": 80.0,
+      "count": 28,
+      "sectors": {
+        "Sector A1": 1,
+        "Sector B1": 7,
+        "Sector B2": 6,
+        "Sector B3": 2,
+        "Sector C1": 1,
+        "Sector C2": 7,
+        "Sector C3": 4
+      },
+      "abilities": {
+        "paint-shells": 5,
+        "arc-rose": 4,
+        "dark-cover": 4,
+        "shrouded-step": 3,
+        "seize": 2,
+        "blast-pack": 1,
+        "boom-bot": 1,
+        "flashpoint": 1,
+        "paranoia": 1,
+        "poison-cloud": 1,
+        "prowler": 1,
+        "snake-bite": 1,
+        "stealth-drone": 1,
+        "steel-garden": 1,
+        "viper's-pit": 1
+      }
+    },
+    {
+      "t0_s": 80.0,
+      "t1_s": 82.0,
+      "count": 21,
+      "sectors": {
+        "Sector B1": 4,
+        "Sector B2": 3,
+        "Sector C1": 1,
+        "Sector C2": 6,
+        "Sector C3": 7
+      },
+      "abilities": {
+        "prowler": 6,
+        "snake-bite": 3,
+        "arc-rose": 2,
+        "blast-pack": 2,
+        "seize": 2,
+        "boom-bot": 1,
+        "dark-cover": 1,
+        "nightfall": 1,
+        "paint-shells": 1,
+        "rolling-thunder": 1,
+        "showstopper": 1
+      }
+    },
+    {
+      "t0_s": 82.0,
+      "t1_s": 84.0,
+      "count": 19,
+      "sectors": {
+        "Sector B1": 4,
+        "Sector B2": 6,
+        "Sector B3": 1,
+        "Sector C2": 5,
+        "Sector C3": 3
+      },
+      "abilities": {
+        "arc-rose": 5,
+        "boom-bot": 3,
+        "dark-cover": 3,
+        "blast-pack": 2,
+        "snake-bite": 2,
+        "paint-shells": 1,
+        "paranoia": 1,
+        "prowler": 1,
+        "stealth-drone": 1
+      }
+    },
+    {
+      "t0_s": 84.0,
+      "t1_s": 86.0,
+      "count": 12,
+      "sectors": {
+        "Sector B1": 1,
+        "Sector B2": 2,
+        "Sector B3": 2,
+        "Sector C2": 1,
+        "Sector C3": 6
+      },
+      "abilities": {
+        "steel-garden": 3,
+        "paranoia": 2,
+        "snake-bite": 2,
+        "blast-pack": 1,
+        "fault-line": 1,
+        "guided-salvo": 1,
+        "paint-shells": 1,
+        "prowler": 1
+      }
+    },
+    {
+      "t0_s": 86.0,
+      "t1_s": 88.0,
+      "count": 20,
+      "sectors": {
+        "Sector B1": 2,
+        "Sector B2": 2,
+        "Sector B3": 2,
+        "Sector C1": 1,
+        "Sector C2": 7,
+        "Sector C3": 6
+      },
+      "abilities": {
+        "prowler": 3,
+        "shrouded-step": 3,
+        "paint-shells": 2,
+        "aftershock": 1,
+        "arc-rose": 1,
+        "blast-pack": 1,
+        "blindside": 1,
+        "boom-bot": 1,
+        "dark-cover": 1,
+        "flashpoint": 1,
+        "paranoia": 1,
+        "showstopper": 1,
+        "snake-bite": 1,
+        "special-delivery": 1,
+        "steel-garden": 1
+      }
+    },
+    {
+      "t0_s": 88.0,
+      "t1_s": 90.0,
+      "count": 15,
+      "sectors": {
+        "Sector B1": 2,
+        "Sector B2": 3,
+        "Sector B3": 2,
+        "Sector C1": 1,
+        "Sector C2": 3,
+        "Sector C3": 4
+      },
+      "abilities": {
+        "haunt": 3,
+        "dark-cover": 2,
+        "flashpoint": 2,
+        "seize": 2,
+        "blast-pack": 1,
+        "blindside": 1,
+        "boom-bot": 1,
+        "fakeout": 1,
+        "fault-line": 1,
+        "paranoia": 1
+      }
+    },
+    {
+      "t0_s": 90.0,
+      "t1_s": 92.0,
+      "count": 13,
+      "sectors": {
+        "Sector B1": 1,
+        "Sector B2": 3,
+        "Sector C1": 3,
+        "Sector C2": 4,
+        "Sector C3": 2
+      },
+      "abilities": {
+        "blast-pack": 3,
+        "arc-rose": 2,
+        "boom-bot": 1,
+        "dark-cover": 1,
+        "fault-line": 1,
+        "from-the-shadows": 1,
+        "haunt": 1,
+        "paint-shells": 1,
+        "showstopper": 1,
+        "snake-bite": 1
+      }
+    },
+    {
+      "t0_s": 92.0,
+      "t1_s": 94.0,
+      "count": 16,
+      "sectors": {
+        "Sector B1": 2,
+        "Sector B2": 3,
+        "Sector B3": 1,
+        "Sector C1": 4,
+        "Sector C2": 3,
+        "Sector C3": 3
+      },
+      "abilities": {
+        "dark-cover": 4,
+        "blast-pack": 3,
+        "haunt": 2,
+        "arc-rose": 1,
+        "boom-bot": 1,
+        "fault-line": 1,
+        "paint-shells": 1,
+        "prowler": 1,
+        "showstopper": 1,
+        "snake-bite": 1
+      }
+    },
+    {
+      "t0_s": 94.0,
+      "t1_s": 96.0,
+      "count": 13,
+      "sectors": {
+        "Sector B1": 3,
+        "Sector B2": 3,
+        "Sector C1": 3,
+        "Sector C2": 2,
+        "Sector C3": 2
+      },
+      "abilities": {
+        "haunt": 4,
+        "blast-pack": 2,
+        "showstopper": 2,
+        "arc-rose": 1,
+        "paint-shells": 1,
+        "paranoia": 1,
+        "prowler": 1,
+        "steel-garden": 1
+      }
+    },
+    {
+      "t0_s": 96.0,
+      "t1_s": 98.0,
+      "count": 16,
+      "sectors": {
+        "Sector B1": 5,
+        "Sector B2": 2,
+        "Sector B3": 3,
+        "Sector C2": 3,
+        "Sector C3": 3
+      },
+      "abilities": {
+        "arc-rose": 3,
+        "haunt": 3,
+        "paint-shells": 3,
+        "dark-cover": 2,
+        "seize": 2,
+        "boom-bot": 1,
+        "flashpoint": 1,
+        "paranoia": 1
+      }
+    },
+    {
+      "t0_s": 98.0,
+      "t1_s": 100.0,
+      "count": 12,
+      "sectors": {
+        "Sector B1": 5,
+        "Sector B2": 1,
+        "Sector C2": 5,
+        "Sector C3": 1
+      },
+      "abilities": {
+        "arc-rose": 2,
+        "dark-cover": 2,
+        "blast-pack": 1,
+        "fault-line": 1,
+        "haunt": 1,
+        "prowler": 1,
+        "seize": 1,
+        "shrouded-step": 1,
+        "snake-bite": 1,
+        "viper's-pit": 1
+      }
+    }
+  ]
+}

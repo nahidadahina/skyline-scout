@@ -15,7 +15,10 @@
 > prototype on the live demo (labelled not a real round); act deep cases (docs/act-cases.md: 173/190 act habits are
 > league-generic, 3 different-zone cases 93.1% vs 0.0%); callout-level
 > binning rerun (docs/callout-binning.md: 7 different-callout act
-> signals, stability trade-off stated); 101 tests; video v5 rendered
+> signals, stability trade-off stated); adopted GPT-proposed multi-feature
+> model (docs/feature-model.md: hierarchical team-conditional vs
+> league-conditional +2.251% relative log-loss, 95% CI [1.984%, 2.535%],
+> 136,546 holdout casts, caveats stated); 140 tests; video v5 rendered
 > (docs/skyline-scout-demo-v5.mp4, 121s, do-not-act-first cut;
 > v4 narration superseded, do not upload v4), upload v5 and swap
 > the Devpost demo-video URL. The bullets below are the paste-ready
@@ -61,6 +64,18 @@ impressions.
   team-vs-league cast-weighted gap (+3.2pp vs +1.2pp), at lower
   stability (41.0% held vs 38.9% league; act 117 vs 190) — reported
   side by side in docs/callout-binning.md, neither cherry-picked.
+- **Multi-feature model (adopted experiment, disclosed as such):** the
+  design came from an external GPT reviewer; we implemented, ran and
+  documented it. A hierarchical team-conditional model (map/side,
+  ability, phase, half, score state, pistol cycle; team counts shrunk
+  toward the league prior) beats the league-conditional baseline by
+  **2.251% relative log-loss (95% CI [1.984%, 2.535%])** on
+  **136,546 holdout casts** (126 slices, 227 holdout series; top-1
+  38.780% vs 37.502%; docs/feature-model.md). Caveats ride along:
+  "league" = other teams in the same training series
+  (opponent-conditioned), frozen-fit CI, prior exploration limits
+  confirmatory claims. Read: the team-specific edge is real but
+  modest — it does not rescue the 282 collapsed tendencies.
 - Utility placement heatmap over abstract map callouts, Operator setups
   plotted on top.
 - Tendency cards that always show their evidence: hits/sample, share,
@@ -80,7 +95,7 @@ impressions.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 101 unit tests.
+  exports. 140 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs

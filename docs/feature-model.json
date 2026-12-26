@@ -1,0 +1,596 @@
+{
+  "population": {
+    "parsed_series": 817,
+    "eligible_slices": 126,
+    "holdout_slices": 126,
+    "holdout_series": 227,
+    "holdout_casts": 136546,
+    "valid_corpus_casts": 1332369,
+    "excluded_post_round": 10084,
+    "excluded_invalid": 0
+  },
+  "metrics": {
+    "cast_weighted": {
+      "a": {
+        "log_loss": 1.66276412976457,
+        "top1": 0.3553088336531279,
+        "brier": 0.7559643880230924,
+        "ece": 0.01820498042052347
+      },
+      "b": {
+        "log_loss": 1.630053649513202,
+        "top1": 0.36862302813703807,
+        "brier": 0.74361582724852,
+        "ece": 0.013276395374071612
+      },
+      "c": {
+        "log_loss": 1.6254677536968627,
+        "top1": 0.3750164779634702,
+        "brier": 0.7368360848989836,
+        "ece": 0.03868833509582485
+      },
+      "d": {
+        "log_loss": 1.5812630079729226,
+        "top1": 0.39556632929562197,
+        "brier": 0.7189539710814301,
+        "ece": 0.03306569669796701
+      },
+      "e": {
+        "log_loss": 1.5888727055217136,
+        "top1": 0.38780337761633443,
+        "brier": 0.7237591073114591,
+        "ece": 0.02780765551221668
+      }
+    },
+    "slice_weighted": {
+      "a": {
+        "log_loss": 1.6597219392791542,
+        "top1": 0.3574642720760771,
+        "brier": 0.7549689990267445,
+        "ece": 0.06342637026953862
+      },
+      "b": {
+        "log_loss": 1.6212777806966792,
+        "top1": 0.3723463839404635,
+        "brier": 0.7402571030891011,
+        "ece": 0.059595000848900063
+      },
+      "c": {
+        "log_loss": 1.6222040379838678,
+        "top1": 0.37664605786818894,
+        "brier": 0.7359307439043383,
+        "ece": 0.07001083648227803
+      },
+      "d": {
+        "log_loss": 1.5704316475420104,
+        "top1": 0.39958869909830164,
+        "brier": 0.7151653884983954,
+        "ece": 0.0647197075569188
+      },
+      "e": {
+        "log_loss": 1.5841350870055726,
+        "top1": 0.38963674715653696,
+        "brier": 0.7223465772664175,
+        "ece": 0.06328682944909694
+      }
+    }
+  },
+  "comparisons": {
+    "cast_weighted": {
+      "e_vs_c": {
+        "log_loss": {
+          "estimate": -0.036595048175149136,
+          "ci95": [
+            -0.04131799566689031,
+            -0.03219365756117012
+          ]
+        },
+        "top1_pp": {
+          "estimate": 1.2786899652864225,
+          "ci95": [
+            1.0183953481295562,
+            1.5594830988623378
+          ]
+        },
+        "brier": {
+          "estimate": -0.013076977587524463,
+          "ci95": [
+            -0.015005920041986026,
+            -0.011287162272140942
+          ]
+        },
+        "ece": {
+          "estimate": -0.010880679583608173,
+          "ci95": [
+            -0.013240835206118023,
+            -0.006774381888895153
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 2.2513549156493347,
+          "ci95": [
+            1.983663547392522,
+            2.5348217555246357
+          ]
+        }
+      },
+      "b_vs_a": {
+        "log_loss": {
+          "estimate": -0.032710480251368024,
+          "ci95": [
+            -0.04216141394104364,
+            -0.023680780175132164
+          ]
+        },
+        "top1_pp": {
+          "estimate": 1.3314194483910191,
+          "ci95": [
+            0.6000548181818248,
+            2.051601567006503
+          ]
+        },
+        "brier": {
+          "estimate": -0.012348560774572359,
+          "ci95": [
+            -0.01622721857258584,
+            -0.008557904771861361
+          ]
+        },
+        "ece": {
+          "estimate": -0.004928585046451857,
+          "ci95": [
+            -0.010376701372888444,
+            0.0015827478974365136
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 1.9672351397187937,
+          "ci95": [
+            1.4242742148731773,
+            2.5281108253774818
+          ]
+        }
+      },
+      "c_vs_a": {
+        "log_loss": {
+          "estimate": -0.037296376067707415,
+          "ci95": [
+            -0.04231910045589623,
+            -0.03225630917376973
+          ]
+        },
+        "top1_pp": {
+          "estimate": 1.9707644310342332,
+          "ci95": [
+            1.6540036467333084,
+            2.2945343240903844
+          ]
+        },
+        "brier": {
+          "estimate": -0.019128303124108847,
+          "ci95": [
+            -0.021149378560333335,
+            -0.01720540704286149
+          ]
+        },
+        "ece": {
+          "estimate": 0.020483354675301383,
+          "ci95": [
+            0.013170961971353926,
+            0.027444794819251033
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 2.243034679427935,
+          "ci95": [
+            1.9319268547615684,
+            2.5528748018457104
+          ]
+        }
+      },
+      "d_vs_c": {
+        "log_loss": {
+          "estimate": -0.044204745723940064,
+          "ci95": [
+            -0.0568756734322654,
+            -0.03192662179671162
+          ]
+        },
+        "top1_pp": {
+          "estimate": 2.054985133215176,
+          "ci95": [
+            1.3371174733212987,
+            2.7613498956280598
+          ]
+        },
+        "brier": {
+          "estimate": -0.017882113817553447,
+          "ci95": [
+            -0.022749526625710358,
+            -0.012973946327168365
+          ]
+        },
+        "ece": {
+          "estimate": -0.005622638397857843,
+          "ci95": [
+            -0.012098463871004687,
+            0.0008897798768026455
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 2.719509238088762,
+          "ci95": [
+            1.964601200341826,
+            3.4886832719026017
+          ]
+        }
+      },
+      "e_vs_b": {
+        "log_loss": {
+          "estimate": -0.04118094399148853,
+          "ci95": [
+            -0.0499868448294832,
+            -0.032432702710895184
+          ]
+        },
+        "top1_pp": {
+          "estimate": 1.9180349479296366,
+          "ci95": [
+            1.3242725977131373,
+            2.514306374017746
+          ]
+        },
+        "brier": {
+          "estimate": -0.01985671993706095,
+          "ci95": [
+            -0.02338773806235213,
+            -0.016334043306622078
+          ]
+        },
+        "ece": {
+          "estimate": 0.014531260138145067,
+          "ci95": [
+            0.008751558029901609,
+            0.02081617754207093
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 2.526355129709183,
+          "ci95": [
+            1.9952861421042658,
+            3.061007316615138
+          ]
+        }
+      },
+      "e_vs_d": {
+        "log_loss": {
+          "estimate": 0.007609697548790928,
+          "ci95": [
+            -0.0024272194907355655,
+            0.017628180434640234
+          ]
+        },
+        "top1_pp": {
+          "estimate": -0.7762951679287533,
+          "ci95": [
+            -1.3576444593615806,
+            -0.20483005958129089
+          ]
+        },
+        "brier": {
+          "estimate": 0.0048051362300289835,
+          "ci95": [
+            0.0010205463213331962,
+            0.00859001650687382
+          ]
+        },
+        "ece": {
+          "estimate": -0.00525804118575033,
+          "ci95": [
+            -0.009970189417068913,
+            0.0008101840709046427
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": -0.4812417359048999,
+          "ci95": [
+            -1.1184129599226373,
+            0.15333928124572352
+          ]
+        }
+      }
+    },
+    "slice_weighted": {
+      "e_vs_c": {
+        "log_loss": {
+          "estimate": -0.03806895097829521,
+          "ci95": [
+            -0.04194339417661245,
+            -0.034287124410880825
+          ]
+        },
+        "top1_pp": {
+          "estimate": 1.2990689288348012,
+          "ci95": [
+            1.0874847344352545,
+            1.511771126945623
+          ]
+        },
+        "brier": {
+          "estimate": -0.013584166637920836,
+          "ci95": [
+            -0.014999925248986145,
+            -0.012107814803711644
+          ]
+        },
+        "ece": {
+          "estimate": -0.006724007033181087,
+          "ci95": [
+            -0.009634821933563834,
+            -0.00468989107130615
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 2.346742461916729,
+          "ci95": [
+            2.1166997357273694,
+            2.5843551431630862
+          ]
+        }
+      },
+      "b_vs_a": {
+        "log_loss": {
+          "estimate": -0.038444158582475074,
+          "ci95": [
+            -0.043893139895823816,
+            -0.03149091778333407
+          ]
+        },
+        "top1_pp": {
+          "estimate": 1.4882111864386371,
+          "ci95": [
+            0.9376998763378,
+            1.9632844301208603
+          ]
+        },
+        "brier": {
+          "estimate": -0.014711895937643438,
+          "ci95": [
+            -0.016931926240189497,
+            -0.01176501094442397
+          ]
+        },
+        "ece": {
+          "estimate": -0.00383136942063856,
+          "ci95": [
+            -0.0070788313355934955,
+            0.0012134439249306926
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 2.3163011630232493,
+          "ci95": [
+            1.8973923491252258,
+            2.6395872640362747
+          ]
+        }
+      },
+      "c_vs_a": {
+        "log_loss": {
+          "estimate": -0.03751790129528643,
+          "ci95": [
+            -0.041265405136765756,
+            -0.0333644776125601
+          ]
+        },
+        "top1_pp": {
+          "estimate": 1.9181785792111827,
+          "ci95": [
+            1.6260442871740723,
+            2.1848973433200043
+          ]
+        },
+        "brier": {
+          "estimate": -0.0190382551224062,
+          "ci95": [
+            -0.020617537801246512,
+            -0.01747429049464803
+          ]
+        },
+        "ece": {
+          "estimate": 0.006584466212739407,
+          "ci95": [
+            0.005573636915338703,
+            0.012337708835669564
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 2.2604931830678274,
+          "ci95": [
+            2.006577064407942,
+            2.4925166863376926
+          ]
+        }
+      },
+      "d_vs_c": {
+        "log_loss": {
+          "estimate": -0.05177239044185744,
+          "ci95": [
+            -0.05952532929777952,
+            -0.041901709490513334
+          ]
+        },
+        "top1_pp": {
+          "estimate": 2.2942641230112693,
+          "ci95": [
+            1.753268126249106,
+            2.7968104366713655
+          ]
+        },
+        "brier": {
+          "estimate": -0.02076535540594293,
+          "ci95": [
+            -0.023726047525631042,
+            -0.01683441272292621
+          ]
+        },
+        "ece": {
+          "estimate": -0.005291128925359226,
+          "ci95": [
+            -0.00917390277867998,
+            -0.0006842040756401287
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 3.191484500692156,
+          "ci95": [
+            2.588809196803886,
+            3.665874332866657
+          ]
+        }
+      },
+      "e_vs_b": {
+        "log_loss": {
+          "estimate": -0.037142693691106565,
+          "ci95": [
+            -0.044426492278319255,
+            -0.03124702671083119
+          ]
+        },
+        "top1_pp": {
+          "estimate": 1.7290363216073468,
+          "ci95": [
+            1.2681385373989291,
+            2.2453988288781095
+          ]
+        },
+        "brier": {
+          "estimate": -0.0179105258226836,
+          "ci95": [
+            -0.020861384873956234,
+            -0.015659242347529384
+          ]
+        },
+        "ece": {
+          "estimate": 0.0036918286001968795,
+          "ci95": [
+            0.0004328250317789902,
+            0.009065265398461267
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": 2.290951873475129,
+          "ci95": [
+            1.9286240076277064,
+            2.7348719002614668
+          ]
+        }
+      },
+      "e_vs_d": {
+        "log_loss": {
+          "estimate": 0.013703439463562228,
+          "ci95": [
+            0.005360402161937878,
+            0.01967559917532563
+          ]
+        },
+        "top1_pp": {
+          "estimate": -0.9951951941764681,
+          "ci95": [
+            -1.4282424747656384,
+            -0.5121765379968197
+          ]
+        },
+        "brier": {
+          "estimate": 0.007181188768022095,
+          "ci95": [
+            0.004078091710154883,
+            0.009467778733486422
+          ]
+        },
+        "ece": {
+          "estimate": -0.001432878107821861,
+          "ci95": [
+            -0.006284651822113252,
+            0.0018573946113418967
+          ]
+        },
+        "relative_gain_pct": {
+          "estimate": -0.8725906336013042,
+          "ci95": [
+            -1.257297696611895,
+            -0.3391483145859257
+          ]
+        }
+      }
+    }
+  },
+  "support": {
+    "league_ability": {
+      "mean": 71.17361182312187,
+      "zero_fraction": 0.10559811345627115,
+      "p5": 0,
+      "p25": 18,
+      "p50": 44,
+      "p75": 93,
+      "p95": 258
+    },
+    "team_ability": {
+      "mean": 83.47022248912454,
+      "zero_fraction": 0.11704480541356027,
+      "p5": 0,
+      "p25": 22,
+      "p50": 56,
+      "p75": 115,
+      "p95": 267
+    },
+    "league_exact": {
+      "mean": 4.919096861131047,
+      "zero_fraction": 0.46690492581254667,
+      "p5": 0,
+      "p25": 0,
+      "p50": 1,
+      "p75": 6,
+      "p95": 22
+    },
+    "team_exact": {
+      "mean": 7.340749637484803,
+      "zero_fraction": 0.38799378963865655,
+      "p5": 0,
+      "p25": 0,
+      "p50": 2,
+      "p75": 8,
+      "p95": 33
+    },
+    "prior_weight": {
+      "mean": 0.8641647741203069,
+      "zero_fraction": 0.0,
+      "p5": 0.47619047619047616,
+      "p25": 0.7894736842105263,
+      "p50": 0.9375,
+      "p75": 1.0,
+      "p95": 1.0,
+      "full_prior_fraction": 0.38799378963865655
+    }
+  },
+  "meaningful_gain": true,
+  "conclusion": "Hierarchical versus league conditional: 2.251% relative log-loss gain (95% paired frozen-fit series-bootstrap CI [1.984%, 2.535%]). Stated numerical criterion met: personalization gain versus league conditional demonstrated under this protocol. Team conditional (d) nevertheless achieved lower log-loss than hierarchical (e) under both weightings (cast 1.581263 vs 1.588873; slice 1.570432 vs 1.584135), so hierarchical superiority over team-only conditioning is not demonstrated.",
+  "methods": [
+    "Eligible team-map slices have at least eight distinct available series. Sort by start time then series ID; train on the first ceil(2n/3), freeze counts, and evaluate every valid target-team holdout cast without support filtering.",
+    "League means other teams on the same map in those exact training series, an opponent-conditioned sample rather than a representative league.",
+    "Reuse parser phases including setup; exclude post_round in both populations. Use casting-team leading/tied/trailing sign rather than proposed +/-3 margins. Collapse post_pistol/rest to non_pistol; pistol is regulation rounds 1 and 13. Retain unknown contextual buckets. Parser labels are reused, not independently reconstructed.",
+    "Smooth from uniform through map/side, ability, phase, half, score, pistol with strengths 9, 20, 30, 40, 50, 60. Model e uses exact team counts with 30 equivalent casts from c. Empty cells return their prior.",
+    "Primary: cast-weighted natural log-loss. Top-1 ties use lowest zone ID. Brier sums nine squared errors. ECE uses ten equal-width top-confidence bins. Equal-slice results average finalized within-slice metrics.",
+    "Paired percentile bootstrap: 5,000 replicates, each resampling holdout series with replacement, seed 20260217. Shared series retain all slice rows. Equal-slice replicates average represented slices only, which can shift slice weighting within replicates. Frozen-fit intervals do not capture training uncertainty or all dependence from shared training histories.",
+    "Primary rule: e versus c relative log-loss gain >=1% and its 95% CI above zero. Other comparisons are secondary and exploratory, with unadjusted intervals. Previous exploration limits confirmatory claims."
+  ],
+  "models": {
+    "a": "League unconditional",
+    "b": "Team unconditional",
+    "c": "League conditional",
+    "d": "Team conditional",
+    "e": "Hierarchical team conditional"
+  },
+  "bootstrap_reps": 5000,
+  "bootstrap_seed": 20260217
+}

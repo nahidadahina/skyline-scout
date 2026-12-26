@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skyline Scout">
 <meta property="og:title" content="Skyline Scout — spot what breaks from league meta, and know when not to act">
-<meta property="og:description" content="Most opponent habits are league meta (61.8% held vs 61.1% league baseline). Skyline Scout audits 1,260 tendencies on unseen series, flags 282 collapses as do-not-act, and surfaces the few different-zone signals — with sample sizes.">
+<meta property="og:description" content="Most opponent habits are league meta (61.8% held vs 61.1% league baseline). Skyline Scout audits 1,260 tendencies on unseen series, flags 282 collapses as do-not-act, surfaces the few different-zone signals, and measures the remaining team edge (+2.251% relative log-loss vs league-conditional, 136,546 holdout casts) — with sample sizes.">
 <meta property="og:url" content="https://nahidadahina.github.io/skyline-scout/">
 <meta property="og:image" content="https://nahidadahina.github.io/skyline-scout/docs/grid-heatmap.svg">
 <meta property="og:image:alt" content="3x3 sector heatmap of Sentinels utility cast positions on Lotus; Sector B1 hottest with 371 casts">
@@ -38,7 +38,12 @@
   exactly the patterns a naive report would build a game plan around. We grade those
   <strong>do not act</strong> and keep them out of the brief. The extreme different-zone signals
   that survive are few and labelled small-sample; everything else is measured against a
-  league baseline (61.8% held vs 61.1% — most habits are league meta, stated plainly).</p>
+  league baseline (61.8% held vs 61.1% — most habits are league meta, stated plainly).
+  The team-specific edge that remains is real but modest: a hierarchical
+  team-conditional model beats the league-conditional baseline by
+  <strong>2.251% relative log-loss</strong> (95% CI [1.984%, 2.535%]) on
+  136,546 holdout casts — an adopted external experiment, caveats attached
+  (<a href="docs/feature-model.md">docs/feature-model.md</a>).</p>
 
   <ul class="big-numbers" aria-label="Headline numbers">
     <li class="big warn"><span class="num">282</span>
@@ -47,6 +52,8 @@
       <span class="cap">different-callout act signals vs league baseline<br>268 holdout casts · 87.7% vs 1.5% (sector grid: only 3)</span></li>
     <li class="big"><span class="num">173</span>
       <span class="cap">same-zone act habits = default confirmations<br>generic prep already covers them</span></li>
+    <li class="big"><span class="num">+2.25%</span>
+      <span class="cap">relative log-loss gain, hierarchical team-conditional vs league-conditional<br>2.251% (95% CI [1.984%, 2.535%]) · 136,546 holdout casts, 126 slices, 227 series</span></li>
     <li class="big"><span class="num">817/817</span>
       <span class="cap">GRID series audited · 1,342,453 casts<br>1,260 tendencies frozen, tested unseen</span></li>
   </ul>
@@ -203,19 +210,26 @@
   </section>
 
   <section class="card" id="replay" aria-labelledby="replay-h">
-    <h2 id="replay-h">Round-replay scrubbing prototype
-      <span class="hint">aggregate-derived — not a real round, not frame-by-frame replay</span></h2>
-    <p class="meta"><strong>What this is:</strong> Sentinels' top-5 defensive tendencies on Lotus,
-    each placed at its <strong>mean cast time</strong> across the slice in its modal sector
-    (<code>docs/replay-prototype.json</code>, rebuilt from the committed aggregate by
-    <code>tools/build_replay.py</code>). Drag the timeline or press play: habits reveal in
-    mean-time order — the setup wall and poison-cloud in the first seconds, the late
-    viper's-pit around t+63.5s. <strong>What it is not:</strong> no single round ever looked
-    exactly like this; there is no player movement, no per-frame position, and no landing
-    location (GRID gives cast positions only). It answers "when does each habit usually
-    appear?" — the scrubbing interaction a coach would use on real replay, prototyped
-    honestly on the aggregates we are allowed to publish.</p>
-    <p class="meta" id="replayStatus" role="status">Loading replay prototype…</p>
+    <h2 id="replay-h">Cast-timeline scrubbing
+      <span class="hint" id="replayModeBadge">AGGREGATE · public counts, not a single round</span></h2>
+    <p class="meta"><strong>Default — aggregate timeline (public):</strong> Sentinels'
+    defensive utility casts on Lotus across the whole slice, binned by real cast time
+    (2-second bins × 3×3 cast sector × ability, <code>docs/replay-aggregate.json</code>,
+    counts only). Drag the timeline or press play: the grid shows <strong>cumulative
+    density</strong> — how much utility has typically been thrown by that point, and from
+    which sectors. The first bin spikes because setup utility clamps to t+0s. This is
+    <strong>not a single round</strong> and not a sequence any one round followed; there
+    is no player movement and no landing location (GRID gives cast positions only).</p>
+    <p class="meta"><strong>Optional — real round (local file only):</strong> event-level
+    GRID data cannot be published, so a true single-round replay lives on your disk, not
+    on this page. Generate one locally with
+    <code>python3 tools/build_replay.py --real-round</code> (writes the gitignored
+    <code>data/grid_local/replay-real-round.json</code>), then pick that file below:
+    both teams' casts appear one by one at their cast moment and cast position — still
+    <strong>not landing spots and not a movement trajectory</strong>. The file is parsed
+    in your browser only; nothing is uploaded. With no file picked, the aggregate above
+    is what you see.</p>
+    <p class="meta" id="replayStatus" role="status">Loading aggregate cast timeline…</p>
     <div class="replay-controls">
       <button type="button" id="replayPlay" class="retry-btn" aria-pressed="false" disabled>Play</button>
       <button type="button" id="replayRestart" class="retry-btn" disabled>Restart</button>
@@ -226,20 +240,23 @@
           <option value="10">10×</option>
         </select></label>
       <span id="replayTime" class="replay-time" aria-live="off">t+0.0s / t+100.0s</span>
+      <label class="meta" for="replayFile">Load local real round
+        <input type="file" id="replayFile" accept="application/json,.json"></label>
+      <button type="button" id="replayBack" class="retry-btn" hidden>Back to aggregate</button>
     </div>
-    <label class="meta" for="replaySlider">Scrub round time (mean cast times, seconds)</label>
+    <label class="meta" id="replaySliderLabel" for="replaySlider">Scrub round time (2s bins of real cast times, seconds since freezetime end)</label>
     <input type="range" id="replaySlider" min="0" max="100" step="0.1" value="0"
            aria-describedby="replayCount" disabled>
-    <p class="meta" id="replayCount" role="status">0 of 5 habits revealed at t+0.0s</p>
+    <p class="meta" id="replayCount" role="status">Aggregate density will appear here once loaded.</p>
     <div class="replay-layout">
       <div id="replayGrid" class="replay-grid" role="img"
-           aria-label="3 by 3 sector grid; revealed habits appear as chips in their modal sector"></div>
+           aria-label="3 by 3 sector grid; aggregate mode shows cumulative cast counts per sector, real-round mode shows cast-position dots"></div>
       <ol id="replayEvents" class="replay-events"></ol>
     </div>
-    <noscript><p class="meta">JavaScript is off: the prototype needs JS to scrub.
-    The underlying numbers are the tendency cards above (mean cast times:
-    toxic-screen ~t+0.0s, poison-cloud ~t+1.3s, razorvine ~t+2.4s,
-    dimensional-drift ~t+26.4s, viper's-pit ~t+63.5s).</p></noscript>
+    <noscript><p class="meta">JavaScript is off: scrubbing needs JS. The aggregate
+    numbers behind it are in <code>docs/replay-aggregate.json</code> (2s bins × sector ×
+    ability, counts across the Sentinels/Lotus/defense slice) and the tendency cards
+    above; no single round is reconstructed on this page.</p></noscript>
   </section>
 
   <section class="card" aria-labelledby="brief-h">

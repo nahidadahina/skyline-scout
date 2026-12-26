@@ -2,8 +2,16 @@
 
 > Purpose: close the one honest gap in `JETBRAINS_AI.md` ("JetBrains Air
 > was not used") with **one small, real, verifiable Air cloud task**,
-> run by the entrant personally. This file is a checklist only —
-> nothing here has been executed, no login has been performed.
+> run by the entrant personally.
+>
+> **Status update (2026-12-27): task 1 below was executed by the
+> entrant** — Air cloud task (Junie) reviewed the Operator profiler,
+> added 5 edge-case tests (76 -> 81), no production bug found,
+> PR #1 merged. Reviewers judged that test-only PR as token effort,
+> so **task 2 at the end of this file is the next Air run**: a
+> substantive production feature, not tests only. The step-by-step
+> below still applies; GitHub connection is already set up
+> (only `skyline-scout` selected), so start at "Run the task".
 > Deadline context: Cloud9 x JetBrains hackathon, 2027-01-13 03:00
 > Beijing time. Budget **~35–60 minutes** total, do it in one sitting
 > (the cloud environment is suspended after 75 min idle and archived
@@ -311,3 +319,92 @@ any bug found and fixed, and the exact test command output.
   <https://www.jetbrains.com/help/air/supported-agents.html>
 - JetBrains AI plans & credits (AI Ultimate 35 credits/30 days,
   1 credit = USD 1): <https://www.jetbrains.com/store/ai/>
+
+## Task 2 — substantive production feature (next Air run)
+
+Why this one: the first Air PR only added tests. This task ships a
+real, user-visible production improvement that the corpus analysis
+motivated: raw tendency shares over-rank thin samples (a 3/3 habit
+outranks a 119/136 habit). The fix is empirical-Bayes shrinkage of
+each tendency's share toward a league prior, exposed in the coach
+report — production code in `analysis.py`, wired through
+`analyze()`, with tests. Additive only: no existing field, label,
+bucket, or headline number changes.
+
+Paste this prompt verbatim into the Air task (repository
+`nahidadahina/skyline-scout`, branch `main`, agent Junie):
+
+```text
+Implement empirical-Bayes shrinkage ranking for zone tendencies in
+this repository. This is a production feature, not a test-only task.
+
+Context: analysis.zone_tendencies ranks habits by raw share
+(hits/sample), so a 3/3 habit outranks a 119/136 habit. Coaches
+need thin samples pulled toward a prior. The corpus work in
+docs/CORPUS.md shows most habits are league-generic, so the prior
+is the league share for the same ability/zone when available.
+
+Scope: analysis.py and tests/test_analysis.py only. Zero
+dependencies (standard library only). Do not change any existing
+field name, value, label, bucket definition, ordering of
+zone_tendencies output, or headline number. Additive changes only.
+
+First report `python3 --version` and run the existing suite:
+`python3 -m unittest discover -s tests`. Record the test count.
+
+Implement in analysis.py:
+
+1. `shrunk_share(hits, sample, prior_share, prior_strength=20.0)`
+   returning the Beta posterior mean
+   (hits + prior_strength * prior_share) / (sample + prior_strength).
+   Validate inputs: sample >= 0, 0 <= hits <= sample,
+   0 <= prior_share <= 1, prior_strength > 0; raise ValueError
+   otherwise. sample=0 returns prior_share.
+
+2. `rank_tendencies_shrunk(tendencies, league_shares=None,
+   prior_strength=20.0)` where tendencies is the list of dicts
+   zone_tendencies returns (keys ability, zone, hits, sample,
+   share, ...) and league_shares optionally maps
+   (ability, zone) -> league share in [0, 1]. Return a NEW list of
+   shallow-copied dicts (never mutate the input) each extended with:
+   - "prior_share": league share used, or the mean share across
+     the given tendencies when no league entry exists (state this
+     fallback in the docstring; if tendencies is empty return []);
+   - "shrunk_share": round(shrunk_share(...), 3);
+   - "raw_rank" and "shrunk_rank": 1-based ranks by raw share and
+     by shrunk share, ties broken by larger sample, then ability
+     name alphabetically (deterministic).
+   Sort the returned list by shrunk_rank.
+
+3. Wire it into `analyze()`: add a top-level
+   "tendencies_shrunk" key = rank_tendencies_shrunk(tendencies)
+   (no league shares available in that path; the fallback prior
+   applies and methodology_note gains one sentence saying thin
+   samples are shrunk toward the mean tendency share with prior
+   strength 20 and that raw shares are unchanged). Do not alter
+   any other key or value in the analyze() output.
+
+Add unit tests in tests/test_analysis.py covering at least:
+- shrunk_share exact values (e.g. hits=3, sample=3, prior=0.5,
+  strength=20 -> 13/23), sample=0, large sample converges to raw
+  share, invalid inputs raise ValueError;
+- the motivating case: 3/3 ranks below 119/136 after shrinkage
+  with prior 0.5/strength 20, while raw_rank keeps 3/3 first;
+- league_shares override changes prior_share and shrunk_share;
+- input tendencies are not mutated; empty input returns [];
+- analyze() output contains tendencies_shrunk with the same
+  abilities as tendencies and existing keys unchanged.
+
+Finish by re-running the full suite and summarising: files
+changed, tests before -> after, the exact test command output,
+and one worked example (3/3 vs 119/136) with numbers.
+```
+
+After the run: review the diff (only `analysis.py` +
+`tests/test_analysis.py`), create the PR with title
+`Air cloud task 2: empirical-Bayes shrinkage ranking for tendencies`,
+verify locally, merge only if green, then record branch/PR/tests
+in `JETBRAINS_AI.md` and add one Bonus-story sentence in
+`DEVPOST_SUBMISSION.md`. 中文：第二个 Air 任务是真功能（收缩
+排序），不是只加测试；跑完审 diff、建 PR、本地验绿再合并，
+结果写进 JETBRAINS_AI.md。
