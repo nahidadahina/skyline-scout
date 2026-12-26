@@ -1,0 +1,256 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "100 Thieves",
+  "map": "Bind",
+  "side": "",
+  "series_requested": [
+    "2748744",
+    "2748748",
+    "2748755",
+    "2819680",
+    "2819684",
+    "2819691",
+    "2819699",
+    "2843065"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 2432,
+    "rounds": 170,
+    "matches": 8,
+    "utility_events": 2418,
+    "operator_events": 14
+  },
+  "tendencies": [
+    {
+      "ability": "boom-bot",
+      "zone": "Sector B1",
+      "hits": 61,
+      "sample": 103,
+      "hit_rounds": 59,
+      "sample_rounds": 100,
+      "players": [
+        "Asuna"
+      ],
+      "share": 0.592,
+      "ci_low": 0.496,
+      "ci_high": 0.682,
+      "round_win_rate": 0.672,
+      "avg_time_s": 14.8
+    },
+    {
+      "ability": "thrash",
+      "zone": "Sector B1",
+      "hits": 6,
+      "sample": 11,
+      "hit_rounds": 6,
+      "sample_rounds": 9,
+      "players": [
+        "Boostio"
+      ],
+      "share": 0.545,
+      "ci_low": 0.28,
+      "ci_high": 0.787,
+      "round_win_rate": 0.667,
+      "avg_time_s": 28.4
+    },
+    {
+      "ability": "orbital-strike",
+      "zone": "Sector B2",
+      "hits": 9,
+      "sample": 18,
+      "hit_rounds": 9,
+      "sample_rounds": 18,
+      "players": [
+        "Cryo",
+        "Kess",
+        "kess"
+      ],
+      "share": 0.5,
+      "ci_low": 0.29,
+      "ci_high": 0.71,
+      "round_win_rate": 0.667,
+      "avg_time_s": 40.7
+    },
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector C2",
+      "hits": 3,
+      "sample": 6,
+      "hit_rounds": 3,
+      "sample_rounds": 6,
+      "players": [
+        "Zander"
+      ],
+      "share": 0.5,
+      "ci_low": 0.188,
+      "ci_high": 0.812,
+      "round_win_rate": 0.0,
+      "avg_time_s": 74.7
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector B1",
+      "hits": 82,
+      "sample": 170,
+      "hit_rounds": 82,
+      "sample_rounds": 170,
+      "players": [
+        "Zander"
+      ],
+      "share": 0.482,
+      "ci_low": 0.408,
+      "ci_high": 0.557,
+      "round_win_rate": 0.5,
+      "avg_time_s": 0.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 14,
+    "timing_buckets": {
+      "0-20s": 0,
+      "20-40s": 4,
+      "40-70s": 4,
+      "70s+": 6
+    },
+    "early_share": 0.0,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector B1",
+        "count": 6,
+        "share": 0.429
+      },
+      {
+        "zone": "Sector B2",
+        "count": 4,
+        "share": 0.286
+      },
+      {
+        "zone": "Sector C3",
+        "count": 4,
+        "share": 0.286
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.571
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 12,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 4,
+        "40-70s": 4,
+        "70s+": 4
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 6,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector C3",
+          "count": 4,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.167
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.5,
+      "player": "Cryo",
+      "team": "100 Thieves",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "eeiu",
+      "team": "100 Thieves",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "boom-bot",
+        "zone": "Sector B1",
+        "hits": 61,
+        "sample": 103,
+        "hit_rounds": 59,
+        "share": 0.592,
+        "ci_low": 0.496,
+        "ci_high": 0.682,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+15s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "orbital-strike",
+        "zone": "Sector B2",
+        "hits": 9,
+        "sample": 18,
+        "hit_rounds": 9,
+        "share": 0.5,
+        "ci_low": 0.29,
+        "ci_high": 0.71,
+        "confidence": "low",
+        "action": "Pre-clear Sector B2 with recon/flash around t+41s before committing.",
+        "warning": "Low sample (18 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector B1",
+        "hits": 82,
+        "sample": 170,
+        "hit_rounds": 82,
+        "share": 0.482,
+        "ci_low": 0.408,
+        "ci_high": 0.557,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+0s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector B1 with recon/flash around t+15s before committing.",
+      "Pre-clear Sector B2 with recon/flash around t+41s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+0s before committing.",
+      "Default with utility first into Sector B1: Operator holds it in 43% of rounds, early peek 0% (patient pixel angles)."
+    ],
+    "warnings": [
+      "orbital-strike in Sector B2: Low sample (18 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our boom-bot sits in Sector B1 in 61/103 events (59%, 95% CI 50%-68%). An opponent who scouted us will pre-clear Sector B1 around t+15s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our orbital-strike sits in Sector B2 in 9/18 events (50%, 95% CI 29%-71%). An opponent who scouted us will pre-clear Sector B2 around t+41s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector B1 in 82/170 events (48%, 95% CI 41%-56%). An opponent who scouted us will pre-clear Sector B1 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Operator tell: our unknown holds Sector B1 in 43% of Operator rounds, early peek 0% (patient pixel angles). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

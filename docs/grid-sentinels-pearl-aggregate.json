@@ -1,0 +1,289 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Sentinels",
+  "map": "Pearl",
+  "side": "",
+  "series_requested": [
+    "2748748",
+    "2748757",
+    "2748763",
+    "2748765",
+    "2748766",
+    "2775958",
+    "2789396",
+    "2775979",
+    "2775984",
+    "2775994"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 5236,
+    "rounds": 227,
+    "matches": 10,
+    "utility_events": 5209,
+    "operator_events": 27
+  },
+  "tendencies": [
+    {
+      "ability": "razorvine",
+      "zone": "Sector B1",
+      "hits": 169,
+      "sample": 380,
+      "hit_rounds": 105,
+      "sample_rounds": 196,
+      "players": [
+        "Zellsis"
+      ],
+      "share": 0.445,
+      "ci_low": 0.396,
+      "ci_high": 0.495,
+      "round_win_rate": 0.615,
+      "avg_time_s": 17.0
+    },
+    {
+      "ability": "steel-garden",
+      "zone": "Sector C3",
+      "hits": 12,
+      "sample": 30,
+      "hit_rounds": 12,
+      "sample_rounds": 30,
+      "players": [
+        "Zellsis"
+      ],
+      "share": 0.4,
+      "ci_low": 0.246,
+      "ci_high": 0.577,
+      "round_win_rate": 0.417,
+      "avg_time_s": 56.4
+    },
+    {
+      "ability": "nightfall",
+      "zone": "Sector B3",
+      "hits": 10,
+      "sample": 26,
+      "hit_rounds": 10,
+      "sample_rounds": 26,
+      "players": [
+        "N4RRATE"
+      ],
+      "share": 0.385,
+      "ci_low": 0.224,
+      "ci_high": 0.575,
+      "round_win_rate": 0.6,
+      "avg_time_s": 57.5
+    },
+    {
+      "ability": "guided-salvo",
+      "zone": "Sector B3",
+      "hits": 128,
+      "sample": 342,
+      "hit_rounds": 115,
+      "sample_rounds": 218,
+      "players": [
+        "johnqt"
+      ],
+      "share": 0.374,
+      "ci_low": 0.325,
+      "ci_high": 0.427,
+      "round_win_rate": 0.539,
+      "avg_time_s": 19.5
+    },
+    {
+      "ability": "haunt",
+      "zone": "Sector B3",
+      "hits": 128,
+      "sample": 347,
+      "hit_rounds": 116,
+      "sample_rounds": 214,
+      "players": [
+        "N4RRATE"
+      ],
+      "share": 0.369,
+      "ci_low": 0.32,
+      "ci_high": 0.421,
+      "round_win_rate": 0.547,
+      "avg_time_s": 22.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 27,
+    "timing_buckets": {
+      "0-20s": 6,
+      "20-40s": 1,
+      "40-70s": 10,
+      "70s+": 10
+    },
+    "early_share": 0.222,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector B1",
+        "count": 10,
+        "share": 0.37
+      },
+      {
+        "zone": "Sector C3",
+        "count": 8,
+        "share": 0.296
+      },
+      {
+        "zone": "Sector C1",
+        "count": 6,
+        "share": 0.222
+      },
+      {
+        "zone": "Sector C2",
+        "count": 3,
+        "share": 0.111
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.444
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 15,
+      "timing_buckets": {
+        "0-20s": 6,
+        "20-40s": 1,
+        "40-70s": 2,
+        "70s+": 6
+      },
+      "early_share": 0.4,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 6,
+          "share": 0.4
+        },
+        {
+          "zone": "Sector C3",
+          "count": 4,
+          "share": 0.267
+        },
+        {
+          "zone": "Sector C2",
+          "count": 3,
+          "share": 0.2
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.133
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.4,
+      "player": "zekken",
+      "team": "Sentinels",
+      "role": "unknown"
+    },
+    {
+      "sample": 8,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 8,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector B1",
+          "count": 4,
+          "share": 0.5
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.75,
+      "player": "johnqt",
+      "team": "Sentinels",
+      "role": "unknown"
+    },
+    {
+      "sample": 4,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 4
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C3",
+          "count": 4,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.0,
+      "player": "N4RRATE",
+      "team": "Sentinels",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "razorvine",
+        "zone": "Sector B1",
+        "hits": 169,
+        "sample": 380,
+        "hit_rounds": 105,
+        "share": 0.445,
+        "ci_low": 0.396,
+        "ci_high": 0.495,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+17s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "steel-garden",
+        "zone": "Sector C3",
+        "hits": 12,
+        "sample": 30,
+        "hit_rounds": 12,
+        "share": 0.4,
+        "ci_low": 0.246,
+        "ci_high": 0.577,
+        "confidence": "medium",
+        "action": "Pre-clear Sector C3 with recon/flash around t+56s before committing.",
+        "warning": "Wide confidence interval: share is imprecise."
+      },
+      {
+        "ability": "nightfall",
+        "zone": "Sector B3",
+        "hits": 10,
+        "sample": 26,
+        "hit_rounds": 10,
+        "share": 0.385,
+        "ci_low": 0.224,
+        "ci_high": 0.575,
+        "confidence": "medium",
+        "action": "Pre-clear Sector B3 with recon/flash around t+58s before committing.",
+        "warning": "Low sample (26 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Default with utility first into Sector B1: Operator holds it in 37% of rounds, early peek 22% (patient pixel angles)."
+    ],
+    "warnings": [
+      "steel-garden in Sector C3: Wide confidence interval: share is imprecise.",
+      "nightfall in Sector B3: Low sample (26 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "No self-tendency clears the predictability bar yet (>=45% share over >=12 samples). Keep varying setups; re-check after more matches."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

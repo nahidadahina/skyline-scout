@@ -1,0 +1,343 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Team Liquid Visa",
+  "map": "Split",
+  "side": "",
+  "series_requested": [
+    "2767059",
+    "2767061",
+    "2767070",
+    "2776331",
+    "2805126",
+    "2864134",
+    "2864141",
+    "2877141",
+    "2877146",
+    "2877149",
+    "2877150",
+    "2908895",
+    "2908898",
+    "2908903",
+    "2908911",
+    "2908915",
+    "2955880",
+    "2955889",
+    "2955893",
+    "2955899"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 7619,
+    "rounds": 414,
+    "matches": 20,
+    "utility_events": 7437,
+    "operator_events": 182
+  },
+  "tendencies": [
+    {
+      "ability": "rolling-thunder",
+      "zone": "Sector C2",
+      "hits": 2,
+      "sample": 3,
+      "hit_rounds": 2,
+      "sample_rounds": 3,
+      "players": [
+        "daiki"
+      ],
+      "share": 0.667,
+      "ci_low": 0.208,
+      "ci_high": 0.939,
+      "round_win_rate": 0.5,
+      "avg_time_s": 43.2
+    },
+    {
+      "ability": "shrouded-step",
+      "zone": "Sector A2",
+      "hits": 28,
+      "sample": 48,
+      "hit_rounds": 25,
+      "sample_rounds": 38,
+      "players": [
+        "joojina"
+      ],
+      "share": 0.583,
+      "ci_low": 0.443,
+      "ci_high": 0.712,
+      "round_win_rate": 0.5,
+      "avg_time_s": 16.5
+    },
+    {
+      "ability": "paranoia",
+      "zone": "Sector A2",
+      "hits": 25,
+      "sample": 43,
+      "hit_rounds": 25,
+      "sample_rounds": 43,
+      "players": [
+        "joojina"
+      ],
+      "share": 0.581,
+      "ci_low": 0.433,
+      "ci_high": 0.716,
+      "round_win_rate": 0.64,
+      "avg_time_s": 29.3
+    },
+    {
+      "ability": "prowler",
+      "zone": "Sector C2",
+      "hits": 163,
+      "sample": 318,
+      "hit_rounds": 129,
+      "sample_rounds": 199,
+      "players": [
+        "daiki"
+      ],
+      "share": 0.513,
+      "ci_low": 0.458,
+      "ci_high": 0.567,
+      "round_win_rate": 0.589,
+      "avg_time_s": 17.4
+    },
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector B2",
+      "hits": 8,
+      "sample": 16,
+      "hit_rounds": 8,
+      "sample_rounds": 16,
+      "players": [
+        "isaa"
+      ],
+      "share": 0.5,
+      "ci_low": 0.28,
+      "ci_high": 0.72,
+      "round_win_rate": 0.75,
+      "avg_time_s": 61.5
+    }
+  ],
+  "operator_profile": {
+    "sample": 182,
+    "timing_buckets": {
+      "0-20s": 55,
+      "20-40s": 48,
+      "40-70s": 44,
+      "70s+": 35
+    },
+    "early_share": 0.302,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector A2",
+        "count": 45,
+        "share": 0.247
+      },
+      {
+        "zone": "Sector C2",
+        "count": 42,
+        "share": 0.231
+      },
+      {
+        "zone": "Sector C1",
+        "count": 38,
+        "share": 0.209
+      },
+      {
+        "zone": "Sector B2",
+        "count": 27,
+        "share": 0.148
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.769
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 174,
+      "timing_buckets": {
+        "0-20s": 55,
+        "20-40s": 46,
+        "40-70s": 42,
+        "70s+": 31
+      },
+      "early_share": 0.316,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 45,
+          "share": 0.259
+        },
+        {
+          "zone": "Sector C2",
+          "count": 38,
+          "share": 0.218
+        },
+        {
+          "zone": "Sector C1",
+          "count": 36,
+          "share": 0.207
+        },
+        {
+          "zone": "Sector B2",
+          "count": 27,
+          "share": 0.155
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.782,
+      "player": "jelly",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "joojina",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.0,
+      "player": "daiki",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 2,
+        "40-70s": 0,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "bizerra",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A1",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.0,
+      "player": "isaa",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "shrouded-step",
+        "zone": "Sector A2",
+        "hits": 28,
+        "sample": 48,
+        "hit_rounds": 25,
+        "share": 0.583,
+        "ci_low": 0.443,
+        "ci_high": 0.712,
+        "confidence": "medium",
+        "action": "Pre-clear Sector A2 with recon/flash around t+16s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "paranoia",
+        "zone": "Sector A2",
+        "hits": 25,
+        "sample": 43,
+        "hit_rounds": 25,
+        "share": 0.581,
+        "ci_low": 0.433,
+        "ci_high": 0.716,
+        "confidence": "medium",
+        "action": "Pre-clear Sector A2 with recon/flash around t+29s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "prowler",
+        "zone": "Sector C2",
+        "hits": 163,
+        "sample": 318,
+        "hit_rounds": 129,
+        "share": 0.513,
+        "ci_low": 0.458,
+        "ci_high": 0.567,
+        "confidence": "high",
+        "action": "Pre-clear Sector C2 with recon/flash around t+17s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+16s before committing.",
+      "Pre-clear Sector A2 with recon/flash around t+29s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+17s before committing.",
+      "Default with utility first into Sector A2: Operator holds it in 25% of rounds, early peek 30% (mixed timing)."
+    ],
+    "warnings": [],
+    "self_scout_weaknesses": [
+      "Predictable: our shrouded-step sits in Sector A2 in 28/48 events (58%, 95% CI 44%-71%). An opponent who scouted us will pre-clear Sector A2 around t+16s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our paranoia sits in Sector A2 in 25/43 events (58%, 95% CI 43%-72%). An opponent who scouted us will pre-clear Sector A2 around t+29s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our prowler sits in Sector C2 in 163/318 events (51%, 95% CI 46%-57%). An opponent who scouted us will pre-clear Sector C2 around t+17s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our viper's-pit sits in Sector B2 in 8/16 events (50%, 95% CI 28%-72%). An opponent who scouted us will pre-clear Sector B2 around t+62s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

@@ -1,13 +1,15 @@
 # Devpost submission draft — Skyline Scout
 
 > Submitted 2026-12-26 under the entrant's own accounts; editable
-> until the deadline. QUEUED FOR UNIFIED EDIT (do not edit Devpost
-> piecemeal): Junie = Yes; AI tools text with Junie CLI evidence;
-> 23 tests; four GRID slices incl. G2 Lotus + G2 Ascent (second
-> map); Operator pooled 73 (Lotus slices) with dominance caveat,
-> Ascent 87 separate; holdout sentence incl. G2 Ascent; live demo URL
-> https://nahidadahina.github.io/skyline-scout/ (after Pages enabled);
-> coach brief example link.
+> until the deadline. Unified edit done 2026-12-26 22:02 (Junie =
+> Yes briefly, live demo, video v3 https://youtu.be/DezLWGm1AKw).
+> QUEUED INCREMENTAL EDIT (2026-12-26 expansion sprint, paste when
+> convenient): 26 team×map slices / 209 unique series / 111,406
+> slice events / 8 maps; holdout over 260 tendencies (96 held /
+> 63 collapsed / 101 untested, 60.4% of tested held); callout
+> calibration on Lotus/Ascent (super-region labels, anchor-verified);
+> 25 unit tests. Replace the "Real GRID validation" + "Holdout
+> validation" bullets below and the test count; nothing else changes.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
 > Placement & Operator Profiler**
 > Deadline: Jan 12, 2027, 11:00 am Pacific (Jan 13, 03:00 Beijing)
@@ -46,7 +48,7 @@ those events into calls a coach can make in the veto room.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 23 unit tests.
+  exports. 25 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -65,7 +67,15 @@ those events into calls a coach can make in the veto room.
   Operator engagements pooled across the three Lotus slices: 73,
   G2/JAWGEMO-dominated, thin samples flagged
   (docs/operator-profile.md); the Ascent slice alone adds 87 more
-  (early-peek share only 9%).
+  (early-peek share only 9%). The unchanged pipeline now covers
+  **26 team×map slices (209 unique series, 111,406 slice events,
+  6,399 rounds, 8 maps, VCT Americas + Game Changers)**.
+  GRID coordinates are game world coordinates: the transform to
+  valorant-api.com minimap callouts is anchor-verified on
+  Lotus/Ascent (plant/defuse/spawn; mirrored transforms fail), and
+  sectors carry super-region labels only where homogeneous
+  (Lotus rows = C/B/A site bands; Ascent columns = B/Mid/A;
+  docs/callout-calibration.md).
 - **Holdout validation:** tendencies frozen on the first 10 series
   and measured unchanged on the rest (docs/VALIDATION.md).
   Sentinels poison-cloud held (84% train → 95% holdout, 37/39);
@@ -75,6 +85,13 @@ those events into calls a coach can make in the veto room.
   shear held 96% → 92% (22/24) while dimensional-drift again
   collapsed 71% → 0/3 and defensive zero-point/frag-ment had no
   holdout casts after a composition change — all kept in the table.
+  Across all 26 slices, 260 frozen tendencies: **96 held /
+  63 collapsed / 101 untested** (60.4% of tendencies with holdout
+  casts held at ≥50% on unseen series;
+  docs/VALIDATION-EXPANDED.md). Attack toxic-screen is
+  near-deterministic for NRG/Evil Geniuses/MIBR (98–100% → 100%)
+  yet collapsed 90% → 11% for VISA KRÜ Blaze on Bind — the tool
+  reports both, which is the point.
 
 ## How we built it
 Python standard library only — zero dependencies, runs offline with

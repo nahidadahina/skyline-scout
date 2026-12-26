@@ -1,0 +1,340 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "G2 Gozen",
+  "map": "Haven",
+  "side": "",
+  "series_requested": [
+    "2864134",
+    "2897513",
+    "2897516",
+    "2938714",
+    "2938727",
+    "2938732",
+    "2938748",
+    "2938750",
+    "2938757",
+    "2930016",
+    "2930021"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3541,
+    "rounds": 235,
+    "matches": 11,
+    "utility_events": 3486,
+    "operator_events": 55
+  },
+  "tendencies": [
+    {
+      "ability": "orbital-strike",
+      "zone": "Sector B2",
+      "hits": 2,
+      "sample": 2,
+      "hit_rounds": 2,
+      "sample_rounds": 2,
+      "players": [
+        "Vania"
+      ],
+      "share": 1.0,
+      "ci_low": 0.342,
+      "ci_high": 1.0,
+      "round_win_rate": 0.5,
+      "avg_time_s": 27.6
+    },
+    {
+      "ability": "dimensional-drift",
+      "zone": "Sector C1",
+      "hits": 1,
+      "sample": 1,
+      "hit_rounds": 1,
+      "sample_rounds": 1,
+      "players": [
+        "mimi"
+      ],
+      "share": 1.0,
+      "ci_low": 0.207,
+      "ci_high": 1.0,
+      "round_win_rate": 0.0,
+      "avg_time_s": 60.8
+    },
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector C2",
+      "hits": 1,
+      "sample": 1,
+      "hit_rounds": 1,
+      "sample_rounds": 1,
+      "players": [
+        "mimi"
+      ],
+      "share": 1.0,
+      "ci_low": 0.207,
+      "ci_high": 1.0,
+      "round_win_rate": 0.0,
+      "avg_time_s": 76.9
+    },
+    {
+      "ability": "lockdown",
+      "zone": "Sector C2",
+      "hits": 1,
+      "sample": 1,
+      "hit_rounds": 1,
+      "sample_rounds": 1,
+      "players": [
+        "amy"
+      ],
+      "share": 1.0,
+      "ci_low": 0.207,
+      "ci_high": 1.0,
+      "round_win_rate": 0.0,
+      "avg_time_s": 60.6
+    },
+    {
+      "ability": "poison-cloud",
+      "zone": "Sector C1",
+      "hits": 9,
+      "sample": 12,
+      "hit_rounds": 9,
+      "sample_rounds": 12,
+      "players": [
+        "mimi"
+      ],
+      "share": 0.75,
+      "ci_low": 0.468,
+      "ci_high": 0.911,
+      "round_win_rate": 0.333,
+      "avg_time_s": 0.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 55,
+    "timing_buckets": {
+      "0-20s": 10,
+      "20-40s": 13,
+      "40-70s": 18,
+      "70s+": 14
+    },
+    "early_share": 0.182,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector A2",
+        "count": 16,
+        "share": 0.291
+      },
+      {
+        "zone": "Sector C1",
+        "count": 12,
+        "share": 0.218
+      },
+      {
+        "zone": "Sector B2",
+        "count": 12,
+        "share": 0.218
+      },
+      {
+        "zone": "Sector C2",
+        "count": 7,
+        "share": 0.127
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.764
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 29,
+      "timing_buckets": {
+        "0-20s": 5,
+        "20-40s": 4,
+        "40-70s": 10,
+        "70s+": 10
+      },
+      "early_share": 0.172,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 12,
+          "share": 0.414
+        },
+        {
+          "zone": "Sector B2",
+          "count": 8,
+          "share": 0.276
+        },
+        {
+          "zone": "Sector C1",
+          "count": 6,
+          "share": 0.207
+        },
+        {
+          "zone": "Sector A1",
+          "count": 3,
+          "share": 0.103
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.793,
+      "player": "amy",
+      "team": "G2 Gozen",
+      "role": "unknown"
+    },
+    {
+      "sample": 16,
+      "timing_buckets": {
+        "0-20s": 3,
+        "20-40s": 9,
+        "40-70s": 2,
+        "70s+": 2
+      },
+      "early_share": 0.188,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 4,
+          "share": 0.25
+        },
+        {
+          "zone": "Sector C2",
+          "count": 3,
+          "share": 0.188
+        },
+        {
+          "zone": "Sector A1",
+          "count": 3,
+          "share": 0.188
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.125
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.812,
+      "player": "Akita",
+      "team": "G2 Gozen",
+      "role": "unknown"
+    },
+    {
+      "sample": 6,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 6,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.333
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.667,
+      "player": "mimi",
+      "team": "G2 Gozen",
+      "role": "unknown"
+    },
+    {
+      "sample": 4,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.5,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.5
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.5,
+      "player": "Eva",
+      "team": "G2 Gozen",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "poison-cloud",
+        "zone": "Sector C1",
+        "hits": 9,
+        "sample": 12,
+        "hit_rounds": 9,
+        "share": 0.75,
+        "ci_low": 0.468,
+        "ci_high": 0.911,
+        "confidence": "low",
+        "action": "Pre-clear Sector C1 with recon/flash around t+0s before committing.",
+        "warning": "Low sample (12 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "orbital-strike",
+        "zone": "Sector B2",
+        "hits": 2,
+        "sample": 2,
+        "hit_rounds": 2,
+        "share": 1.0,
+        "ci_low": 0.342,
+        "ci_high": 1.0,
+        "confidence": "low",
+        "action": "Pre-clear Sector B2 with recon/flash around t+28s before committing.",
+        "warning": "Low sample (2 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "dimensional-drift",
+        "zone": "Sector C1",
+        "hits": 1,
+        "sample": 1,
+        "hit_rounds": 1,
+        "share": 1.0,
+        "ci_low": 0.207,
+        "ci_high": 1.0,
+        "confidence": "low",
+        "action": "Pre-clear Sector C1 with recon/flash around t+61s before committing.",
+        "warning": "Low sample (1 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector C1 with recon/flash around t+0s before committing.",
+      "Default with utility first into Sector A2: Operator holds it in 29% of rounds, early peek 18% (patient pixel angles)."
+    ],
+    "warnings": [
+      "poison-cloud in Sector C1: Low sample (12 events): treat as a hypothesis, scout more rounds before committing.",
+      "orbital-strike in Sector B2: Low sample (2 events): treat as a hypothesis, scout more rounds before committing.",
+      "dimensional-drift in Sector C1: Low sample (1 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our poison-cloud sits in Sector C1 in 9/12 events (75%, 95% CI 47%-91%). An opponent who scouted us will pre-clear Sector C1 around t+0s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

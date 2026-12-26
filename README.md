@@ -142,8 +142,30 @@ description, not a league profile:
 87 Operator engagements (50 attack / 37 defense; JAWGEMO 35,
 BABYBAY 34; early 0–20s share only 9% — patient pixel angles),
 reported in its aggregate JSON and not yet folded into that
-pooled Lotus profile. Real maps use a neutral 3x3 sector grid
-rather than uncalibrated callouts.
+pooled Lotus profile.
+
+**Expanded coverage: 26 team×map slices.** The unchanged pipeline
+now runs on 26 slices (209 unique series, 111,406 slice events,
+6,399 rounds, 8 maps, VCT Americas + Game Changers; index in
+`docs/grid-expanded-summary.json`, per-slice aggregates in
+`docs/grid-*-aggregate.json`). Holdout validation over all 260
+frozen tendencies: **96 held / 63 collapsed / 101 untested** —
+60.4% of tendencies with holdout casts held at ≥50% on unseen
+series, collapses kept in the table
+([docs/VALIDATION-EXPANDED.md](docs/VALIDATION-EXPANDED.md)).
+Example contrast: attack `toxic-screen` is near-deterministic for
+NRG/Evil Geniuses/MIBR (98–100% → 100% on holdout) yet collapsed
+90% → 11% for VISA KRÜ Blaze on Bind.
+
+**Callout calibration.** GRID coordinates are game world
+coordinates; the transform to valorant-api.com minimap callouts is
+anchor-verified on Lotus/Ascent (plant/defuse/spawn distances;
+mirrored transforms fail). Sectors are labelled only at
+super-region level where homogeneous (Lotus rows = C/B/A site
+bands; Ascent columns = B/Mid/A; mixed sectors stay unlabelled) —
+method and per-sector confidence in
+[docs/callout-calibration.md](docs/callout-calibration.md),
+machine-readable map in `docs/callout-map.json`.
 
 Licence: the GRID starter data is for hackathon project building
 only, no redistribution. The data repo lives outside this project,

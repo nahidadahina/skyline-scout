@@ -1,0 +1,408 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Team Liquid Visa",
+  "map": "Haven",
+  "side": "",
+  "series_requested": [
+    "2767067",
+    "2767070",
+    "2776312",
+    "2776318",
+    "2776368",
+    "2805106",
+    "2805110",
+    "2805114",
+    "2805128",
+    "2841239",
+    "2841250",
+    "2864134",
+    "2864138",
+    "2864141",
+    "2877141",
+    "2877149",
+    "2908895",
+    "2908916",
+    "2955893",
+    "2955895",
+    "2955899"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 7292,
+    "rounds": 416,
+    "matches": 22,
+    "utility_events": 7191,
+    "operator_events": 101
+  },
+  "tendencies": [
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector B2",
+      "hits": 1,
+      "sample": 1,
+      "hit_rounds": 1,
+      "sample_rounds": 1,
+      "players": [
+        "isaa"
+      ],
+      "share": 1.0,
+      "ci_low": 0.207,
+      "ci_high": 1.0,
+      "round_win_rate": 1.0,
+      "avg_time_s": 61.7
+    },
+    {
+      "ability": "poison-cloud",
+      "zone": "Sector A1",
+      "hits": 9,
+      "sample": 16,
+      "hit_rounds": 9,
+      "sample_rounds": 16,
+      "players": [
+        "isaa"
+      ],
+      "share": 0.562,
+      "ci_low": 0.332,
+      "ci_high": 0.769,
+      "round_win_rate": 0.556,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector C3",
+      "hits": 12,
+      "sample": 24,
+      "hit_rounds": 12,
+      "sample_rounds": 24,
+      "players": [
+        "isaa"
+      ],
+      "share": 0.5,
+      "ci_low": 0.314,
+      "ci_high": 0.686,
+      "round_win_rate": 0.417,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "rolling-thunder",
+      "zone": "Sector C2",
+      "hits": 13,
+      "sample": 30,
+      "hit_rounds": 13,
+      "sample_rounds": 30,
+      "players": [
+        "daiki"
+      ],
+      "share": 0.433,
+      "ci_low": 0.274,
+      "ci_high": 0.608,
+      "round_win_rate": 0.846,
+      "avg_time_s": 52.0
+    },
+    {
+      "ability": "cyber-cage",
+      "zone": "Sector A2",
+      "hits": 203,
+      "sample": 502,
+      "hit_rounds": 125,
+      "sample_rounds": 293,
+      "players": [
+        "isaa"
+      ],
+      "share": 0.404,
+      "ci_low": 0.362,
+      "ci_high": 0.448,
+      "round_win_rate": 0.606,
+      "avg_time_s": 7.9
+    }
+  ],
+  "operator_profile": {
+    "sample": 101,
+    "timing_buckets": {
+      "0-20s": 20,
+      "20-40s": 21,
+      "40-70s": 30,
+      "70s+": 30
+    },
+    "early_share": 0.198,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector A1",
+        "count": 24,
+        "share": 0.238
+      },
+      {
+        "zone": "Sector C2",
+        "count": 21,
+        "share": 0.208
+      },
+      {
+        "zone": "Sector B2",
+        "count": 18,
+        "share": 0.178
+      },
+      {
+        "zone": "Sector A2",
+        "count": 14,
+        "share": 0.139
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.713
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 62,
+      "timing_buckets": {
+        "0-20s": 16,
+        "20-40s": 13,
+        "40-70s": 17,
+        "70s+": 16
+      },
+      "early_share": 0.258,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector A1",
+          "count": 19,
+          "share": 0.306
+        },
+        {
+          "zone": "Sector C2",
+          "count": 11,
+          "share": 0.177
+        },
+        {
+          "zone": "Sector B2",
+          "count": 10,
+          "share": 0.161
+        },
+        {
+          "zone": "Sector A2",
+          "count": 8,
+          "share": 0.129
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.758,
+      "player": "jelly",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 16,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 0,
+        "40-70s": 4,
+        "70s+": 10
+      },
+      "early_share": 0.125,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 4,
+          "share": 0.25
+        },
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.25
+        },
+        {
+          "zone": "Sector A2",
+          "count": 4,
+          "share": 0.25
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.125
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.75,
+      "player": "bstrdd",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 10,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 6,
+        "40-70s": 4,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 4,
+          "share": 0.4
+        },
+        {
+          "zone": "Sector A1",
+          "count": 4,
+          "share": 0.4
+        },
+        {
+          "zone": "Sector C3",
+          "count": 2,
+          "share": 0.2
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.6,
+      "player": "Bizerra",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 7,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 2,
+        "40-70s": 3,
+        "70s+": 0
+      },
+      "early_share": 0.286,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 4,
+          "share": 0.571
+        },
+        {
+          "zone": "Sector A2",
+          "count": 2,
+          "share": 0.286
+        },
+        {
+          "zone": "Sector A1",
+          "count": 1,
+          "share": 0.143
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.714,
+      "player": "bizerra",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 4,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 4
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A3",
+          "count": 2,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.5
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.5,
+      "player": "joojina",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.0,
+      "player": "isaa",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "poison-cloud",
+        "zone": "Sector A1",
+        "hits": 9,
+        "sample": 16,
+        "hit_rounds": 9,
+        "share": 0.562,
+        "ci_low": 0.332,
+        "ci_high": 0.769,
+        "confidence": "low",
+        "action": "Pre-clear Sector A1 with recon/flash around t+0s before committing.",
+        "warning": "Low sample (16 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector C3",
+        "hits": 12,
+        "sample": 24,
+        "hit_rounds": 12,
+        "share": 0.5,
+        "ci_low": 0.314,
+        "ci_high": 0.686,
+        "confidence": "medium",
+        "action": "Pre-clear Sector C3 with recon/flash around t+0s before committing.",
+        "warning": "Low sample (24 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "viper's-pit",
+        "zone": "Sector B2",
+        "hits": 1,
+        "sample": 1,
+        "hit_rounds": 1,
+        "share": 1.0,
+        "ci_low": 0.207,
+        "ci_high": 1.0,
+        "confidence": "low",
+        "action": "Pre-clear Sector B2 with recon/flash around t+62s before committing.",
+        "warning": "Low sample (1 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A1 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector C3 with recon/flash around t+0s before committing.",
+      "Default with utility first into Sector A1: Operator holds it in 24% of rounds, early peek 20% (patient pixel angles)."
+    ],
+    "warnings": [
+      "poison-cloud in Sector A1: Low sample (16 events): treat as a hypothesis, scout more rounds before committing.",
+      "toxic-screen in Sector C3: Low sample (24 events): treat as a hypothesis, scout more rounds before committing.",
+      "viper's-pit in Sector B2: Low sample (1 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our poison-cloud sits in Sector A1 in 9/16 events (56%, 95% CI 33%-77%). An opponent who scouted us will pre-clear Sector A1 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector C3 in 12/24 events (50%, 95% CI 31%-69%). An opponent who scouted us will pre-clear Sector C3 around t+0s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

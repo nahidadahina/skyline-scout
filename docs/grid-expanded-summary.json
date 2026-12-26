@@ -1,0 +1,761 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "totals": {
+    "slices": 26,
+    "unique_series": 209,
+    "slice_series": 306,
+    "events_sum_over_slices": 111406,
+    "rounds_sum_over_slices": 6399,
+    "note": "Event/round totals sum over slices; a series shared by two slices (e.g. both teams, or two maps) contributes its slice events to each. unique_series de-duplicates series across slices. Original Cloud9 slice series list here is the games.csv team/map list (13); its frozen aggregate requested 20 series including 7 Cloud9 GC series that produced no Cloud9 events."
+  },
+  "slices": [
+    {
+      "team": "Sentinels",
+      "team_id": "1079",
+      "map": "Lotus",
+      "original": true,
+      "series": [
+        "2748757",
+        "2748765",
+        "2775960",
+        "2775974",
+        "2775991",
+        "2808412",
+        "2808414",
+        "2808423",
+        "2819681",
+        "2819690",
+        "2819696",
+        "2819703",
+        "2843062",
+        "2843070"
+      ],
+      "evidence": {
+        "events": 5182,
+        "rounds": 292,
+        "matches": 14,
+        "utility_events": 5168,
+        "operator_events": 14
+      },
+      "aggregate": "docs/grid-sentinels-lotus-aggregate.json",
+      "csv": "data/grid_local/sentinels_lotus.csv"
+    },
+    {
+      "team": "Cloud9",
+      "team_id": "79",
+      "map": "Lotus",
+      "original": true,
+      "series": [
+        "2748746",
+        "2748750",
+        "2748754",
+        "2775953",
+        "2775970",
+        "2775973",
+        "2819686",
+        "2819690",
+        "2819694",
+        "2819704",
+        "2843060",
+        "2843062",
+        "2843069"
+      ],
+      "evidence": {
+        "events": 4985,
+        "rounds": 289,
+        "matches": 13,
+        "utility_events": 4979,
+        "operator_events": 6
+      },
+      "aggregate": "docs/grid-cloud9-lotus-aggregate.json",
+      "csv": "data/grid_local/cloud9_lotus.csv"
+    },
+    {
+      "team": "G2 Esports",
+      "team_id": "96",
+      "map": "Lotus",
+      "original": true,
+      "series": [
+        "2748750",
+        "2775955",
+        "2775968",
+        "2775972",
+        "2775992",
+        "2775993",
+        "2808422",
+        "2808430",
+        "2808432",
+        "2819681",
+        "2819704",
+        "2843071"
+      ],
+      "evidence": {
+        "events": 4846,
+        "rounds": 265,
+        "matches": 12,
+        "utility_events": 4793,
+        "operator_events": 53
+      },
+      "aggregate": "docs/grid-g2-esports-lotus-aggregate.json",
+      "csv": "data/grid_local/g2_lotus.csv"
+    },
+    {
+      "team": "G2 Esports",
+      "team_id": "96",
+      "map": "Ascent",
+      "original": true,
+      "series": [
+        "2775955",
+        "2775962",
+        "2775968",
+        "2775988",
+        "2775993",
+        "2775994",
+        "2819681",
+        "2819682",
+        "2819692",
+        "2819698",
+        "2819704",
+        "2843071"
+      ],
+      "evidence": {
+        "events": 4899,
+        "rounds": 247,
+        "matches": 12,
+        "utility_events": 4812,
+        "operator_events": 87
+      },
+      "aggregate": "docs/grid-g2-esports-ascent-aggregate.json",
+      "csv": "data/grid_local/g2_ascent.csv"
+    },
+    {
+      "team": "Leviatan",
+      "team_id": "3773",
+      "map": "Lotus",
+      "original": false,
+      "series": [
+        "2773188",
+        "2773194",
+        "2773202",
+        "2773222",
+        "2773228",
+        "2815388",
+        "2815397",
+        "2815415",
+        "2815421",
+        "2815431",
+        "2815433",
+        "2815435",
+        "2833563",
+        "2938614",
+        "2938623",
+        "2938646",
+        "2938653"
+      ],
+      "evidence": {
+        "events": 6381,
+        "rounds": 354,
+        "matches": 17,
+        "utility_events": 6355,
+        "operator_events": 26
+      },
+      "aggregate": "docs/grid-leviatan-lotus-aggregate.json",
+      "csv": "data/grid_local/leviatan_lotus.csv"
+    },
+    {
+      "team": "Leviatan",
+      "team_id": "3773",
+      "map": "Haven",
+      "original": false,
+      "series": [
+        "2773179",
+        "2773188",
+        "2773194",
+        "2773202",
+        "2773215",
+        "2773238",
+        "2773240",
+        "2773241",
+        "2815435",
+        "2833557",
+        "2833563",
+        "2890354",
+        "2890344",
+        "2938640",
+        "2938646",
+        "2938655"
+      ],
+      "evidence": {
+        "events": 6079,
+        "rounds": 347,
+        "matches": 16,
+        "utility_events": 5979,
+        "operator_events": 100
+      },
+      "aggregate": "docs/grid-leviatan-haven-aggregate.json",
+      "csv": "data/grid_local/leviatan_haven.csv"
+    },
+    {
+      "team": "NRG",
+      "team_id": "97",
+      "map": "Lotus",
+      "original": false,
+      "series": [
+        "2748746",
+        "2748755",
+        "2775953",
+        "2775959",
+        "2775968",
+        "2819689",
+        "2819695",
+        "2819700",
+        "2843069",
+        "2843070",
+        "2843071"
+      ],
+      "evidence": {
+        "events": 4294,
+        "rounds": 234,
+        "matches": 11,
+        "utility_events": 4269,
+        "operator_events": 25
+      },
+      "aggregate": "docs/grid-nrg-lotus-aggregate.json",
+      "csv": "data/grid_local/nrg_lotus.csv"
+    },
+    {
+      "team": "MIBR (1)",
+      "team_id": "81",
+      "map": "Lotus",
+      "original": false,
+      "series": [
+        "2748744",
+        "2748754",
+        "2748761",
+        "2748765",
+        "2775970",
+        "2775987",
+        "2775991",
+        "2775993",
+        "2819687",
+        "2819695"
+      ],
+      "evidence": {
+        "events": 3709,
+        "rounds": 224,
+        "matches": 11,
+        "utility_events": 3694,
+        "operator_events": 15
+      },
+      "aggregate": "docs/grid-mibr-1-lotus-aggregate.json",
+      "csv": "data/grid_local/mibr_1_lotus.csv"
+    },
+    {
+      "team": "MIBR (1)",
+      "team_id": "81",
+      "map": "Icebox",
+      "original": false,
+      "series": [
+        "2775956",
+        "2775976",
+        "2775978",
+        "2775983",
+        "2775987",
+        "2808417",
+        "2819691",
+        "2819705"
+      ],
+      "evidence": {
+        "events": 2196,
+        "rounds": 156,
+        "matches": 8,
+        "utility_events": 2116,
+        "operator_events": 80
+      },
+      "aggregate": "docs/grid-mibr-1-icebox-aggregate.json",
+      "csv": "data/grid_local/mibr_1_icebox.csv"
+    },
+    {
+      "team": "Sentinels",
+      "team_id": "1079",
+      "map": "Split",
+      "original": false,
+      "series": [
+        "2748748",
+        "2748757",
+        "2748765",
+        "2748766",
+        "2775958",
+        "2775974",
+        "2775988",
+        "2775991",
+        "2775994",
+        "2808412",
+        "2808428"
+      ],
+      "evidence": {
+        "events": 3503,
+        "rounds": 217,
+        "matches": 11,
+        "utility_events": 3501,
+        "operator_events": 2
+      },
+      "aggregate": "docs/grid-sentinels-split-aggregate.json",
+      "csv": "data/grid_local/sentinels_split.csv"
+    },
+    {
+      "team": "Sentinels",
+      "team_id": "1079",
+      "map": "Pearl",
+      "original": false,
+      "series": [
+        "2748748",
+        "2748757",
+        "2748763",
+        "2748765",
+        "2748766",
+        "2775958",
+        "2789396",
+        "2775979",
+        "2775984",
+        "2775994"
+      ],
+      "evidence": {
+        "events": 5236,
+        "rounds": 227,
+        "matches": 10,
+        "utility_events": 5209,
+        "operator_events": 27
+      },
+      "aggregate": "docs/grid-sentinels-pearl-aggregate.json",
+      "csv": "data/grid_local/sentinels_pearl.csv"
+    },
+    {
+      "team": "G2 Esports",
+      "team_id": "96",
+      "map": "Haven",
+      "original": false,
+      "series": [
+        "2748766",
+        "2775962",
+        "2775972",
+        "2775977",
+        "2775990",
+        "2775993",
+        "2775994",
+        "2808425",
+        "2808430",
+        "2819682",
+        "2819692",
+        "2843061"
+      ],
+      "evidence": {
+        "events": 5282,
+        "rounds": 244,
+        "matches": 12,
+        "utility_events": 5242,
+        "operator_events": 40
+      },
+      "aggregate": "docs/grid-g2-esports-haven-aggregate.json",
+      "csv": "data/grid_local/g2_esports_haven.csv"
+    },
+    {
+      "team": "Cloud9",
+      "team_id": "79",
+      "map": "Haven",
+      "original": false,
+      "series": [
+        "2775970",
+        "2775977",
+        "2819676",
+        "2819686",
+        "2819690",
+        "2843060",
+        "2843066",
+        "2843069"
+      ],
+      "evidence": {
+        "events": 2806,
+        "rounds": 172,
+        "matches": 8,
+        "utility_events": 2784,
+        "operator_events": 22
+      },
+      "aggregate": "docs/grid-cloud9-haven-aggregate.json",
+      "csv": "data/grid_local/cloud9_haven.csv"
+    },
+    {
+      "team": "100 Thieves",
+      "team_id": "337",
+      "map": "Bind",
+      "original": false,
+      "series": [
+        "2748744",
+        "2748748",
+        "2748755",
+        "2819680",
+        "2819684",
+        "2819691",
+        "2819699",
+        "2843065"
+      ],
+      "evidence": {
+        "events": 2432,
+        "rounds": 170,
+        "matches": 8,
+        "utility_events": 2418,
+        "operator_events": 14
+      },
+      "aggregate": "docs/grid-100-thieves-bind-aggregate.json",
+      "csv": "data/grid_local/100_thieves_bind.csv"
+    },
+    {
+      "team": "Evil Geniuses",
+      "team_id": "281",
+      "map": "Lotus",
+      "original": false,
+      "series": [
+        "2775957",
+        "2775975",
+        "2775981",
+        "2775989",
+        "2775992",
+        "2819678",
+        "2819686",
+        "2819696"
+      ],
+      "evidence": {
+        "events": 2897,
+        "rounds": 175,
+        "matches": 8,
+        "utility_events": 2883,
+        "operator_events": 14
+      },
+      "aggregate": "docs/grid-evil-geniuses-lotus-aggregate.json",
+      "csv": "data/grid_local/evil_geniuses_lotus.csv"
+    },
+    {
+      "team": "KR\u00dc Esports",
+      "team_id": "48457",
+      "map": "Haven",
+      "original": false,
+      "series": [
+        "2748747",
+        "2748760",
+        "2748762",
+        "2775954",
+        "2819679",
+        "2819693",
+        "2819697",
+        "2819700",
+        "2843064"
+      ],
+      "evidence": {
+        "events": 3479,
+        "rounds": 186,
+        "matches": 9,
+        "utility_events": 3456,
+        "operator_events": 23
+      },
+      "aggregate": "docs/grid-kru-esports-haven-aggregate.json",
+      "csv": "data/grid_local/kru_esports_haven.csv"
+    },
+    {
+      "team": "Team Liquid Visa",
+      "team_id": "53005",
+      "map": "Haven",
+      "original": false,
+      "series": [
+        "2767067",
+        "2767070",
+        "2776312",
+        "2776318",
+        "2776368",
+        "2805106",
+        "2805110",
+        "2805114",
+        "2805128",
+        "2841239",
+        "2841250",
+        "2864134",
+        "2864138",
+        "2864141",
+        "2877141",
+        "2877149",
+        "2908895",
+        "2908916",
+        "2955893",
+        "2955895",
+        "2955899"
+      ],
+      "evidence": {
+        "events": 7292,
+        "rounds": 416,
+        "matches": 22,
+        "utility_events": 7191,
+        "operator_events": 101
+      },
+      "aggregate": "docs/grid-team-liquid-visa-haven-aggregate.json",
+      "csv": "data/grid_local/team_liquid_visa_haven.csv"
+    },
+    {
+      "team": "Team Liquid Visa",
+      "team_id": "53005",
+      "map": "Split",
+      "original": false,
+      "series": [
+        "2767059",
+        "2767061",
+        "2767070",
+        "2776331",
+        "2805126",
+        "2864134",
+        "2864141",
+        "2877141",
+        "2877146",
+        "2877149",
+        "2877150",
+        "2908895",
+        "2908898",
+        "2908903",
+        "2908911",
+        "2908915",
+        "2955880",
+        "2955889",
+        "2955893",
+        "2955899"
+      ],
+      "evidence": {
+        "events": 7619,
+        "rounds": 414,
+        "matches": 20,
+        "utility_events": 7437,
+        "operator_events": 182
+      },
+      "aggregate": "docs/grid-team-liquid-visa-split-aggregate.json",
+      "csv": "data/grid_local/team_liquid_visa_split.csv"
+    },
+    {
+      "team": "Team Liquid Visa",
+      "team_id": "53005",
+      "map": "Fracture",
+      "original": false,
+      "series": [
+        "2767070",
+        "2776368",
+        "2776370",
+        "2908911",
+        "2908914",
+        "2908915",
+        "2908916",
+        "2955874",
+        "2955895",
+        "2955899"
+      ],
+      "evidence": {
+        "events": 3283,
+        "rounds": 200,
+        "matches": 10,
+        "utility_events": 3259,
+        "operator_events": 24
+      },
+      "aggregate": "docs/grid-team-liquid-visa-fracture-aggregate.json",
+      "csv": "data/grid_local/team_liquid_visa_fracture.csv"
+    },
+    {
+      "team": "G2 Gozen",
+      "team_id": "3530",
+      "map": "Haven",
+      "original": false,
+      "series": [
+        "2864134",
+        "2897513",
+        "2897516",
+        "2938714",
+        "2938727",
+        "2938732",
+        "2938748",
+        "2938750",
+        "2938757",
+        "2930016",
+        "2930021"
+      ],
+      "evidence": {
+        "events": 3541,
+        "rounds": 235,
+        "matches": 11,
+        "utility_events": 3486,
+        "operator_events": 55
+      },
+      "aggregate": "docs/grid-g2-gozen-haven-aggregate.json",
+      "csv": "data/grid_local/g2_gozen_haven.csv"
+    },
+    {
+      "team": "G2 Gozen",
+      "team_id": "3530",
+      "map": "Split",
+      "original": false,
+      "series": [
+        "2864128",
+        "2864134",
+        "2864136",
+        "2897513",
+        "2897515",
+        "2897516",
+        "2938731",
+        "2938750",
+        "2930018",
+        "2930021"
+      ],
+      "evidence": {
+        "events": 3493,
+        "rounds": 217,
+        "matches": 10,
+        "utility_events": 3478,
+        "operator_events": 15
+      },
+      "aggregate": "docs/grid-g2-gozen-split-aggregate.json",
+      "csv": "data/grid_local/g2_gozen_split.csv"
+    },
+    {
+      "team": "VISA KR\u00dc Blaze",
+      "team_id": "3416",
+      "map": "Lotus",
+      "original": false,
+      "series": [
+        "2773193",
+        "2773201",
+        "2773221",
+        "2773228",
+        "2773242",
+        "2815406",
+        "2815414",
+        "2815421",
+        "2815431",
+        "2833548",
+        "2833561",
+        "2833563",
+        "2938623",
+        "2938649",
+        "2938654",
+        "2938656"
+      ],
+      "evidence": {
+        "events": 5056,
+        "rounds": 311,
+        "matches": 16,
+        "utility_events": 5015,
+        "operator_events": 41
+      },
+      "aggregate": "docs/grid-visa-kru-blaze-lotus-aggregate.json",
+      "csv": "data/grid_local/visa_kru_blaze_lotus.csv"
+    },
+    {
+      "team": "VISA KR\u00dc Blaze",
+      "team_id": "3416",
+      "map": "Bind",
+      "original": false,
+      "series": [
+        "2815431",
+        "2815432",
+        "2833557",
+        "2833561",
+        "2864126",
+        "2864139",
+        "2890338",
+        "2890350",
+        "2890348",
+        "2890356"
+      ],
+      "evidence": {
+        "events": 3147,
+        "rounds": 193,
+        "matches": 10,
+        "utility_events": 3107,
+        "operator_events": 40
+      },
+      "aggregate": "docs/grid-visa-kru-blaze-bind-aggregate.json",
+      "csv": "data/grid_local/visa_kru_blaze_bind.csv"
+    },
+    {
+      "team": "Shopify Rebellion Gold",
+      "team_id": "3427",
+      "map": "Haven",
+      "original": false,
+      "series": [
+        "2792985",
+        "2833629",
+        "2833639",
+        "2833653",
+        "2833680",
+        "2864135",
+        "2864138",
+        "2864141"
+      ],
+      "evidence": {
+        "events": 2762,
+        "rounds": 168,
+        "matches": 8,
+        "utility_events": 2711,
+        "operator_events": 51
+      },
+      "aggregate": "docs/grid-shopify-rebellion-gold-haven-aggregate.json",
+      "csv": "data/grid_local/shopify_rebellion_gold_haven.csv"
+    },
+    {
+      "team": "FlyQuest Red",
+      "team_id": "52324",
+      "map": "Haven",
+      "original": false,
+      "series": [
+        "2792964",
+        "2792977",
+        "2833628",
+        "2833665",
+        "2833674",
+        "2888832",
+        "2934512",
+        "2934536",
+        "2934538",
+        "2934566",
+        "2934574",
+        "2972883"
+      ],
+      "evidence": {
+        "events": 3987,
+        "rounds": 271,
+        "matches": 12,
+        "utility_events": 3909,
+        "operator_events": 78
+      },
+      "aggregate": "docs/grid-flyquest-red-haven-aggregate.json",
+      "csv": "data/grid_local/flyquest_red_haven.csv"
+    },
+    {
+      "team": "Karmine Corp GC",
+      "team_id": "48235",
+      "map": "Lotus",
+      "original": false,
+      "series": [
+        "2803538",
+        "2803540",
+        "2803545",
+        "2938730",
+        "2938736",
+        "2938748",
+        "2938752",
+        "2938756",
+        "2938759"
+      ],
+      "evidence": {
+        "events": 3020,
+        "rounds": 175,
+        "matches": 9,
+        "utility_events": 2987,
+        "operator_events": 33
+      },
+      "aggregate": "docs/grid-karmine-corp-gc-lotus-aggregate.json",
+      "csv": "data/grid_local/karmine_corp_gc_lotus.csv"
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Leviatan",
+  "map": "Haven",
+  "side": "",
+  "series_requested": [
+    "2773179",
+    "2773188",
+    "2773194",
+    "2773202",
+    "2773215",
+    "2773238",
+    "2773240",
+    "2773241",
+    "2815435",
+    "2833557",
+    "2833563",
+    "2890354",
+    "2890344",
+    "2938640",
+    "2938646",
+    "2938655"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 6079,
+    "rounds": 347,
+    "matches": 16,
+    "utility_events": 5979,
+    "operator_events": 100
+  },
+  "tendencies": [
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector A2",
+      "hits": 1,
+      "sample": 1,
+      "hit_rounds": 1,
+      "sample_rounds": 1,
+      "players": [
+        "maka2"
+      ],
+      "share": 1.0,
+      "ci_low": 0.207,
+      "ci_high": 1.0,
+      "round_win_rate": 1.0,
+      "avg_time_s": 44.6
+    },
+    {
+      "ability": "lockdown",
+      "zone": "Sector C2",
+      "hits": 6,
+      "sample": 8,
+      "hit_rounds": 6,
+      "sample_rounds": 8,
+      "players": [
+        "freya",
+        "maka2"
+      ],
+      "share": 0.75,
+      "ci_low": 0.409,
+      "ci_high": 0.929,
+      "round_win_rate": 0.833,
+      "avg_time_s": 35.1
+    },
+    {
+      "ability": "stealth-drone",
+      "zone": "Sector C2",
+      "hits": 35,
+      "sample": 62,
+      "hit_rounds": 35,
+      "sample_rounds": 62,
+      "players": [
+        "Ponix"
+      ],
+      "share": 0.565,
+      "ci_low": 0.441,
+      "ci_high": 0.681,
+      "round_win_rate": 0.543,
+      "avg_time_s": 14.4
+    },
+    {
+      "ability": "convergent-paths",
+      "zone": "Sector C2",
+      "hits": 5,
+      "sample": 9,
+      "hit_rounds": 5,
+      "sample_rounds": 9,
+      "players": [
+        "waved"
+      ],
+      "share": 0.556,
+      "ci_low": 0.267,
+      "ci_high": 0.811,
+      "round_win_rate": 0.4,
+      "avg_time_s": 51.1
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector C3",
+      "hits": 44,
+      "sample": 82,
+      "hit_rounds": 44,
+      "sample_rounds": 82,
+      "players": [
+        "Prix",
+        "freya",
+        "maka2"
+      ],
+      "share": 0.537,
+      "ci_low": 0.429,
+      "ci_high": 0.64,
+      "round_win_rate": 0.591,
+      "avg_time_s": 0.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 100,
+    "timing_buckets": {
+      "0-20s": 27,
+      "20-40s": 18,
+      "40-70s": 34,
+      "70s+": 21
+    },
+    "early_share": 0.27,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector C2",
+        "count": 32,
+        "share": 0.32
+      },
+      {
+        "zone": "Sector A2",
+        "count": 29,
+        "share": 0.29
+      },
+      {
+        "zone": "Sector C1",
+        "count": 19,
+        "share": 0.19
+      },
+      {
+        "zone": "Sector B2",
+        "count": 10,
+        "share": 0.1
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.77
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 43,
+      "timing_buckets": {
+        "0-20s": 9,
+        "20-40s": 8,
+        "40-70s": 20,
+        "70s+": 6
+      },
+      "early_share": 0.209,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 15,
+          "share": 0.349
+        },
+        {
+          "zone": "Sector C2",
+          "count": 14,
+          "share": 0.326
+        },
+        {
+          "zone": "Sector B2",
+          "count": 6,
+          "share": 0.14
+        },
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.093
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.744,
+      "player": "waved",
+      "team": "Leviatan",
+      "role": "unknown"
+    },
+    {
+      "sample": 40,
+      "timing_buckets": {
+        "0-20s": 16,
+        "20-40s": 10,
+        "40-70s": 12,
+        "70s+": 2
+      },
+      "early_share": 0.4,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 14,
+          "share": 0.35
+        },
+        {
+          "zone": "Sector C2",
+          "count": 10,
+          "share": 0.25
+        },
+        {
+          "zone": "Sector C1",
+          "count": 6,
+          "share": 0.15
+        },
+        {
+          "zone": "Sector A1",
+          "count": 4,
+          "share": 0.1
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.7,
+      "player": "yuna",
+      "team": "Leviatan",
+      "role": "unknown"
+    },
+    {
+      "sample": 6,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 6
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 6,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "Prix",
+      "team": "Leviatan",
+      "role": "unknown"
+    },
+    {
+      "sample": 6,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 2,
+        "70s+": 4
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 6,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "freya",
+      "team": "Leviatan",
+      "role": "unknown"
+    },
+    {
+      "sample": 4,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.5,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.5
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "nicky1",
+      "team": "Leviatan",
+      "role": "unknown"
+    },
+    {
+      "sample": 1,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 1
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 1,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "nicky",
+      "team": "Leviatan",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "stealth-drone",
+        "zone": "Sector C2",
+        "hits": 35,
+        "sample": 62,
+        "hit_rounds": 35,
+        "share": 0.565,
+        "ci_low": 0.441,
+        "ci_high": 0.681,
+        "confidence": "high",
+        "action": "Pre-clear Sector C2 with recon/flash around t+14s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector C3",
+        "hits": 44,
+        "sample": 82,
+        "hit_rounds": 44,
+        "share": 0.537,
+        "ci_low": 0.429,
+        "ci_high": 0.64,
+        "confidence": "high",
+        "action": "Pre-clear Sector C3 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "viper's-pit",
+        "zone": "Sector A2",
+        "hits": 1,
+        "sample": 1,
+        "hit_rounds": 1,
+        "share": 1.0,
+        "ci_low": 0.207,
+        "ci_high": 1.0,
+        "confidence": "low",
+        "action": "Pre-clear Sector A2 with recon/flash around t+45s before committing.",
+        "warning": "Low sample (1 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector C2 with recon/flash around t+14s before committing.",
+      "Pre-clear Sector C3 with recon/flash around t+0s before committing.",
+      "Default with utility first into Sector C2: Operator holds it in 32% of rounds, early peek 27% (mixed timing)."
+    ],
+    "warnings": [
+      "viper's-pit in Sector A2: Low sample (1 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our stealth-drone sits in Sector C2 in 35/62 events (56%, 95% CI 44%-68%). An opponent who scouted us will pre-clear Sector C2 around t+14s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector C3 in 44/82 events (54%, 95% CI 43%-64%). An opponent who scouted us will pre-clear Sector C3 around t+0s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

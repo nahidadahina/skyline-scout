@@ -1,0 +1,212 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Sentinels",
+  "map": "Split",
+  "side": "",
+  "series_requested": [
+    "2748748",
+    "2748757",
+    "2748765",
+    "2748766",
+    "2775958",
+    "2775974",
+    "2775988",
+    "2775991",
+    "2775994",
+    "2808412",
+    "2808428"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3503,
+    "rounds": 217,
+    "matches": 11,
+    "utility_events": 3501,
+    "operator_events": 2
+  },
+  "tendencies": [
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector B2",
+      "hits": 114,
+      "sample": 217,
+      "hit_rounds": 114,
+      "sample_rounds": 217,
+      "players": [
+        "Zellsis"
+      ],
+      "share": 0.525,
+      "ci_low": 0.459,
+      "ci_high": 0.591,
+      "round_win_rate": 0.535,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "poison-cloud",
+      "zone": "Sector B2",
+      "hits": 107,
+      "sample": 208,
+      "hit_rounds": 106,
+      "sample_rounds": 205,
+      "players": [
+        "Zellsis"
+      ],
+      "share": 0.514,
+      "ci_low": 0.447,
+      "ci_high": 0.581,
+      "round_win_rate": 0.514,
+      "avg_time_s": 0.4
+    },
+    {
+      "ability": "regrowth",
+      "zone": "Sector C2",
+      "hits": 6,
+      "sample": 12,
+      "hit_rounds": 5,
+      "sample_rounds": 11,
+      "players": [
+        "johnqt"
+      ],
+      "share": 0.5,
+      "ci_low": 0.254,
+      "ci_high": 0.746,
+      "round_win_rate": 0.667,
+      "avg_time_s": 15.6
+    },
+    {
+      "ability": "aftershock",
+      "zone": "Sector A2",
+      "hits": 70,
+      "sample": 162,
+      "hit_rounds": 70,
+      "sample_rounds": 156,
+      "players": [
+        "N4RRATE"
+      ],
+      "share": 0.432,
+      "ci_low": 0.358,
+      "ci_high": 0.509,
+      "round_win_rate": 0.529,
+      "avg_time_s": 35.0
+    },
+    {
+      "ability": "dimensional-drift",
+      "zone": "Sector C2",
+      "hits": 15,
+      "sample": 35,
+      "hit_rounds": 15,
+      "sample_rounds": 35,
+      "players": [
+        "zekken"
+      ],
+      "share": 0.429,
+      "ci_low": 0.28,
+      "ci_high": 0.591,
+      "round_win_rate": 0.6,
+      "avg_time_s": 16.2
+    }
+  ],
+  "operator_profile": {
+    "sample": 2,
+    "timing_buckets": {
+      "0-20s": 2,
+      "20-40s": 0,
+      "40-70s": 0,
+      "70s+": 0
+    },
+    "early_share": 1.0,
+    "style": "aggressive forward angles",
+    "top_zones": [
+      {
+        "zone": "Sector C2",
+        "count": 2,
+        "share": 1.0
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.0
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 0
+      },
+      "early_share": 1.0,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.0,
+      "player": "zekken",
+      "team": "Sentinels",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector B2",
+        "hits": 114,
+        "sample": 217,
+        "hit_rounds": 114,
+        "share": 0.525,
+        "ci_low": 0.459,
+        "ci_high": 0.591,
+        "confidence": "high",
+        "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "poison-cloud",
+        "zone": "Sector B2",
+        "hits": 107,
+        "sample": 208,
+        "hit_rounds": 106,
+        "share": 0.514,
+        "ci_low": 0.447,
+        "ci_high": 0.581,
+        "confidence": "high",
+        "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "regrowth",
+        "zone": "Sector C2",
+        "hits": 6,
+        "sample": 12,
+        "hit_rounds": 5,
+        "share": 0.5,
+        "ci_low": 0.254,
+        "ci_high": 0.746,
+        "confidence": "low",
+        "action": "Pre-clear Sector C2 with recon/flash around t+16s before committing.",
+        "warning": "Low sample (12 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+16s before committing."
+    ],
+    "warnings": [
+      "regrowth in Sector C2: Low sample (12 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our toxic-screen sits in Sector B2 in 114/217 events (52%, 95% CI 46%-59%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our poison-cloud sits in Sector B2 in 107/208 events (51%, 95% CI 45%-58%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our regrowth sits in Sector C2 in 6/12 events (50%, 95% CI 25%-75%). An opponent who scouted us will pre-clear Sector C2 around t+16s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

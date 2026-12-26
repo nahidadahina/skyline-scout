@@ -1,0 +1,267 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Team Liquid Visa",
+  "map": "Fracture",
+  "side": "",
+  "series_requested": [
+    "2767070",
+    "2776368",
+    "2776370",
+    "2908911",
+    "2908914",
+    "2908915",
+    "2908916",
+    "2955874",
+    "2955895",
+    "2955899"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3283,
+    "rounds": 200,
+    "matches": 10,
+    "utility_events": 3259,
+    "operator_events": 24
+  },
+  "tendencies": [
+    {
+      "ability": "steel-garden",
+      "zone": "Sector B1",
+      "hits": 2,
+      "sample": 3,
+      "hit_rounds": 2,
+      "sample_rounds": 3,
+      "players": [
+        "isaa"
+      ],
+      "share": 0.667,
+      "ci_low": 0.208,
+      "ci_high": 0.939,
+      "round_win_rate": 1.0,
+      "avg_time_s": 51.2
+    },
+    {
+      "ability": "shear",
+      "zone": "Sector A2",
+      "hits": 12,
+      "sample": 22,
+      "hit_rounds": 11,
+      "sample_rounds": 21,
+      "players": [
+        "isaa"
+      ],
+      "share": 0.545,
+      "ci_low": 0.347,
+      "ci_high": 0.731,
+      "round_win_rate": 0.833,
+      "avg_time_s": 0.1
+    },
+    {
+      "ability": "cyber-cage",
+      "zone": "Sector B1",
+      "hits": 139,
+      "sample": 273,
+      "hit_rounds": 79,
+      "sample_rounds": 151,
+      "players": [
+        "isaa"
+      ],
+      "share": 0.509,
+      "ci_low": 0.45,
+      "ci_high": 0.568,
+      "round_win_rate": 0.604,
+      "avg_time_s": 15.1
+    },
+    {
+      "ability": "razorvine",
+      "zone": "Sector B1",
+      "hits": 17,
+      "sample": 37,
+      "hit_rounds": 11,
+      "sample_rounds": 20,
+      "players": [
+        "isaa"
+      ],
+      "share": 0.459,
+      "ci_low": 0.31,
+      "ci_high": 0.616,
+      "round_win_rate": 0.471,
+      "avg_time_s": 15.5
+    },
+    {
+      "ability": "incendiary",
+      "zone": "Sector B1",
+      "hits": 43,
+      "sample": 97,
+      "hit_rounds": 43,
+      "sample_rounds": 96,
+      "players": [
+        "joojina"
+      ],
+      "share": 0.443,
+      "ci_low": 0.348,
+      "ci_high": 0.542,
+      "round_win_rate": 0.605,
+      "avg_time_s": 28.2
+    }
+  ],
+  "operator_profile": {
+    "sample": 24,
+    "timing_buckets": {
+      "0-20s": 5,
+      "20-40s": 8,
+      "40-70s": 8,
+      "70s+": 3
+    },
+    "early_share": 0.208,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector B1",
+        "count": 10,
+        "share": 0.417
+      },
+      {
+        "zone": "Sector B3",
+        "count": 9,
+        "share": 0.375
+      },
+      {
+        "zone": "Sector C2",
+        "count": 2,
+        "share": 0.083
+      },
+      {
+        "zone": "Sector C3",
+        "count": 2,
+        "share": 0.083
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.708
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 22,
+      "timing_buckets": {
+        "0-20s": 5,
+        "20-40s": 6,
+        "40-70s": 8,
+        "70s+": 3
+      },
+      "early_share": 0.227,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 10,
+          "share": 0.455
+        },
+        {
+          "zone": "Sector B3",
+          "count": 7,
+          "share": 0.318
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.091
+        },
+        {
+          "zone": "Sector C3",
+          "count": 2,
+          "share": 0.091
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.682,
+      "player": "jelly",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 2,
+        "40-70s": 0,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B3",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "bstrdd",
+      "team": "Team Liquid Visa",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "shear",
+        "zone": "Sector A2",
+        "hits": 12,
+        "sample": 22,
+        "hit_rounds": 11,
+        "share": 0.545,
+        "ci_low": 0.347,
+        "ci_high": 0.731,
+        "confidence": "medium",
+        "action": "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+        "warning": "Low sample (22 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "cyber-cage",
+        "zone": "Sector B1",
+        "hits": 139,
+        "sample": 273,
+        "hit_rounds": 79,
+        "share": 0.509,
+        "ci_low": 0.45,
+        "ci_high": 0.568,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+15s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "razorvine",
+        "zone": "Sector B1",
+        "hits": 17,
+        "sample": 37,
+        "hit_rounds": 11,
+        "share": 0.459,
+        "ci_low": 0.31,
+        "ci_high": 0.616,
+        "confidence": "medium",
+        "action": "Pre-clear Sector B1 with recon/flash around t+16s before committing.",
+        "warning": "Wide confidence interval: share is imprecise."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+15s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+16s before committing.",
+      "Default with utility first into Sector B1: Operator holds it in 42% of rounds, early peek 21% (patient pixel angles)."
+    ],
+    "warnings": [
+      "shear in Sector A2: Low sample (22 events): treat as a hypothesis, scout more rounds before committing.",
+      "razorvine in Sector B1: Wide confidence interval: share is imprecise."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our shear sits in Sector A2 in 12/22 events (55%, 95% CI 35%-73%). An opponent who scouted us will pre-clear Sector A2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our cyber-cage sits in Sector B1 in 139/273 events (51%, 95% CI 45%-57%). An opponent who scouted us will pre-clear Sector B1 around t+15s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our razorvine sits in Sector B1 in 17/37 events (46%, 95% CI 31%-62%). An opponent who scouted us will pre-clear Sector B1 around t+16s. Practise a second setup and vary timing before this becomes a free read.",
+      "Operator tell: our unknown holds Sector B1 in 42% of Operator rounds, early peek 21% (patient pixel angles). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

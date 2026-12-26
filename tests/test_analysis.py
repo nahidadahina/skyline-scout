@@ -441,5 +441,38 @@ class TestHoldoutValidation(unittest.TestCase):
                       markdown)
 
 
+class ExpandedEvidenceTest(unittest.TestCase):
+    """Committed aggregates stay internally consistent (no raw data)."""
+
+    def test_expanded_summary_totals(self):
+        root = Path(__file__).resolve().parent.parent
+        summary = json.loads((root / "docs/grid-expanded-summary.json")
+                             .read_text(encoding="utf-8"))
+        self.assertEqual(summary["totals"]["slices"],
+                         len(summary["slices"]))
+        self.assertGreaterEqual(summary["totals"]["slices"], 20)
+        validation = json.loads(
+            (root / "docs/grid-validation-expanded.json")
+            .read_text(encoding="utf-8"))
+        verdicts = validation["verdict_totals"]
+        self.assertEqual(sum(verdicts.values()),
+                         validation["tendencies_tested"])
+        # Collapses are kept, not filtered out of the report.
+        self.assertGreater(verdicts["collapsed"], 0)
+
+    def test_callout_map_covers_both_maps_honestly(self):
+        root = Path(__file__).resolve().parent.parent
+        callouts = json.loads((root / "docs/callout-map.json")
+                              .read_text(encoding="utf-8"))
+        by_map = {m["map"]: m for m in callouts["maps"]}
+        self.assertEqual(set(by_map), {"Lotus", "Ascent"})
+        for entry in by_map.values():
+            self.assertEqual(len(entry["sectors"]), 9)
+        # Ascent C3 has no callout anchor and must stay unlabelled.
+        c3 = next(s for s in by_map["Ascent"]["sectors"]
+                  if s["sector"] == "Sector C3")
+        self.assertEqual(c3["label_confidence"], "very_low")
+
+
 if __name__ == "__main__":
     unittest.main()

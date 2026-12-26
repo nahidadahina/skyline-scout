@@ -1,0 +1,431 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "FlyQuest Red",
+  "map": "Haven",
+  "side": "",
+  "series_requested": [
+    "2792964",
+    "2792977",
+    "2833628",
+    "2833665",
+    "2833674",
+    "2888832",
+    "2934512",
+    "2934536",
+    "2934538",
+    "2934566",
+    "2934574",
+    "2972883"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3987,
+    "rounds": 271,
+    "matches": 12,
+    "utility_events": 3909,
+    "operator_events": 78
+  },
+  "tendencies": [
+    {
+      "ability": "cyber-cage",
+      "zone": "Sector A2",
+      "hits": 82,
+      "sample": 134,
+      "hit_rounds": 54,
+      "sample_rounds": 84,
+      "players": [
+        "L4CE",
+        "aluvily"
+      ],
+      "share": 0.612,
+      "ci_low": 0.527,
+      "ci_high": 0.69,
+      "round_win_rate": 0.537,
+      "avg_time_s": 11.2
+    },
+    {
+      "ability": "spycam",
+      "zone": "Sector A2",
+      "hits": 52,
+      "sample": 93,
+      "hit_rounds": 52,
+      "sample_rounds": 89,
+      "players": [
+        "L4CE",
+        "aluvily"
+      ],
+      "share": 0.559,
+      "ci_low": 0.458,
+      "ci_high": 0.656,
+      "round_win_rate": 0.481,
+      "avg_time_s": 3.6
+    },
+    {
+      "ability": "stealth-drone",
+      "zone": "Sector C2",
+      "hits": 7,
+      "sample": 13,
+      "hit_rounds": 7,
+      "sample_rounds": 13,
+      "players": [
+        "L4CE"
+      ],
+      "share": 0.538,
+      "ci_low": 0.291,
+      "ci_high": 0.768,
+      "round_win_rate": 0.286,
+      "avg_time_s": 10.7
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector B2",
+      "hits": 72,
+      "sample": 143,
+      "hit_rounds": 72,
+      "sample_rounds": 143,
+      "players": [
+        "melya"
+      ],
+      "share": 0.503,
+      "ci_low": 0.423,
+      "ci_high": 0.584,
+      "round_win_rate": 0.639,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "rolling-thunder",
+      "zone": "Sector A2",
+      "hits": 6,
+      "sample": 12,
+      "hit_rounds": 6,
+      "sample_rounds": 12,
+      "players": [
+        "evv"
+      ],
+      "share": 0.5,
+      "ci_low": 0.254,
+      "ci_high": 0.746,
+      "round_win_rate": 0.167,
+      "avg_time_s": 35.6
+    }
+  ],
+  "operator_profile": {
+    "sample": 78,
+    "timing_buckets": {
+      "0-20s": 24,
+      "20-40s": 24,
+      "40-70s": 22,
+      "70s+": 8
+    },
+    "early_share": 0.308,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector C2",
+        "count": 23,
+        "share": 0.295
+      },
+      {
+        "zone": "Sector B2",
+        "count": 23,
+        "share": 0.295
+      },
+      {
+        "zone": "Sector A2",
+        "count": 13,
+        "share": 0.167
+      },
+      {
+        "zone": "Sector C1",
+        "count": 10,
+        "share": 0.128
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.667
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 33,
+      "timing_buckets": {
+        "0-20s": 11,
+        "20-40s": 10,
+        "40-70s": 8,
+        "70s+": 4
+      },
+      "early_share": 0.333,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 11,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector B2",
+          "count": 8,
+          "share": 0.242
+        },
+        {
+          "zone": "Sector A2",
+          "count": 6,
+          "share": 0.182
+        },
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.121
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.697,
+      "player": "edith",
+      "team": "FlyQuest Red",
+      "role": "unknown"
+    },
+    {
+      "sample": 15,
+      "timing_buckets": {
+        "0-20s": 6,
+        "20-40s": 5,
+        "40-70s": 4,
+        "70s+": 0
+      },
+      "early_share": 0.4,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 9,
+          "share": 0.6
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.133
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.133
+        },
+        {
+          "zone": "Sector A2",
+          "count": 2,
+          "share": 0.133
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.933,
+      "player": "sonder",
+      "team": "FlyQuest Red",
+      "role": "unknown"
+    },
+    {
+      "sample": 9,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 5,
+        "40-70s": 4,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 5,
+          "share": 0.556
+        },
+        {
+          "zone": "Sector A1",
+          "count": 2,
+          "share": 0.222
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.222
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.778,
+      "player": "kora",
+      "team": "FlyQuest Red",
+      "role": "unknown"
+    },
+    {
+      "sample": 8,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 2,
+        "40-70s": 4,
+        "70s+": 0
+      },
+      "early_share": 0.25,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 4,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.25
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.25
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.5,
+      "player": "theia",
+      "team": "FlyQuest Red",
+      "role": "unknown"
+    },
+    {
+      "sample": 6,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 2,
+        "70s+": 4
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 4,
+          "share": 0.667
+        },
+        {
+          "zone": "Sector B3",
+          "count": 2,
+          "share": 0.333
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.333,
+      "player": "Jazzyk1ns",
+      "team": "FlyQuest Red",
+      "role": "unknown"
+    },
+    {
+      "sample": 5,
+      "timing_buckets": {
+        "0-20s": 5,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 0
+      },
+      "early_share": 1.0,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 4,
+          "share": 0.8
+        },
+        {
+          "zone": "Sector B3",
+          "count": 1,
+          "share": 0.2
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.4,
+      "player": "Bob",
+      "team": "FlyQuest Red",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 2,
+        "40-70s": 0,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.0,
+      "player": "melya",
+      "team": "FlyQuest Red",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "cyber-cage",
+        "zone": "Sector A2",
+        "hits": 82,
+        "sample": 134,
+        "hit_rounds": 54,
+        "share": 0.612,
+        "ci_low": 0.527,
+        "ci_high": 0.69,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+11s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "spycam",
+        "zone": "Sector A2",
+        "hits": 52,
+        "sample": 93,
+        "hit_rounds": 52,
+        "share": 0.559,
+        "ci_low": 0.458,
+        "ci_high": 0.656,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+4s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "stealth-drone",
+        "zone": "Sector C2",
+        "hits": 7,
+        "sample": 13,
+        "hit_rounds": 7,
+        "share": 0.538,
+        "ci_low": 0.291,
+        "ci_high": 0.768,
+        "confidence": "low",
+        "action": "Pre-clear Sector C2 with recon/flash around t+11s before committing.",
+        "warning": "Low sample (13 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+11s before committing.",
+      "Pre-clear Sector A2 with recon/flash around t+4s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+11s before committing.",
+      "Default with utility first into Sector C2: Operator holds it in 30% of rounds, early peek 31% (mixed timing)."
+    ],
+    "warnings": [
+      "stealth-drone in Sector C2: Low sample (13 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our cyber-cage sits in Sector A2 in 82/134 events (61%, 95% CI 53%-69%). An opponent who scouted us will pre-clear Sector A2 around t+11s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our spycam sits in Sector A2 in 52/93 events (56%, 95% CI 46%-66%). An opponent who scouted us will pre-clear Sector A2 around t+4s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our stealth-drone sits in Sector C2 in 7/13 events (54%, 95% CI 29%-77%). An opponent who scouted us will pre-clear Sector C2 around t+11s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector B2 in 72/143 events (50%, 95% CI 42%-58%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our rolling-thunder sits in Sector A2 in 6/12 events (50%, 95% CI 25%-75%). An opponent who scouted us will pre-clear Sector A2 around t+36s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

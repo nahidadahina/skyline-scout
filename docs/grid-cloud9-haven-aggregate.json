@@ -1,0 +1,261 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Cloud9",
+  "map": "Haven",
+  "side": "",
+  "series_requested": [
+    "2775970",
+    "2775977",
+    "2819676",
+    "2819686",
+    "2819690",
+    "2843060",
+    "2843066",
+    "2843069"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 2806,
+    "rounds": 172,
+    "matches": 8,
+    "utility_events": 2784,
+    "operator_events": 22
+  },
+  "tendencies": [
+    {
+      "ability": "steel-garden",
+      "zone": "Sector C2",
+      "hits": 3,
+      "sample": 3,
+      "hit_rounds": 3,
+      "sample_rounds": 3,
+      "players": [
+        "Xeppaa"
+      ],
+      "share": 1.0,
+      "ci_low": 0.438,
+      "ci_high": 1.0,
+      "round_win_rate": 0.333,
+      "avg_time_s": 26.3
+    },
+    {
+      "ability": "neural-theft",
+      "zone": "Sector B2",
+      "hits": 3,
+      "sample": 4,
+      "hit_rounds": 3,
+      "sample_rounds": 4,
+      "players": [
+        "neT"
+      ],
+      "share": 0.75,
+      "ci_low": 0.301,
+      "ci_high": 0.954,
+      "round_win_rate": 0.667,
+      "avg_time_s": 32.0
+    },
+    {
+      "ability": "rolling-thunder",
+      "zone": "Sector B2",
+      "hits": 3,
+      "sample": 4,
+      "hit_rounds": 3,
+      "sample_rounds": 4,
+      "players": [
+        "mitch"
+      ],
+      "share": 0.75,
+      "ci_low": 0.301,
+      "ci_high": 0.954,
+      "round_win_rate": 0.333,
+      "avg_time_s": 22.6
+    },
+    {
+      "ability": "lockdown",
+      "zone": "Sector A2",
+      "hits": 5,
+      "sample": 9,
+      "hit_rounds": 5,
+      "sample_rounds": 9,
+      "players": [
+        "Xeppaa"
+      ],
+      "share": 0.556,
+      "ci_low": 0.267,
+      "ci_high": 0.811,
+      "round_win_rate": 0.4,
+      "avg_time_s": 41.3
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector C3",
+      "hits": 66,
+      "sample": 130,
+      "hit_rounds": 66,
+      "sample_rounds": 130,
+      "players": [
+        "neT"
+      ],
+      "share": 0.508,
+      "ci_low": 0.423,
+      "ci_high": 0.592,
+      "round_win_rate": 0.682,
+      "avg_time_s": 0.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 22,
+    "timing_buckets": {
+      "0-20s": 8,
+      "20-40s": 4,
+      "40-70s": 8,
+      "70s+": 2
+    },
+    "early_share": 0.364,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector B2",
+        "count": 10,
+        "share": 0.455
+      },
+      {
+        "zone": "Sector A1",
+        "count": 4,
+        "share": 0.182
+      },
+      {
+        "zone": "Sector C1",
+        "count": 4,
+        "share": 0.182
+      },
+      {
+        "zone": "Sector C2",
+        "count": 4,
+        "share": 0.182
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.727
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 20,
+      "timing_buckets": {
+        "0-20s": 8,
+        "20-40s": 4,
+        "40-70s": 8,
+        "70s+": 0
+      },
+      "early_share": 0.4,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 10,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector A1",
+          "count": 4,
+          "share": 0.2
+        },
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.2
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.1
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.7,
+      "player": "OXY",
+      "team": "Cloud9",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "mitch",
+      "team": "Cloud9",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector C3",
+        "hits": 66,
+        "sample": 130,
+        "hit_rounds": 66,
+        "share": 0.508,
+        "ci_low": 0.423,
+        "ci_high": 0.592,
+        "confidence": "high",
+        "action": "Pre-clear Sector C3 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "steel-garden",
+        "zone": "Sector C2",
+        "hits": 3,
+        "sample": 3,
+        "hit_rounds": 3,
+        "share": 1.0,
+        "ci_low": 0.438,
+        "ci_high": 1.0,
+        "confidence": "low",
+        "action": "Pre-clear Sector C2 with recon/flash around t+26s before committing.",
+        "warning": "Low sample (3 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "neural-theft",
+        "zone": "Sector B2",
+        "hits": 3,
+        "sample": 4,
+        "hit_rounds": 3,
+        "share": 0.75,
+        "ci_low": 0.301,
+        "ci_high": 0.954,
+        "confidence": "low",
+        "action": "Pre-clear Sector B2 with recon/flash around t+32s before committing.",
+        "warning": "Low sample (4 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector C3 with recon/flash around t+0s before committing.",
+      "Default with utility first into Sector B2: Operator holds it in 46% of rounds, early peek 36% (mixed timing)."
+    ],
+    "warnings": [
+      "steel-garden in Sector C2: Low sample (3 events): treat as a hypothesis, scout more rounds before committing.",
+      "neural-theft in Sector B2: Low sample (4 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our toxic-screen sits in Sector C3 in 66/130 events (51%, 95% CI 42%-59%). An opponent who scouted us will pre-clear Sector C3 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Operator tell: our unknown holds Sector B2 in 46% of Operator rounds, early peek 36% (mixed timing). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

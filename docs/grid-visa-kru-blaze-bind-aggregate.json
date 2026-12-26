@@ -1,0 +1,275 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "VISA KR\u00dc Blaze",
+  "map": "Bind",
+  "side": "",
+  "series_requested": [
+    "2815431",
+    "2815432",
+    "2833557",
+    "2833561",
+    "2864126",
+    "2864139",
+    "2890338",
+    "2890350",
+    "2890348",
+    "2890356"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3147,
+    "rounds": 193,
+    "matches": 10,
+    "utility_events": 3107,
+    "operator_events": 40
+  },
+  "tendencies": [
+    {
+      "ability": "dimensional-drift",
+      "zone": "Sector B1",
+      "hits": 11,
+      "sample": 16,
+      "hit_rounds": 11,
+      "sample_rounds": 16,
+      "players": [
+        "biazik",
+        "dods"
+      ],
+      "share": 0.688,
+      "ci_low": 0.444,
+      "ci_high": 0.858,
+      "round_win_rate": 0.182,
+      "avg_time_s": 14.9
+    },
+    {
+      "ability": "stealth-drone",
+      "zone": "Sector B1",
+      "hits": 9,
+      "sample": 16,
+      "hit_rounds": 9,
+      "sample_rounds": 16,
+      "players": [
+        "biazik"
+      ],
+      "share": 0.562,
+      "ci_low": 0.332,
+      "ci_high": 0.769,
+      "round_win_rate": 0.444,
+      "avg_time_s": 16.8
+    },
+    {
+      "ability": "trailblazer",
+      "zone": "Sector B1",
+      "hits": 44,
+      "sample": 80,
+      "hit_rounds": 44,
+      "sample_rounds": 80,
+      "players": [
+        "Ponix",
+        "micaela"
+      ],
+      "share": 0.55,
+      "ci_low": 0.441,
+      "ci_high": 0.654,
+      "round_win_rate": 0.614,
+      "avg_time_s": 16.6
+    },
+    {
+      "ability": "sonic-sensor",
+      "zone": "Sector B1",
+      "hits": 43,
+      "sample": 81,
+      "hit_rounds": 27,
+      "sample_rounds": 42,
+      "players": [
+        "biazik"
+      ],
+      "share": 0.531,
+      "ci_low": 0.423,
+      "ci_high": 0.636,
+      "round_win_rate": 0.535,
+      "avg_time_s": 8.7
+    },
+    {
+      "ability": "stars",
+      "zone": "Sector C1",
+      "hits": 53,
+      "sample": 102,
+      "hit_rounds": 13,
+      "sample_rounds": 22,
+      "players": [
+        "conir"
+      ],
+      "share": 0.52,
+      "ci_low": 0.424,
+      "ci_high": 0.614,
+      "round_win_rate": 0.679,
+      "avg_time_s": 14.1
+    }
+  ],
+  "operator_profile": {
+    "sample": 40,
+    "timing_buckets": {
+      "0-20s": 16,
+      "20-40s": 4,
+      "40-70s": 10,
+      "70s+": 10
+    },
+    "early_share": 0.4,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector B3",
+        "count": 12,
+        "share": 0.3
+      },
+      {
+        "zone": "Sector C1",
+        "count": 10,
+        "share": 0.25
+      },
+      {
+        "zone": "Sector C3",
+        "count": 8,
+        "share": 0.2
+      },
+      {
+        "zone": "Sector B1",
+        "count": 6,
+        "share": 0.15
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.9
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 36,
+      "timing_buckets": {
+        "0-20s": 16,
+        "20-40s": 2,
+        "40-70s": 8,
+        "70s+": 10
+      },
+      "early_share": 0.444,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector B3",
+          "count": 10,
+          "share": 0.278
+        },
+        {
+          "zone": "Sector C3",
+          "count": 8,
+          "share": 0.222
+        },
+        {
+          "zone": "Sector C1",
+          "count": 8,
+          "share": 0.222
+        },
+        {
+          "zone": "Sector B1",
+          "count": 6,
+          "share": 0.167
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.944,
+      "player": "dods",
+      "team": "VISA KR\u00dc Blaze",
+      "role": "unknown"
+    },
+    {
+      "sample": 4,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 2,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector B3",
+          "count": 2,
+          "share": 0.5
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.5,
+      "player": "biazik",
+      "team": "VISA KR\u00dc Blaze",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "dimensional-drift",
+        "zone": "Sector B1",
+        "hits": 11,
+        "sample": 16,
+        "hit_rounds": 11,
+        "share": 0.688,
+        "ci_low": 0.444,
+        "ci_high": 0.858,
+        "confidence": "low",
+        "action": "Pre-clear Sector B1 with recon/flash around t+15s before committing.",
+        "warning": "Low sample (16 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "stealth-drone",
+        "zone": "Sector B1",
+        "hits": 9,
+        "sample": 16,
+        "hit_rounds": 9,
+        "share": 0.562,
+        "ci_low": 0.332,
+        "ci_high": 0.769,
+        "confidence": "low",
+        "action": "Pre-clear Sector B1 with recon/flash around t+17s before committing.",
+        "warning": "Low sample (16 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "trailblazer",
+        "zone": "Sector B1",
+        "hits": 44,
+        "sample": 80,
+        "hit_rounds": 44,
+        "share": 0.55,
+        "ci_low": 0.441,
+        "ci_high": 0.654,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+17s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector B1 with recon/flash around t+15s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+17s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+17s before committing.",
+      "Default with utility first into Sector B3: Operator holds it in 30% of rounds, early peek 40% (mixed timing)."
+    ],
+    "warnings": [
+      "dimensional-drift in Sector B1: Low sample (16 events): treat as a hypothesis, scout more rounds before committing.",
+      "stealth-drone in Sector B1: Low sample (16 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our dimensional-drift sits in Sector B1 in 11/16 events (69%, 95% CI 44%-86%). An opponent who scouted us will pre-clear Sector B1 around t+15s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our stealth-drone sits in Sector B1 in 9/16 events (56%, 95% CI 33%-77%). An opponent who scouted us will pre-clear Sector B1 around t+17s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our trailblazer sits in Sector B1 in 44/80 events (55%, 95% CI 44%-65%). An opponent who scouted us will pre-clear Sector B1 around t+17s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our sonic-sensor sits in Sector B1 in 43/81 events (53%, 95% CI 42%-64%). An opponent who scouted us will pre-clear Sector B1 around t+9s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our stars sits in Sector C1 in 53/102 events (52%, 95% CI 42%-61%). An opponent who scouted us will pre-clear Sector C1 around t+14s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

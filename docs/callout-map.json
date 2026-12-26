@@ -1,0 +1,2395 @@
+{
+  "generated": "2026-12-26",
+  "purpose": "Calibration of Skyline Scout neutral 3x3 sectors (analysis.py zones_for) against real VALORANT callouts. Geometry is verified; a single callout label per sector is NOT justified (see label_confidence).",
+  "sources": [
+    {
+      "name": "valorant-api.com maps endpoint (public API, fetched 2026-12-26)",
+      "url": "https://valorant-api.com/v1/maps",
+      "fields_used": "displayName, uuid, mapUrl, xMultiplier, yMultiplier, xScalarToAdd, yScalarToAdd, callouts[].regionName/superRegionName/location{x,y,z}"
+    },
+    {
+      "name": "GRID starter data (local clone, hackathon licence): map bounds + aggregate anchor distances only; no raw data reproduced",
+      "url": "https://github.com/cloud9esports/stl-hackathon-2026-grid-starter"
+    }
+  ],
+  "coordinate_transform": {
+    "grid_normalised_to_game": "gx = bounds.min.x + nx/100*(bounds.max.x-bounds.min.x); gy = bounds.min.y + ny/100*(bounds.max.y-bounds.min.y)  (inverse of tools/grid_adapter.py normalise())",
+    "game_to_minimap": "u = gy*xMultiplier + xScalarToAdd; v = gx*yMultiplier + yScalarToAdd  (AXES ARE SWAPPED: game y drives horizontal u, game x drives vertical v; yMultiplier is negative so larger gx is higher on the minimap)",
+    "distance_units": "distance = Euclidean distance in game units (VALORANT world units, ~cm) from the sector centre to the callout anchor point; distance_minimap_pct_points = distance*|xMultiplier|*100",
+    "sector_orientation": "Sector columns A->C = increasing game x = bottom->top on the minimap. Sector rows 1->3 = increasing game y = left->right on the minimap. The 3x3 grid is transposed relative to the minimap image."
+  },
+  "validation": {
+    "method": "Aggregate distances only; no raw GRID positions are reproduced. 8 local series scanned (2748757, 2775973, 2843060, 2819681, 2775988, 2775994, 2819682, 2843071); Lotus rounds observed 125, Ascent rounds observed 110 (spawn anchor n = rounds x 5 players per side).",
+    "bounds_consistency": "Exactly one distinct bounds value per map across all scanned series.",
+    "anchors": [
+      {
+        "map": "Lotus",
+        "anchor": "player-completed-plantBomb -> nearest Site callout",
+        "n": 98,
+        "median_game_units": 792,
+        "max_game_units": 1413,
+        "within_1500": "98/98"
+      },
+      {
+        "map": "Ascent",
+        "anchor": "player-completed-plantBomb -> nearest Site callout",
+        "n": 68,
+        "median_game_units": 952,
+        "max_game_units": 1683,
+        "within_1500": "60/68 (88%); 68/68 within 2000"
+      },
+      {
+        "map": "Lotus",
+        "anchor": "player-completed-defuseBomb -> nearest Site callout",
+        "n": 35,
+        "median_game_units": 971,
+        "max_game_units": 1517
+      },
+      {
+        "map": "Ascent",
+        "anchor": "player-completed-defuseBomb -> nearest Site callout",
+        "n": 23,
+        "median_game_units": 1001,
+        "max_game_units": 1627
+      },
+      {
+        "map": "Lotus",
+        "anchor": "game-started-round player positions -> own-side Spawn callout (attacker)",
+        "n": 625,
+        "median_game_units": 784,
+        "max_game_units": 1030
+      },
+      {
+        "map": "Lotus",
+        "anchor": "game-started-round player positions -> own-side Spawn callout (defender)",
+        "n": 625,
+        "median_game_units": 1076,
+        "max_game_units": 1322
+      },
+      {
+        "map": "Ascent",
+        "anchor": "game-started-round player positions -> own-side Spawn callout (attacker)",
+        "n": 550,
+        "median_game_units": 1040,
+        "max_game_units": 1445
+      },
+      {
+        "map": "Ascent",
+        "anchor": "game-started-round player positions -> own-side Spawn callout (defender)",
+        "n": 550,
+        "median_game_units": 781,
+        "max_game_units": 1243
+      },
+      {
+        "map": "Lotus",
+        "anchor": "toxic-screen cast position, attacker -> nearest callout (A Lobby in 71/71)",
+        "n": 71,
+        "median_game_units": 678,
+        "max_game_units": 758
+      },
+      {
+        "map": "Lotus",
+        "anchor": "toxic-screen cast position, defender -> nearest callout (B Main in 71/71); NOT defender spawn (median 4577 to Defender Side Spawn)",
+        "n": 71,
+        "median_game_units": 1066,
+        "max_game_units": 1129
+      }
+    ],
+    "counterfactual_median_distance_to_nearest_site_plant": {
+      "Lotus": {
+        "identity": 792,
+        "mirror_x_in_bounds": 1961,
+        "mirror_y_in_bounds": 1359,
+        "mirror_both": 2705,
+        "swap_xy": 8252
+      },
+      "Ascent": {
+        "identity": 952,
+        "mirror_x_in_bounds": 888,
+        "mirror_y_in_bounds": 5500,
+        "mirror_both": 5422,
+        "swap_xy": 13754
+      },
+      "note": "Ascent plant positions alone cannot rule out an x-mirror (A/B sites are near-symmetric in game x); the spawn anchor does (identity medians 1040/781 vs mirror-x 2762/1416). Lotus attacker spawn alone cannot rule out a y-mirror (784 vs 942, spawn sits near the y-centre of bounds); defender spawn (1076 vs 2684) and plant (792 vs 1359) do. Combined anchors rule out every flip/swap on both maps."
+    }
+  },
+  "maps": [
+    {
+      "map": "Lotus",
+      "valorant_api": {
+        "uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9",
+        "mapUrl": "/Game/Maps/Jam/Jam",
+        "xMultiplier": 7.2e-05,
+        "yMultiplier": -7.2e-05,
+        "xScalarToAdd": 0.454789,
+        "yScalarToAdd": 0.917752,
+        "callout_count": 28
+      },
+      "grid_bounds_game_units": {
+        "min": {
+          "x": 300.0,
+          "y": -5500.0
+        },
+        "max": {
+          "x": 11000.0,
+          "y": 6550.0
+        }
+      },
+      "sectors": [
+        {
+          "sector": "Sector A1",
+          "normalized_bounds": {
+            "x": [
+              0.0,
+              33.33
+            ],
+            "y": [
+              0.0,
+              33.33
+            ]
+          },
+          "center_normalized": {
+            "x": 16.67,
+            "y": 16.67
+          },
+          "center_game": {
+            "x": 2083,
+            "y": -3492
+          },
+          "center_minimap": {
+            "u": 0.203,
+            "v": 0.768
+          },
+          "callouts": [
+            {
+              "name": "Lobby",
+              "superRegion": "C",
+              "distance": 2032,
+              "distance_minimap_pct_points": 14.6
+            },
+            {
+              "name": "Mound",
+              "superRegion": "C",
+              "distance": 2615,
+              "distance_minimap_pct_points": 18.8
+            },
+            {
+              "name": "Door",
+              "superRegion": "C",
+              "distance": 3241,
+              "distance_minimap_pct_points": 23.3
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Lobby",
+              "superRegion": "C",
+              "distance": 2032,
+              "distance_minimap_pct_points": 14.6
+            },
+            {
+              "name": "Mound",
+              "superRegion": "C",
+              "distance": 2615,
+              "distance_minimap_pct_points": 18.8
+            }
+          ],
+          "super_region_counts_inside": {
+            "C": 2
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "C",
+                "distance": 4076,
+                "distance_minimap_pct_points": 29.3
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Bend",
+                "superRegion": "C",
+                "distance": 1804,
+                "distance_minimap_pct_points": 13.0
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "C",
+                "distance": 1108,
+                "distance_minimap_pct_points": 8.0
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Mound",
+                "superRegion": "C",
+                "distance": 93,
+                "distance_minimap_pct_points": 0.7
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "C area (Lobby, Mound)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector B1",
+          "normalized_bounds": {
+            "x": [
+              33.33,
+              66.67
+            ],
+            "y": [
+              0.0,
+              33.33
+            ]
+          },
+          "center_normalized": {
+            "x": 50.0,
+            "y": 16.67
+          },
+          "center_game": {
+            "x": 5650,
+            "y": -3492
+          },
+          "center_minimap": {
+            "u": 0.203,
+            "v": 0.511
+          },
+          "callouts": [
+            {
+              "name": "Main",
+              "superRegion": "C",
+              "distance": 482,
+              "distance_minimap_pct_points": 3.5
+            },
+            {
+              "name": "Site",
+              "superRegion": "C",
+              "distance": 1286,
+              "distance_minimap_pct_points": 9.3
+            },
+            {
+              "name": "Bend",
+              "superRegion": "C",
+              "distance": 1790,
+              "distance_minimap_pct_points": 12.9
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Main",
+              "superRegion": "C",
+              "distance": 482,
+              "distance_minimap_pct_points": 3.5
+            },
+            {
+              "name": "Site",
+              "superRegion": "C",
+              "distance": 1286,
+              "distance_minimap_pct_points": 9.3
+            },
+            {
+              "name": "Bend",
+              "superRegion": "C",
+              "distance": 1790,
+              "distance_minimap_pct_points": 12.9
+            },
+            {
+              "name": "Waterfall",
+              "superRegion": "C",
+              "distance": 1840,
+              "distance_minimap_pct_points": 13.2
+            },
+            {
+              "name": "Door",
+              "superRegion": "C",
+              "distance": 1927,
+              "distance_minimap_pct_points": 13.9
+            }
+          ],
+          "super_region_counts_inside": {
+            "C": 5
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Bend",
+                "superRegion": "C",
+                "distance": 1804,
+                "distance_minimap_pct_points": 13.0
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Hall",
+                "superRegion": "C",
+                "distance": 1320,
+                "distance_minimap_pct_points": 9.5
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Mound",
+                "superRegion": "C",
+                "distance": 93,
+                "distance_minimap_pct_points": 0.7
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Link",
+                "superRegion": "C",
+                "distance": 127,
+                "distance_minimap_pct_points": 0.9
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "C area (Main, Site, Bend, Waterfall, Door)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector C1",
+          "normalized_bounds": {
+            "x": [
+              66.67,
+              100.0
+            ],
+            "y": [
+              0.0,
+              33.33
+            ]
+          },
+          "center_normalized": {
+            "x": 83.33,
+            "y": 16.67
+          },
+          "center_game": {
+            "x": 9217,
+            "y": -3492
+          },
+          "center_minimap": {
+            "u": 0.203,
+            "v": 0.254
+          },
+          "callouts": [
+            {
+              "name": "Hall",
+              "superRegion": "C",
+              "distance": 1526,
+              "distance_minimap_pct_points": 11.0
+            },
+            {
+              "name": "Gravel",
+              "superRegion": "C",
+              "distance": 1762,
+              "distance_minimap_pct_points": 12.7
+            },
+            {
+              "name": "Site",
+              "superRegion": "C",
+              "distance": 2655,
+              "distance_minimap_pct_points": 19.1
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Hall",
+              "superRegion": "C",
+              "distance": 1526,
+              "distance_minimap_pct_points": 11.0
+            },
+            {
+              "name": "Gravel",
+              "superRegion": "C",
+              "distance": 1762,
+              "distance_minimap_pct_points": 12.7
+            }
+          ],
+          "super_region_counts_inside": {
+            "C": 2
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Hall",
+                "superRegion": "C",
+                "distance": 1320,
+                "distance_minimap_pct_points": 9.5
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Hall",
+                "superRegion": "C",
+                "distance": 3335,
+                "distance_minimap_pct_points": 24.0
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Link",
+                "superRegion": "C",
+                "distance": 127,
+                "distance_minimap_pct_points": 0.9
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Gravel",
+                "superRegion": "C",
+                "distance": 2081,
+                "distance_minimap_pct_points": 15.0
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "C area (Hall, Gravel)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector A2",
+          "normalized_bounds": {
+            "x": [
+              0.0,
+              33.33
+            ],
+            "y": [
+              33.33,
+              66.67
+            ]
+          },
+          "center_normalized": {
+            "x": 16.67,
+            "y": 50.0
+          },
+          "center_game": {
+            "x": 2083,
+            "y": 525
+          },
+          "center_minimap": {
+            "u": 0.493,
+            "v": 0.768
+          },
+          "callouts": [
+            {
+              "name": "Spawn",
+              "superRegion": "Attacker Side",
+              "distance": 727,
+              "distance_minimap_pct_points": 5.2
+            },
+            {
+              "name": "Pillars",
+              "superRegion": "B",
+              "distance": 1489,
+              "distance_minimap_pct_points": 10.7
+            },
+            {
+              "name": "Lobby",
+              "superRegion": "C",
+              "distance": 2209,
+              "distance_minimap_pct_points": 15.9
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Spawn",
+              "superRegion": "Attacker Side",
+              "distance": 727,
+              "distance_minimap_pct_points": 5.2
+            },
+            {
+              "name": "Pillars",
+              "superRegion": "B",
+              "distance": 1489,
+              "distance_minimap_pct_points": 10.7
+            }
+          ],
+          "super_region_counts_inside": {
+            "B": 1,
+            "Attacker Side": 1
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "C",
+                "distance": 1108,
+                "distance_minimap_pct_points": 8.0
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Mound",
+                "superRegion": "C",
+                "distance": 93,
+                "distance_minimap_pct_points": 0.7
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Attacker Side",
+                "distance": 2073,
+                "distance_minimap_pct_points": 14.9
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Root",
+                "superRegion": "A",
+                "distance": 930,
+                "distance_minimap_pct_points": 6.7
+              }
+            }
+          ],
+          "label_confidence": "low",
+          "suggested_label": null,
+          "note": "Sector spans multiple super-regions (or centre disagrees); a single callout/super-region label would misrepresent part of it."
+        },
+        {
+          "sector": "Sector B2",
+          "normalized_bounds": {
+            "x": [
+              33.33,
+              66.67
+            ],
+            "y": [
+              33.33,
+              66.67
+            ]
+          },
+          "center_normalized": {
+            "x": 50.0,
+            "y": 50.0
+          },
+          "center_game": {
+            "x": 5650,
+            "y": 525
+          },
+          "center_minimap": {
+            "u": 0.493,
+            "v": 0.511
+          },
+          "callouts": [
+            {
+              "name": "Site",
+              "superRegion": "B",
+              "distance": 732,
+              "distance_minimap_pct_points": 5.3
+            },
+            {
+              "name": "Main",
+              "superRegion": "B",
+              "distance": 962,
+              "distance_minimap_pct_points": 6.9
+            },
+            {
+              "name": "Link",
+              "superRegion": "A",
+              "distance": 1604,
+              "distance_minimap_pct_points": 11.5
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Site",
+              "superRegion": "B",
+              "distance": 732,
+              "distance_minimap_pct_points": 5.3
+            },
+            {
+              "name": "Main",
+              "superRegion": "B",
+              "distance": 962,
+              "distance_minimap_pct_points": 6.9
+            },
+            {
+              "name": "Link",
+              "superRegion": "A",
+              "distance": 1604,
+              "distance_minimap_pct_points": 11.5
+            }
+          ],
+          "super_region_counts_inside": {
+            "B": 2,
+            "A": 1
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Mound",
+                "superRegion": "C",
+                "distance": 93,
+                "distance_minimap_pct_points": 0.7
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Link",
+                "superRegion": "C",
+                "distance": 127,
+                "distance_minimap_pct_points": 0.9
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Root",
+                "superRegion": "A",
+                "distance": 930,
+                "distance_minimap_pct_points": 6.7
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Upper",
+                "superRegion": "B",
+                "distance": 1046,
+                "distance_minimap_pct_points": 7.5
+              }
+            }
+          ],
+          "label_confidence": "low",
+          "suggested_label": null,
+          "note": "Sector spans multiple super-regions (or centre disagrees); a single callout/super-region label would misrepresent part of it."
+        },
+        {
+          "sector": "Sector C2",
+          "normalized_bounds": {
+            "x": [
+              66.67,
+              100.0
+            ],
+            "y": [
+              33.33,
+              66.67
+            ]
+          },
+          "center_normalized": {
+            "x": 83.33,
+            "y": 50.0
+          },
+          "center_game": {
+            "x": 9217,
+            "y": 525
+          },
+          "center_minimap": {
+            "u": 0.493,
+            "v": 0.254
+          },
+          "callouts": [
+            {
+              "name": "Spawn",
+              "superRegion": "Defender Side",
+              "distance": 1264,
+              "distance_minimap_pct_points": 9.1
+            },
+            {
+              "name": "Upper",
+              "superRegion": "B",
+              "distance": 1827,
+              "distance_minimap_pct_points": 13.2
+            },
+            {
+              "name": "Gravel",
+              "superRegion": "C",
+              "distance": 2294,
+              "distance_minimap_pct_points": 16.5
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Spawn",
+              "superRegion": "Defender Side",
+              "distance": 1264,
+              "distance_minimap_pct_points": 9.1
+            },
+            {
+              "name": "Upper",
+              "superRegion": "B",
+              "distance": 1827,
+              "distance_minimap_pct_points": 13.2
+            },
+            {
+              "name": "Link",
+              "superRegion": "C",
+              "distance": 2560,
+              "distance_minimap_pct_points": 18.4
+            }
+          ],
+          "super_region_counts_inside": {
+            "B": 1,
+            "C": 1,
+            "Defender Side": 1
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Link",
+                "superRegion": "C",
+                "distance": 127,
+                "distance_minimap_pct_points": 0.9
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Gravel",
+                "superRegion": "C",
+                "distance": 2081,
+                "distance_minimap_pct_points": 15.0
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Upper",
+                "superRegion": "B",
+                "distance": 1046,
+                "distance_minimap_pct_points": 7.5
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Defender Side",
+                "distance": 1556,
+                "distance_minimap_pct_points": 11.2
+              }
+            }
+          ],
+          "label_confidence": "low",
+          "suggested_label": null,
+          "note": "Sector spans multiple super-regions (or centre disagrees); a single callout/super-region label would misrepresent part of it."
+        },
+        {
+          "sector": "Sector A3",
+          "normalized_bounds": {
+            "x": [
+              0.0,
+              33.33
+            ],
+            "y": [
+              66.67,
+              100.0
+            ]
+          },
+          "center_normalized": {
+            "x": 16.67,
+            "y": 83.33
+          },
+          "center_game": {
+            "x": 2083,
+            "y": 4542
+          },
+          "center_minimap": {
+            "u": 0.782,
+            "v": 0.768
+          },
+          "callouts": [
+            {
+              "name": "Lobby",
+              "superRegion": "A",
+              "distance": 1723,
+              "distance_minimap_pct_points": 12.4
+            },
+            {
+              "name": "Rubble",
+              "superRegion": "A",
+              "distance": 2348,
+              "distance_minimap_pct_points": 16.9
+            },
+            {
+              "name": "Root",
+              "superRegion": "A",
+              "distance": 2632,
+              "distance_minimap_pct_points": 19.0
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Lobby",
+              "superRegion": "A",
+              "distance": 1723,
+              "distance_minimap_pct_points": 12.4
+            }
+          ],
+          "super_region_counts_inside": {
+            "A": 1
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Attacker Side",
+                "distance": 2073,
+                "distance_minimap_pct_points": 14.9
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Root",
+                "superRegion": "A",
+                "distance": 930,
+                "distance_minimap_pct_points": 6.7
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "A",
+                "distance": 4338,
+                "distance_minimap_pct_points": 31.2
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Rubble",
+                "superRegion": "A",
+                "distance": 1717,
+                "distance_minimap_pct_points": 12.4
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "A area (Lobby)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector B3",
+          "normalized_bounds": {
+            "x": [
+              33.33,
+              66.67
+            ],
+            "y": [
+              66.67,
+              100.0
+            ]
+          },
+          "center_normalized": {
+            "x": 50.0,
+            "y": 83.33
+          },
+          "center_game": {
+            "x": 5650,
+            "y": 4542
+          },
+          "center_minimap": {
+            "u": 0.782,
+            "v": 0.511
+          },
+          "callouts": [
+            {
+              "name": "Main",
+              "superRegion": "A",
+              "distance": 526,
+              "distance_minimap_pct_points": 3.8
+            },
+            {
+              "name": "Door",
+              "superRegion": "A",
+              "distance": 664,
+              "distance_minimap_pct_points": 4.8
+            },
+            {
+              "name": "Tree",
+              "superRegion": "A",
+              "distance": 1132,
+              "distance_minimap_pct_points": 8.1
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Main",
+              "superRegion": "A",
+              "distance": 526,
+              "distance_minimap_pct_points": 3.8
+            },
+            {
+              "name": "Door",
+              "superRegion": "A",
+              "distance": 664,
+              "distance_minimap_pct_points": 4.8
+            },
+            {
+              "name": "Tree",
+              "superRegion": "A",
+              "distance": 1132,
+              "distance_minimap_pct_points": 8.1
+            },
+            {
+              "name": "Rubble",
+              "superRegion": "A",
+              "distance": 1304,
+              "distance_minimap_pct_points": 9.4
+            },
+            {
+              "name": "Root",
+              "superRegion": "A",
+              "distance": 1765,
+              "distance_minimap_pct_points": 12.7
+            }
+          ],
+          "super_region_counts_inside": {
+            "A": 5
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Root",
+                "superRegion": "A",
+                "distance": 930,
+                "distance_minimap_pct_points": 6.7
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Upper",
+                "superRegion": "B",
+                "distance": 1046,
+                "distance_minimap_pct_points": 7.5
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Rubble",
+                "superRegion": "A",
+                "distance": 1717,
+                "distance_minimap_pct_points": 12.4
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Site",
+                "superRegion": "A",
+                "distance": 1038,
+                "distance_minimap_pct_points": 7.5
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "A area (Main, Door, Tree, Rubble, Root)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector C3",
+          "normalized_bounds": {
+            "x": [
+              66.67,
+              100.0
+            ],
+            "y": [
+              66.67,
+              100.0
+            ]
+          },
+          "center_normalized": {
+            "x": 83.33,
+            "y": 83.33
+          },
+          "center_game": {
+            "x": 9217,
+            "y": 4542
+          },
+          "center_minimap": {
+            "u": 0.782,
+            "v": 0.254
+          },
+          "callouts": [
+            {
+              "name": "Top",
+              "superRegion": "A",
+              "distance": 506,
+              "distance_minimap_pct_points": 3.6
+            },
+            {
+              "name": "Stairs",
+              "superRegion": "A",
+              "distance": 1176,
+              "distance_minimap_pct_points": 8.5
+            },
+            {
+              "name": "Drop",
+              "superRegion": "A",
+              "distance": 1580,
+              "distance_minimap_pct_points": 11.4
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Top",
+              "superRegion": "A",
+              "distance": 506,
+              "distance_minimap_pct_points": 3.6
+            },
+            {
+              "name": "Stairs",
+              "superRegion": "A",
+              "distance": 1176,
+              "distance_minimap_pct_points": 8.5
+            },
+            {
+              "name": "Drop",
+              "superRegion": "A",
+              "distance": 1580,
+              "distance_minimap_pct_points": 11.4
+            },
+            {
+              "name": "Hut",
+              "superRegion": "A",
+              "distance": 1649,
+              "distance_minimap_pct_points": 11.9
+            },
+            {
+              "name": "Site",
+              "superRegion": "A",
+              "distance": 1796,
+              "distance_minimap_pct_points": 12.9
+            }
+          ],
+          "super_region_counts_inside": {
+            "A": 5
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Upper",
+                "superRegion": "B",
+                "distance": 1046,
+                "distance_minimap_pct_points": 7.5
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Defender Side",
+                "distance": 1556,
+                "distance_minimap_pct_points": 11.2
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Site",
+                "superRegion": "A",
+                "distance": 1038,
+                "distance_minimap_pct_points": 7.5
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Drop",
+                "superRegion": "A",
+                "distance": 1552,
+                "distance_minimap_pct_points": 11.2
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "A area (Top, Stairs, Drop, Hut, Site)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        }
+      ]
+    },
+    {
+      "map": "Ascent",
+      "valorant_api": {
+        "uuid": "7eaecc1b-4337-bbf6-6ab9-04b8f06b3319",
+        "mapUrl": "/Game/Maps/Ascent/Ascent",
+        "xMultiplier": 7e-05,
+        "yMultiplier": -7e-05,
+        "xScalarToAdd": 0.813895,
+        "yScalarToAdd": 0.573242,
+        "callout_count": 22
+      },
+      "grid_bounds_game_units": {
+        "min": {
+          "x": -4850.0,
+          "y": -11100.0
+        },
+        "max": {
+          "x": 7550.0,
+          "y": 2200.0
+        }
+      },
+      "sectors": [
+        {
+          "sector": "Sector A1",
+          "normalized_bounds": {
+            "x": [
+              0.0,
+              33.33
+            ],
+            "y": [
+              0.0,
+              33.33
+            ]
+          },
+          "center_normalized": {
+            "x": 16.67,
+            "y": 16.67
+          },
+          "center_game": {
+            "x": -2783,
+            "y": -8883
+          },
+          "center_minimap": {
+            "u": 0.192,
+            "v": 0.768
+          },
+          "callouts": [
+            {
+              "name": "Site",
+              "superRegion": "B",
+              "distance": 1405,
+              "distance_minimap_pct_points": 9.8
+            },
+            {
+              "name": "Boat House",
+              "superRegion": "B",
+              "distance": 2037,
+              "distance_minimap_pct_points": 14.3
+            },
+            {
+              "name": "Main",
+              "superRegion": "B",
+              "distance": 3146,
+              "distance_minimap_pct_points": 22.0
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Site",
+              "superRegion": "B",
+              "distance": 1405,
+              "distance_minimap_pct_points": 9.8
+            },
+            {
+              "name": "Boat House",
+              "superRegion": "B",
+              "distance": 2037,
+              "distance_minimap_pct_points": 14.3
+            }
+          ],
+          "super_region_counts_inside": {
+            "B": 2
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Boat House",
+                "superRegion": "B",
+                "distance": 3357,
+                "distance_minimap_pct_points": 23.5
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Defender Side",
+                "distance": 3032,
+                "distance_minimap_pct_points": 21.2
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Boat House",
+                "superRegion": "B",
+                "distance": 1156,
+                "distance_minimap_pct_points": 8.1
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Main",
+                "superRegion": "B",
+                "distance": 1512,
+                "distance_minimap_pct_points": 10.6
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "B area (Site, Boat House)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector B1",
+          "normalized_bounds": {
+            "x": [
+              33.33,
+              66.67
+            ],
+            "y": [
+              0.0,
+              33.33
+            ]
+          },
+          "center_normalized": {
+            "x": 50.0,
+            "y": 16.67
+          },
+          "center_game": {
+            "x": 1350,
+            "y": -8883
+          },
+          "center_minimap": {
+            "u": 0.192,
+            "v": 0.479
+          },
+          "callouts": [
+            {
+              "name": "Spawn",
+              "superRegion": "Defender Side",
+              "distance": 1076,
+              "distance_minimap_pct_points": 7.5
+            },
+            {
+              "name": "Market",
+              "superRegion": "Mid",
+              "distance": 1542,
+              "distance_minimap_pct_points": 10.8
+            },
+            {
+              "name": "Pizza",
+              "superRegion": "Mid",
+              "distance": 1683,
+              "distance_minimap_pct_points": 11.8
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Spawn",
+              "superRegion": "Defender Side",
+              "distance": 1076,
+              "distance_minimap_pct_points": 7.5
+            },
+            {
+              "name": "Market",
+              "superRegion": "Mid",
+              "distance": 1542,
+              "distance_minimap_pct_points": 10.8
+            },
+            {
+              "name": "Pizza",
+              "superRegion": "Mid",
+              "distance": 1683,
+              "distance_minimap_pct_points": 11.8
+            }
+          ],
+          "super_region_counts_inside": {
+            "Defender Side": 1,
+            "Mid": 2
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Defender Side",
+                "distance": 3032,
+                "distance_minimap_pct_points": 21.2
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Defender Side",
+                "distance": 1964,
+                "distance_minimap_pct_points": 13.7
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Main",
+                "superRegion": "B",
+                "distance": 1512,
+                "distance_minimap_pct_points": 10.6
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Tree",
+                "superRegion": "A",
+                "distance": 921,
+                "distance_minimap_pct_points": 6.4
+              }
+            }
+          ],
+          "label_confidence": "low",
+          "suggested_label": null,
+          "note": "Sector spans multiple super-regions (or centre disagrees); a single callout/super-region label would misrepresent part of it."
+        },
+        {
+          "sector": "Sector C1",
+          "normalized_bounds": {
+            "x": [
+              66.67,
+              100.0
+            ],
+            "y": [
+              0.0,
+              33.33
+            ]
+          },
+          "center_normalized": {
+            "x": 83.33,
+            "y": 16.67
+          },
+          "center_game": {
+            "x": 5483,
+            "y": -8883
+          },
+          "center_minimap": {
+            "u": 0.192,
+            "v": 0.189
+          },
+          "callouts": [
+            {
+              "name": "Rafters",
+              "superRegion": "A",
+              "distance": 933,
+              "distance_minimap_pct_points": 6.5
+            },
+            {
+              "name": "Window",
+              "superRegion": "A",
+              "distance": 1621,
+              "distance_minimap_pct_points": 11.3
+            },
+            {
+              "name": "Garden",
+              "superRegion": "A",
+              "distance": 2167,
+              "distance_minimap_pct_points": 15.2
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Rafters",
+              "superRegion": "A",
+              "distance": 933,
+              "distance_minimap_pct_points": 6.5
+            },
+            {
+              "name": "Window",
+              "superRegion": "A",
+              "distance": 1621,
+              "distance_minimap_pct_points": 11.3
+            },
+            {
+              "name": "Garden",
+              "superRegion": "A",
+              "distance": 2167,
+              "distance_minimap_pct_points": 15.2
+            }
+          ],
+          "super_region_counts_inside": {
+            "A": 3
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Defender Side",
+                "distance": 1964,
+                "distance_minimap_pct_points": 13.7
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 0.0
+              },
+              "nearest": {
+                "name": "Rafters",
+                "superRegion": "A",
+                "distance": 3220,
+                "distance_minimap_pct_points": 22.5
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Tree",
+                "superRegion": "A",
+                "distance": 921,
+                "distance_minimap_pct_points": 6.4
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Site",
+                "superRegion": "A",
+                "distance": 1397,
+                "distance_minimap_pct_points": 9.8
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "A area (Rafters, Window, Garden)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector A2",
+          "normalized_bounds": {
+            "x": [
+              0.0,
+              33.33
+            ],
+            "y": [
+              33.33,
+              66.67
+            ]
+          },
+          "center_normalized": {
+            "x": 16.67,
+            "y": 50.0
+          },
+          "center_game": {
+            "x": -2783,
+            "y": -4450
+          },
+          "center_minimap": {
+            "u": 0.502,
+            "v": 0.768
+          },
+          "callouts": [
+            {
+              "name": "Main",
+              "superRegion": "B",
+              "distance": 1604,
+              "distance_minimap_pct_points": 11.2
+            },
+            {
+              "name": "Link",
+              "superRegion": "Mid",
+              "distance": 2158,
+              "distance_minimap_pct_points": 15.1
+            },
+            {
+              "name": "Site",
+              "superRegion": "B",
+              "distance": 3129,
+              "distance_minimap_pct_points": 21.9
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Main",
+              "superRegion": "B",
+              "distance": 1604,
+              "distance_minimap_pct_points": 11.2
+            }
+          ],
+          "super_region_counts_inside": {
+            "B": 1
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Boat House",
+                "superRegion": "B",
+                "distance": 1156,
+                "distance_minimap_pct_points": 8.1
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Main",
+                "superRegion": "B",
+                "distance": 1512,
+                "distance_minimap_pct_points": 10.6
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "B",
+                "distance": 3464,
+                "distance_minimap_pct_points": 24.2
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "B",
+                "distance": 1145,
+                "distance_minimap_pct_points": 8.0
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "B area (Main)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector B2",
+          "normalized_bounds": {
+            "x": [
+              33.33,
+              66.67
+            ],
+            "y": [
+              33.33,
+              66.67
+            ]
+          },
+          "center_normalized": {
+            "x": 50.0,
+            "y": 50.0
+          },
+          "center_game": {
+            "x": 1350,
+            "y": -4450
+          },
+          "center_minimap": {
+            "u": 0.502,
+            "v": 0.479
+          },
+          "callouts": [
+            {
+              "name": "Courtyard",
+              "superRegion": "Mid",
+              "distance": 187,
+              "distance_minimap_pct_points": 1.3
+            },
+            {
+              "name": "Catwalk",
+              "superRegion": "Mid",
+              "distance": 1018,
+              "distance_minimap_pct_points": 7.1
+            },
+            {
+              "name": "Bottom",
+              "superRegion": "Mid",
+              "distance": 1519,
+              "distance_minimap_pct_points": 10.6
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Courtyard",
+              "superRegion": "Mid",
+              "distance": 187,
+              "distance_minimap_pct_points": 1.3
+            },
+            {
+              "name": "Catwalk",
+              "superRegion": "Mid",
+              "distance": 1018,
+              "distance_minimap_pct_points": 7.1
+            },
+            {
+              "name": "Bottom",
+              "superRegion": "Mid",
+              "distance": 1519,
+              "distance_minimap_pct_points": 10.6
+            },
+            {
+              "name": "Link",
+              "superRegion": "Mid",
+              "distance": 1989,
+              "distance_minimap_pct_points": 13.9
+            },
+            {
+              "name": "Cubby",
+              "superRegion": "Mid",
+              "distance": 2148,
+              "distance_minimap_pct_points": 15.0
+            }
+          ],
+          "super_region_counts_inside": {
+            "Mid": 5
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Main",
+                "superRegion": "B",
+                "distance": 1512,
+                "distance_minimap_pct_points": 10.6
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Tree",
+                "superRegion": "A",
+                "distance": 921,
+                "distance_minimap_pct_points": 6.4
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "B",
+                "distance": 1145,
+                "distance_minimap_pct_points": 8.0
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Top",
+                "superRegion": "Mid",
+                "distance": 671,
+                "distance_minimap_pct_points": 4.7
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "Mid area (Courtyard, Catwalk, Bottom, Link, Cubby)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector C2",
+          "normalized_bounds": {
+            "x": [
+              66.67,
+              100.0
+            ],
+            "y": [
+              33.33,
+              66.67
+            ]
+          },
+          "center_normalized": {
+            "x": 83.33,
+            "y": 50.0
+          },
+          "center_game": {
+            "x": 5483,
+            "y": -4450
+          },
+          "center_minimap": {
+            "u": 0.502,
+            "v": 0.189
+          },
+          "callouts": [
+            {
+              "name": "Main",
+              "superRegion": "A",
+              "distance": 306,
+              "distance_minimap_pct_points": 2.1
+            },
+            {
+              "name": "Lobby",
+              "superRegion": "A",
+              "distance": 1747,
+              "distance_minimap_pct_points": 12.2
+            },
+            {
+              "name": "Wine",
+              "superRegion": "A",
+              "distance": 1891,
+              "distance_minimap_pct_points": 13.2
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Main",
+              "superRegion": "A",
+              "distance": 306,
+              "distance_minimap_pct_points": 2.1
+            },
+            {
+              "name": "Lobby",
+              "superRegion": "A",
+              "distance": 1747,
+              "distance_minimap_pct_points": 12.2
+            },
+            {
+              "name": "Wine",
+              "superRegion": "A",
+              "distance": 1891,
+              "distance_minimap_pct_points": 13.2
+            },
+            {
+              "name": "Tree",
+              "superRegion": "A",
+              "distance": 2115,
+              "distance_minimap_pct_points": 14.8
+            },
+            {
+              "name": "Site",
+              "superRegion": "A",
+              "distance": 2277,
+              "distance_minimap_pct_points": 15.9
+            }
+          ],
+          "super_region_counts_inside": {
+            "A": 5
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Tree",
+                "superRegion": "A",
+                "distance": 921,
+                "distance_minimap_pct_points": 6.4
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 33.33
+              },
+              "nearest": {
+                "name": "Site",
+                "superRegion": "A",
+                "distance": 1397,
+                "distance_minimap_pct_points": 9.8
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Top",
+                "superRegion": "Mid",
+                "distance": 671,
+                "distance_minimap_pct_points": 4.7
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Wine",
+                "superRegion": "A",
+                "distance": 2463,
+                "distance_minimap_pct_points": 17.2
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "A area (Main, Lobby, Wine, Tree, Site)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector A3",
+          "normalized_bounds": {
+            "x": [
+              0.0,
+              33.33
+            ],
+            "y": [
+              66.67,
+              100.0
+            ]
+          },
+          "center_normalized": {
+            "x": 16.67,
+            "y": 83.33
+          },
+          "center_game": {
+            "x": -2783,
+            "y": -17
+          },
+          "center_minimap": {
+            "u": 0.813,
+            "v": 0.768
+          },
+          "callouts": [
+            {
+              "name": "Lobby",
+              "superRegion": "B",
+              "distance": 1886,
+              "distance_minimap_pct_points": 13.2
+            },
+            {
+              "name": "Spawn",
+              "superRegion": "Attacker Side",
+              "distance": 2844,
+              "distance_minimap_pct_points": 19.9
+            },
+            {
+              "name": "Link",
+              "superRegion": "Mid",
+              "distance": 4776,
+              "distance_minimap_pct_points": 33.4
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Lobby",
+              "superRegion": "B",
+              "distance": 1886,
+              "distance_minimap_pct_points": 13.2
+            }
+          ],
+          "super_region_counts_inside": {
+            "B": 1
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "B",
+                "distance": 3464,
+                "distance_minimap_pct_points": 24.2
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "B",
+                "distance": 1145,
+                "distance_minimap_pct_points": 8.0
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 0.0,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "B",
+                "distance": 4917,
+                "distance_minimap_pct_points": 34.4
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Attacker Side",
+                "distance": 2286,
+                "distance_minimap_pct_points": 16.0
+              }
+            }
+          ],
+          "label_confidence": "medium_super_region_only",
+          "suggested_label": "B area (Lobby)",
+          "note": "All callout anchors inside share one super-region, but the sector still spans multiple callouts; label at super-region level only."
+        },
+        {
+          "sector": "Sector B3",
+          "normalized_bounds": {
+            "x": [
+              33.33,
+              66.67
+            ],
+            "y": [
+              66.67,
+              100.0
+            ]
+          },
+          "center_normalized": {
+            "x": 50.0,
+            "y": 83.33
+          },
+          "center_game": {
+            "x": 1350,
+            "y": -17
+          },
+          "center_minimap": {
+            "u": 0.813,
+            "v": 0.479
+          },
+          "callouts": [
+            {
+              "name": "Spawn",
+              "superRegion": "Attacker Side",
+              "distance": 1292,
+              "distance_minimap_pct_points": 9.0
+            },
+            {
+              "name": "Top",
+              "superRegion": "Mid",
+              "distance": 2537,
+              "distance_minimap_pct_points": 17.8
+            },
+            {
+              "name": "Lobby",
+              "superRegion": "B",
+              "distance": 3155,
+              "distance_minimap_pct_points": 22.1
+            }
+          ],
+          "callouts_inside_sector": [
+            {
+              "name": "Spawn",
+              "superRegion": "Attacker Side",
+              "distance": 1292,
+              "distance_minimap_pct_points": 9.0
+            },
+            {
+              "name": "Top",
+              "superRegion": "Mid",
+              "distance": 2537,
+              "distance_minimap_pct_points": 17.8
+            }
+          ],
+          "super_region_counts_inside": {
+            "Attacker Side": 1,
+            "Mid": 1
+          },
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "B",
+                "distance": 1145,
+                "distance_minimap_pct_points": 8.0
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Top",
+                "superRegion": "Mid",
+                "distance": 671,
+                "distance_minimap_pct_points": 4.7
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 33.33,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Attacker Side",
+                "distance": 2286,
+                "distance_minimap_pct_points": 16.0
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Attacker Side",
+                "distance": 3986,
+                "distance_minimap_pct_points": 27.9
+              }
+            }
+          ],
+          "label_confidence": "low",
+          "suggested_label": null,
+          "note": "Sector spans multiple super-regions (or centre disagrees); a single callout/super-region label would misrepresent part of it."
+        },
+        {
+          "sector": "Sector C3",
+          "normalized_bounds": {
+            "x": [
+              66.67,
+              100.0
+            ],
+            "y": [
+              66.67,
+              100.0
+            ]
+          },
+          "center_normalized": {
+            "x": 83.33,
+            "y": 83.33
+          },
+          "center_game": {
+            "x": 5483,
+            "y": -17
+          },
+          "center_minimap": {
+            "u": 0.813,
+            "v": 0.189
+          },
+          "callouts": [
+            {
+              "name": "Lobby",
+              "superRegion": "A",
+              "distance": 3158,
+              "distance_minimap_pct_points": 22.1
+            },
+            {
+              "name": "Top",
+              "superRegion": "Mid",
+              "distance": 3452,
+              "distance_minimap_pct_points": 24.2
+            },
+            {
+              "name": "Main",
+              "superRegion": "A",
+              "distance": 4696,
+              "distance_minimap_pct_points": 32.9
+            }
+          ],
+          "callouts_inside_sector": [],
+          "super_region_counts_inside": {},
+          "corners": [
+            {
+              "corner": "min_x_min_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Top",
+                "superRegion": "Mid",
+                "distance": 671,
+                "distance_minimap_pct_points": 4.7
+              }
+            },
+            {
+              "corner": "max_x_min_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 66.67
+              },
+              "nearest": {
+                "name": "Wine",
+                "superRegion": "A",
+                "distance": 2463,
+                "distance_minimap_pct_points": 17.2
+              }
+            },
+            {
+              "corner": "min_x_max_y",
+              "normalized": {
+                "x": 66.67,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Spawn",
+                "superRegion": "Attacker Side",
+                "distance": 3986,
+                "distance_minimap_pct_points": 27.9
+              }
+            },
+            {
+              "corner": "max_x_max_y",
+              "normalized": {
+                "x": 100.0,
+                "y": 100.0
+              },
+              "nearest": {
+                "name": "Lobby",
+                "superRegion": "A",
+                "distance": 6046,
+                "distance_minimap_pct_points": 42.3
+              }
+            }
+          ],
+          "label_confidence": "very_low",
+          "suggested_label": null,
+          "note": "No callout anchor falls inside this sector; do not assign a callout label."
+        }
+      ]
+    }
+  ]
+}

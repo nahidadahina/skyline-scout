@@ -1,0 +1,275 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "G2 Esports",
+  "map": "Haven",
+  "side": "",
+  "series_requested": [
+    "2748766",
+    "2775962",
+    "2775972",
+    "2775977",
+    "2775990",
+    "2775993",
+    "2775994",
+    "2808425",
+    "2808430",
+    "2819682",
+    "2819692",
+    "2843061"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 5282,
+    "rounds": 244,
+    "matches": 12,
+    "utility_events": 5242,
+    "operator_events": 40
+  },
+  "tendencies": [
+    {
+      "ability": "from-the-shadows",
+      "zone": "Sector C2",
+      "hits": 4,
+      "sample": 7,
+      "hit_rounds": 4,
+      "sample_rounds": 7,
+      "players": [
+        "valyn"
+      ],
+      "share": 0.571,
+      "ci_low": 0.25,
+      "ci_high": 0.842,
+      "round_win_rate": 0.25,
+      "avg_time_s": 56.6
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector A2",
+      "hits": 52,
+      "sample": 98,
+      "hit_rounds": 52,
+      "sample_rounds": 98,
+      "players": [
+        "JonahP"
+      ],
+      "share": 0.531,
+      "ci_low": 0.433,
+      "ci_high": 0.626,
+      "round_win_rate": 0.692,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "seize",
+      "zone": "Sector C2",
+      "hits": 31,
+      "sample": 62,
+      "hit_rounds": 31,
+      "sample_rounds": 62,
+      "players": [
+        "trent"
+      ],
+      "share": 0.5,
+      "ci_low": 0.379,
+      "ci_high": 0.621,
+      "round_win_rate": 0.774,
+      "avg_time_s": 41.5
+    },
+    {
+      "ability": "haunt",
+      "zone": "Sector C2",
+      "hits": 78,
+      "sample": 160,
+      "hit_rounds": 53,
+      "sample_rounds": 94,
+      "players": [
+        "trent"
+      ],
+      "share": 0.487,
+      "ci_low": 0.411,
+      "ci_high": 0.564,
+      "round_win_rate": 0.782,
+      "avg_time_s": 30.8
+    },
+    {
+      "ability": "nightfall",
+      "zone": "Sector A2",
+      "hits": 5,
+      "sample": 11,
+      "hit_rounds": 5,
+      "sample_rounds": 11,
+      "players": [
+        "trent"
+      ],
+      "share": 0.455,
+      "ci_low": 0.213,
+      "ci_high": 0.72,
+      "round_win_rate": 0.6,
+      "avg_time_s": 57.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 40,
+    "timing_buckets": {
+      "0-20s": 12,
+      "20-40s": 10,
+      "40-70s": 10,
+      "70s+": 8
+    },
+    "early_share": 0.3,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector A2",
+        "count": 14,
+        "share": 0.35
+      },
+      {
+        "zone": "Sector B2",
+        "count": 10,
+        "share": 0.25
+      },
+      {
+        "zone": "Sector C2",
+        "count": 8,
+        "share": 0.2
+      },
+      {
+        "zone": "Sector C1",
+        "count": 4,
+        "share": 0.1
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.75
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 34,
+      "timing_buckets": {
+        "0-20s": 12,
+        "20-40s": 6,
+        "40-70s": 10,
+        "70s+": 6
+      },
+      "early_share": 0.353,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 12,
+          "share": 0.353
+        },
+        {
+          "zone": "Sector B2",
+          "count": 10,
+          "share": 0.294
+        },
+        {
+          "zone": "Sector C2",
+          "count": 8,
+          "share": 0.235
+        },
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.118
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.824,
+      "player": "JAWGEMO",
+      "team": "G2 Esports",
+      "role": "unknown"
+    },
+    {
+      "sample": 6,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 4,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A3",
+          "count": 2,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector A2",
+          "count": 2,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector B3",
+          "count": 2,
+          "share": 0.333
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.333,
+      "player": "leaf",
+      "team": "G2 Esports",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector A2",
+        "hits": 52,
+        "sample": 98,
+        "hit_rounds": 52,
+        "share": 0.531,
+        "ci_low": 0.433,
+        "ci_high": 0.626,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "seize",
+        "zone": "Sector C2",
+        "hits": 31,
+        "sample": 62,
+        "hit_rounds": 31,
+        "share": 0.5,
+        "ci_low": 0.379,
+        "ci_high": 0.621,
+        "confidence": "high",
+        "action": "Pre-clear Sector C2 with recon/flash around t+42s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "haunt",
+        "zone": "Sector C2",
+        "hits": 78,
+        "sample": 160,
+        "hit_rounds": 53,
+        "share": 0.487,
+        "ci_low": 0.411,
+        "ci_high": 0.564,
+        "confidence": "high",
+        "action": "Pre-clear Sector C2 with recon/flash around t+31s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+42s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+31s before committing.",
+      "Default with utility first into Sector A2: Operator holds it in 35% of rounds, early peek 30% (mixed timing)."
+    ],
+    "warnings": [],
+    "self_scout_weaknesses": [
+      "Predictable: our toxic-screen sits in Sector A2 in 52/98 events (53%, 95% CI 43%-63%). An opponent who scouted us will pre-clear Sector A2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our seize sits in Sector C2 in 31/62 events (50%, 95% CI 38%-62%). An opponent who scouted us will pre-clear Sector C2 around t+42s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our haunt sits in Sector C2 in 78/160 events (49%, 95% CI 41%-56%). An opponent who scouted us will pre-clear Sector C2 around t+31s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

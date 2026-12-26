@@ -1,0 +1,242 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "MIBR (1)",
+  "map": "Icebox",
+  "side": "",
+  "series_requested": [
+    "2775956",
+    "2775976",
+    "2775978",
+    "2775983",
+    "2775987",
+    "2808417",
+    "2819691",
+    "2819705"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 2196,
+    "rounds": 156,
+    "matches": 8,
+    "utility_events": 2116,
+    "operator_events": 80
+  },
+  "tendencies": [
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector B3",
+      "hits": 4,
+      "sample": 7,
+      "hit_rounds": 4,
+      "sample_rounds": 7,
+      "players": [
+        "xenom"
+      ],
+      "share": 0.571,
+      "ci_low": 0.25,
+      "ci_high": 0.842,
+      "round_win_rate": 0.5,
+      "avg_time_s": 79.4
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector A2",
+      "hits": 84,
+      "sample": 156,
+      "hit_rounds": 84,
+      "sample_rounds": 156,
+      "players": [
+        "xenom"
+      ],
+      "share": 0.538,
+      "ci_low": 0.46,
+      "ci_high": 0.615,
+      "round_win_rate": 0.583,
+      "avg_time_s": 0.7
+    },
+    {
+      "ability": "reckoning",
+      "zone": "Sector A2",
+      "hits": 15,
+      "sample": 30,
+      "hit_rounds": 15,
+      "sample_rounds": 30,
+      "players": [
+        "artzin"
+      ],
+      "share": 0.5,
+      "ci_low": 0.332,
+      "ci_high": 0.668,
+      "round_win_rate": 0.8,
+      "avg_time_s": 35.9
+    },
+    {
+      "ability": "lockdown",
+      "zone": "Sector A2",
+      "hits": 9,
+      "sample": 18,
+      "hit_rounds": 9,
+      "sample_rounds": 18,
+      "players": [
+        "cortezia"
+      ],
+      "share": 0.5,
+      "ci_low": 0.29,
+      "ci_high": 0.71,
+      "round_win_rate": 0.889,
+      "avg_time_s": 32.5
+    },
+    {
+      "ability": "owl-drone",
+      "zone": "Sector A2",
+      "hits": 58,
+      "sample": 124,
+      "hit_rounds": 58,
+      "sample_rounds": 123,
+      "players": [
+        "Verno"
+      ],
+      "share": 0.468,
+      "ci_low": 0.382,
+      "ci_high": 0.555,
+      "round_win_rate": 0.724,
+      "avg_time_s": 15.1
+    }
+  ],
+  "operator_profile": {
+    "sample": 80,
+    "timing_buckets": {
+      "0-20s": 18,
+      "20-40s": 13,
+      "40-70s": 34,
+      "70s+": 15
+    },
+    "early_share": 0.225,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector A2",
+        "count": 28,
+        "share": 0.35
+      },
+      {
+        "zone": "Sector C2",
+        "count": 25,
+        "share": 0.312
+      },
+      {
+        "zone": "Sector A3",
+        "count": 14,
+        "share": 0.175
+      },
+      {
+        "zone": "Sector C3",
+        "count": 6,
+        "share": 0.075
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.75
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 80,
+      "timing_buckets": {
+        "0-20s": 18,
+        "20-40s": 13,
+        "40-70s": 34,
+        "70s+": 15
+      },
+      "early_share": 0.225,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 28,
+          "share": 0.35
+        },
+        {
+          "zone": "Sector C2",
+          "count": 25,
+          "share": 0.312
+        },
+        {
+          "zone": "Sector A3",
+          "count": 14,
+          "share": 0.175
+        },
+        {
+          "zone": "Sector C3",
+          "count": 6,
+          "share": 0.075
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.75,
+      "player": "aspas",
+      "team": "MIBR (1)",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector A2",
+        "hits": 84,
+        "sample": 156,
+        "hit_rounds": 84,
+        "share": 0.538,
+        "ci_low": 0.46,
+        "ci_high": 0.615,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+1s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "reckoning",
+        "zone": "Sector A2",
+        "hits": 15,
+        "sample": 30,
+        "hit_rounds": 15,
+        "share": 0.5,
+        "ci_low": 0.332,
+        "ci_high": 0.668,
+        "confidence": "medium",
+        "action": "Pre-clear Sector A2 with recon/flash around t+36s before committing.",
+        "warning": "Wide confidence interval: share is imprecise."
+      },
+      {
+        "ability": "lockdown",
+        "zone": "Sector A2",
+        "hits": 9,
+        "sample": 18,
+        "hit_rounds": 9,
+        "share": 0.5,
+        "ci_low": 0.29,
+        "ci_high": 0.71,
+        "confidence": "low",
+        "action": "Pre-clear Sector A2 with recon/flash around t+32s before committing.",
+        "warning": "Low sample (18 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+1s before committing.",
+      "Pre-clear Sector A2 with recon/flash around t+36s before committing.",
+      "Pre-clear Sector A2 with recon/flash around t+32s before committing.",
+      "Default with utility first into Sector A2: Operator holds it in 35% of rounds, early peek 22% (patient pixel angles)."
+    ],
+    "warnings": [
+      "reckoning in Sector A2: Wide confidence interval: share is imprecise.",
+      "lockdown in Sector A2: Low sample (18 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our toxic-screen sits in Sector A2 in 84/156 events (54%, 95% CI 46%-62%). An opponent who scouted us will pre-clear Sector A2 around t+1s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our reckoning sits in Sector A2 in 15/30 events (50%, 95% CI 33%-67%). An opponent who scouted us will pre-clear Sector A2 around t+36s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our lockdown sits in Sector A2 in 9/18 events (50%, 95% CI 29%-71%). An opponent who scouted us will pre-clear Sector A2 around t+32s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our owl-drone sits in Sector A2 in 58/124 events (47%, 95% CI 38%-56%). An opponent who scouted us will pre-clear Sector A2 around t+15s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

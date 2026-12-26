@@ -1,0 +1,323 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "NRG",
+  "map": "Lotus",
+  "side": "",
+  "series_requested": [
+    "2748746",
+    "2748755",
+    "2775953",
+    "2775959",
+    "2775968",
+    "2819689",
+    "2819695",
+    "2819700",
+    "2843069",
+    "2843070",
+    "2843071"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 4294,
+    "rounds": 234,
+    "matches": 11,
+    "utility_events": 4269,
+    "operator_events": 25
+  },
+  "tendencies": [
+    {
+      "ability": "poison-cloud",
+      "zone": "Sector B1",
+      "hits": 80,
+      "sample": 125,
+      "hit_rounds": 74,
+      "sample_rounds": 117,
+      "players": [
+        "s0m",
+        "skuba"
+      ],
+      "share": 0.64,
+      "ci_low": 0.553,
+      "ci_high": 0.719,
+      "round_win_rate": 0.637,
+      "avg_time_s": 8.6
+    },
+    {
+      "ability": "relay-bolt",
+      "zone": "Sector B3",
+      "hits": 19,
+      "sample": 32,
+      "hit_rounds": 19,
+      "sample_rounds": 32,
+      "players": [
+        "mada"
+      ],
+      "share": 0.594,
+      "ci_low": 0.423,
+      "ci_high": 0.745,
+      "round_win_rate": 0.526,
+      "avg_time_s": 15.7
+    },
+    {
+      "ability": "fast-lane",
+      "zone": "Sector A3",
+      "hits": 8,
+      "sample": 14,
+      "hit_rounds": 8,
+      "sample_rounds": 14,
+      "players": [
+        "mada"
+      ],
+      "share": 0.571,
+      "ci_low": 0.326,
+      "ci_high": 0.786,
+      "round_win_rate": 0.5,
+      "avg_time_s": 0.6
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector B2",
+      "hits": 77,
+      "sample": 152,
+      "hit_rounds": 77,
+      "sample_rounds": 152,
+      "players": [
+        "s0m",
+        "skuba"
+      ],
+      "share": 0.507,
+      "ci_low": 0.428,
+      "ci_high": 0.585,
+      "round_win_rate": 0.597,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "from-the-shadows",
+      "zone": "Sector B3",
+      "hits": 11,
+      "sample": 23,
+      "hit_rounds": 11,
+      "sample_rounds": 23,
+      "players": [
+        "Ethan",
+        "s0m"
+      ],
+      "share": 0.478,
+      "ci_low": 0.292,
+      "ci_high": 0.67,
+      "round_win_rate": 0.455,
+      "avg_time_s": 33.7
+    }
+  ],
+  "operator_profile": {
+    "sample": 25,
+    "timing_buckets": {
+      "0-20s": 8,
+      "20-40s": 2,
+      "40-70s": 7,
+      "70s+": 8
+    },
+    "early_share": 0.32,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector B1",
+        "count": 8,
+        "share": 0.32
+      },
+      {
+        "zone": "Sector B3",
+        "count": 7,
+        "share": 0.28
+      },
+      {
+        "zone": "Sector C1",
+        "count": 4,
+        "share": 0.16
+      },
+      {
+        "zone": "Sector A2",
+        "count": 2,
+        "share": 0.08
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.52
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 13,
+      "timing_buckets": {
+        "0-20s": 6,
+        "20-40s": 0,
+        "40-70s": 3,
+        "70s+": 4
+      },
+      "early_share": 0.462,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector B3",
+          "count": 7,
+          "share": 0.538
+        },
+        {
+          "zone": "Sector A2",
+          "count": 2,
+          "share": 0.154
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.154
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.154
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.692,
+      "player": "mada",
+      "team": "NRG",
+      "role": "unknown"
+    },
+    {
+      "sample": 8,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 2,
+        "40-70s": 4,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector B1",
+          "count": 4,
+          "share": 0.5
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.25,
+      "player": "s0m",
+      "team": "NRG",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "Ethan",
+      "team": "NRG",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 0
+      },
+      "early_share": 1.0,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.0,
+      "player": "skuba",
+      "team": "NRG",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "poison-cloud",
+        "zone": "Sector B1",
+        "hits": 80,
+        "sample": 125,
+        "hit_rounds": 74,
+        "share": 0.64,
+        "ci_low": 0.553,
+        "ci_high": 0.719,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+9s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "relay-bolt",
+        "zone": "Sector B3",
+        "hits": 19,
+        "sample": 32,
+        "hit_rounds": 19,
+        "share": 0.594,
+        "ci_low": 0.423,
+        "ci_high": 0.745,
+        "confidence": "medium",
+        "action": "Pre-clear Sector B3 with recon/flash around t+16s before committing.",
+        "warning": "Wide confidence interval: share is imprecise."
+      },
+      {
+        "ability": "fast-lane",
+        "zone": "Sector A3",
+        "hits": 8,
+        "sample": 14,
+        "hit_rounds": 8,
+        "share": 0.571,
+        "ci_low": 0.326,
+        "ci_high": 0.786,
+        "confidence": "low",
+        "action": "Pre-clear Sector A3 with recon/flash around t+1s before committing.",
+        "warning": "Low sample (14 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector B1 with recon/flash around t+9s before committing.",
+      "Pre-clear Sector B3 with recon/flash around t+16s before committing.",
+      "Pre-clear Sector A3 with recon/flash around t+1s before committing.",
+      "Default with utility first into Sector B1: Operator holds it in 32% of rounds, early peek 32% (mixed timing)."
+    ],
+    "warnings": [
+      "relay-bolt in Sector B3: Wide confidence interval: share is imprecise.",
+      "fast-lane in Sector A3: Low sample (14 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our poison-cloud sits in Sector B1 in 80/125 events (64%, 95% CI 55%-72%). An opponent who scouted us will pre-clear Sector B1 around t+9s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our relay-bolt sits in Sector B3 in 19/32 events (59%, 95% CI 42%-74%). An opponent who scouted us will pre-clear Sector B3 around t+16s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our fast-lane sits in Sector A3 in 8/14 events (57%, 95% CI 33%-79%). An opponent who scouted us will pre-clear Sector A3 around t+1s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector B2 in 77/152 events (51%, 95% CI 43%-58%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our from-the-shadows sits in Sector B3 in 11/23 events (48%, 95% CI 29%-67%). An opponent who scouted us will pre-clear Sector B3 around t+34s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

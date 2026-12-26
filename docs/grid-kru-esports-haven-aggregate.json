@@ -1,0 +1,265 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "KR\u00dc Esports",
+  "map": "Haven",
+  "side": "",
+  "series_requested": [
+    "2748747",
+    "2748760",
+    "2748762",
+    "2775954",
+    "2819679",
+    "2819693",
+    "2819697",
+    "2819700",
+    "2843064"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3479,
+    "rounds": 186,
+    "matches": 9,
+    "utility_events": 3456,
+    "operator_events": 23
+  },
+  "tendencies": [
+    {
+      "ability": "armageddon",
+      "zone": "Sector C2",
+      "hits": 1,
+      "sample": 1,
+      "hit_rounds": 1,
+      "sample_rounds": 1,
+      "players": [
+        "adverso"
+      ],
+      "share": 1.0,
+      "ci_low": 0.207,
+      "ci_high": 1.0,
+      "round_win_rate": 1.0,
+      "avg_time_s": 36.4
+    },
+    {
+      "ability": "stealth-drone",
+      "zone": "Sector C2",
+      "hits": 7,
+      "sample": 10,
+      "hit_rounds": 7,
+      "sample_rounds": 10,
+      "players": [
+        "adverso"
+      ],
+      "share": 0.7,
+      "ci_low": 0.397,
+      "ci_high": 0.892,
+      "round_win_rate": 0.857,
+      "avg_time_s": 21.3
+    },
+    {
+      "ability": "guided-salvo",
+      "zone": "Sector C2",
+      "hits": 13,
+      "sample": 27,
+      "hit_rounds": 12,
+      "sample_rounds": 15,
+      "players": [
+        "adverso"
+      ],
+      "share": 0.481,
+      "ci_low": 0.307,
+      "ci_high": 0.66,
+      "round_win_rate": 1.0,
+      "avg_time_s": 16.6
+    },
+    {
+      "ability": "undercut",
+      "zone": "Sector C2",
+      "hits": 29,
+      "sample": 62,
+      "hit_rounds": 29,
+      "sample_rounds": 62,
+      "players": [
+        "keznitdeuS"
+      ],
+      "share": 0.468,
+      "ci_low": 0.349,
+      "ci_high": 0.59,
+      "round_win_rate": 0.655,
+      "avg_time_s": 19.1
+    },
+    {
+      "ability": "recon-bolt",
+      "zone": "Sector C2",
+      "hits": 107,
+      "sample": 248,
+      "hit_rounds": 87,
+      "sample_rounds": 166,
+      "players": [
+        "Adverso",
+        "Mazino",
+        "adverso"
+      ],
+      "share": 0.431,
+      "ci_low": 0.371,
+      "ci_high": 0.494,
+      "round_win_rate": 0.645,
+      "avg_time_s": 25.4
+    }
+  ],
+  "operator_profile": {
+    "sample": 23,
+    "timing_buckets": {
+      "0-20s": 5,
+      "20-40s": 2,
+      "40-70s": 10,
+      "70s+": 6
+    },
+    "early_share": 0.217,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector A1",
+        "count": 7,
+        "share": 0.304
+      },
+      {
+        "zone": "Sector C1",
+        "count": 6,
+        "share": 0.261
+      },
+      {
+        "zone": "Sector C2",
+        "count": 4,
+        "share": 0.174
+      },
+      {
+        "zone": "Sector A2",
+        "count": 4,
+        "share": 0.174
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.652
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 21,
+      "timing_buckets": {
+        "0-20s": 5,
+        "20-40s": 2,
+        "40-70s": 10,
+        "70s+": 4
+      },
+      "early_share": 0.238,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A1",
+          "count": 7,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector C1",
+          "count": 6,
+          "share": 0.286
+        },
+        {
+          "zone": "Sector C2",
+          "count": 4,
+          "share": 0.19
+        },
+        {
+          "zone": "Sector A2",
+          "count": 4,
+          "share": 0.19
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.619,
+      "player": "keznitdeuS",
+      "team": "KR\u00dc Esports",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "Melser",
+      "team": "KR\u00dc Esports",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "guided-salvo",
+        "zone": "Sector C2",
+        "hits": 13,
+        "sample": 27,
+        "hit_rounds": 12,
+        "share": 0.481,
+        "ci_low": 0.307,
+        "ci_high": 0.66,
+        "confidence": "medium",
+        "action": "Pre-clear Sector C2 with recon/flash around t+17s before committing.",
+        "warning": "Low sample (27 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "undercut",
+        "zone": "Sector C2",
+        "hits": 29,
+        "sample": 62,
+        "hit_rounds": 29,
+        "share": 0.468,
+        "ci_low": 0.349,
+        "ci_high": 0.59,
+        "confidence": "high",
+        "action": "Pre-clear Sector C2 with recon/flash around t+19s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "armageddon",
+        "zone": "Sector C2",
+        "hits": 1,
+        "sample": 1,
+        "hit_rounds": 1,
+        "share": 1.0,
+        "ci_low": 0.207,
+        "ci_high": 1.0,
+        "confidence": "low",
+        "action": "Pre-clear Sector C2 with recon/flash around t+36s before committing.",
+        "warning": "Low sample (1 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector C2 with recon/flash around t+17s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+19s before committing.",
+      "Default with utility first into Sector A1: Operator holds it in 30% of rounds, early peek 22% (patient pixel angles)."
+    ],
+    "warnings": [
+      "guided-salvo in Sector C2: Low sample (27 events): treat as a hypothesis, scout more rounds before committing.",
+      "armageddon in Sector C2: Low sample (1 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our guided-salvo sits in Sector C2 in 13/27 events (48%, 95% CI 31%-66%). An opponent who scouted us will pre-clear Sector C2 around t+17s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our undercut sits in Sector C2 in 29/62 events (47%, 95% CI 35%-59%). An opponent who scouted us will pre-clear Sector C2 around t+19s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

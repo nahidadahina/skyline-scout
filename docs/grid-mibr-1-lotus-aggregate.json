@@ -1,0 +1,277 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "MIBR (1)",
+  "map": "Lotus",
+  "side": "",
+  "series_requested": [
+    "2748744",
+    "2748754",
+    "2748761",
+    "2748765",
+    "2775970",
+    "2775987",
+    "2775991",
+    "2775993",
+    "2819687",
+    "2819695"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3709,
+    "rounds": 224,
+    "matches": 11,
+    "utility_events": 3694,
+    "operator_events": 15
+  },
+  "tendencies": [
+    {
+      "ability": "nightfall",
+      "zone": "Sector B3",
+      "hits": 5,
+      "sample": 9,
+      "hit_rounds": 5,
+      "sample_rounds": 9,
+      "players": [
+        "Verno",
+        "nzr"
+      ],
+      "share": 0.556,
+      "ci_low": 0.267,
+      "ci_high": 0.811,
+      "round_win_rate": 0.4,
+      "avg_time_s": 32.6
+    },
+    {
+      "ability": "trapwire",
+      "zone": "Sector A2",
+      "hits": 35,
+      "sample": 64,
+      "hit_rounds": 23,
+      "sample_rounds": 37,
+      "players": [
+        "cortezia"
+      ],
+      "share": 0.547,
+      "ci_low": 0.426,
+      "ci_high": 0.663,
+      "round_win_rate": 0.4,
+      "avg_time_s": 0.5
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector B2",
+      "hits": 47,
+      "sample": 89,
+      "hit_rounds": 47,
+      "sample_rounds": 89,
+      "players": [
+        "artzin",
+        "xenom"
+      ],
+      "share": 0.528,
+      "ci_low": 0.425,
+      "ci_high": 0.628,
+      "round_win_rate": 0.447,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "turret",
+      "zone": "Sector B2",
+      "hits": 11,
+      "sample": 22,
+      "hit_rounds": 10,
+      "sample_rounds": 17,
+      "players": [
+        "cortezia"
+      ],
+      "share": 0.5,
+      "ci_low": 0.307,
+      "ci_high": 0.693,
+      "round_win_rate": 0.182,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "updraft",
+      "zone": "Sector B3",
+      "hits": 3,
+      "sample": 6,
+      "hit_rounds": 3,
+      "sample_rounds": 6,
+      "players": [
+        "aspas"
+      ],
+      "share": 0.5,
+      "ci_low": 0.188,
+      "ci_high": 0.812,
+      "round_win_rate": 0.333,
+      "avg_time_s": 7.4
+    }
+  ],
+  "operator_profile": {
+    "sample": 15,
+    "timing_buckets": {
+      "0-20s": 2,
+      "20-40s": 9,
+      "40-70s": 4,
+      "70s+": 0
+    },
+    "early_share": 0.133,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector B1",
+        "count": 4,
+        "share": 0.267
+      },
+      {
+        "zone": "Sector B2",
+        "count": 4,
+        "share": 0.267
+      },
+      {
+        "zone": "Sector C3",
+        "count": 2,
+        "share": 0.133
+      },
+      {
+        "zone": "Sector B3",
+        "count": 2,
+        "share": 0.133
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.933
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 9,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 7,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 4,
+          "share": 0.444
+        },
+        {
+          "zone": "Sector C3",
+          "count": 2,
+          "share": 0.222
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.222
+        },
+        {
+          "zone": "Sector C1",
+          "count": 1,
+          "share": 0.111
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.889,
+      "player": "aspas",
+      "team": "MIBR (1)",
+      "role": "unknown"
+    },
+    {
+      "sample": 6,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 2,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.333,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector B3",
+          "count": 2,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.333
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "artzin",
+      "team": "MIBR (1)",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "trapwire",
+        "zone": "Sector A2",
+        "hits": 35,
+        "sample": 64,
+        "hit_rounds": 23,
+        "share": 0.547,
+        "ci_low": 0.426,
+        "ci_high": 0.663,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector B2",
+        "hits": 47,
+        "sample": 89,
+        "hit_rounds": 47,
+        "share": 0.528,
+        "ci_low": 0.425,
+        "ci_high": 0.628,
+        "confidence": "high",
+        "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "turret",
+        "zone": "Sector B2",
+        "hits": 11,
+        "sample": 22,
+        "hit_rounds": 10,
+        "share": 0.5,
+        "ci_low": 0.307,
+        "ci_high": 0.693,
+        "confidence": "medium",
+        "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+        "warning": "Low sample (22 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+      "Default with utility first into Sector B1: Operator holds it in 27% of rounds, early peek 13% (patient pixel angles)."
+    ],
+    "warnings": [
+      "turret in Sector B2: Low sample (22 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our trapwire sits in Sector A2 in 35/64 events (55%, 95% CI 43%-66%). An opponent who scouted us will pre-clear Sector A2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector B2 in 47/89 events (53%, 95% CI 42%-63%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our turret sits in Sector B2 in 11/22 events (50%, 95% CI 31%-69%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

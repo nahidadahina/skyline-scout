@@ -52,9 +52,10 @@
     <a href="#validation">2 · Holdout validation</a>
     <a href="#honesty">3 · Honesty box</a>
   </nav>
-  <p class="evidence" id="evidenceLine">Sentinels Lotus: 14 series · 292 rounds · 5,182 events &nbsp;|&nbsp;
-  Cloud9 Lotus: 13 series · 289 rounds · 4,985 events &nbsp;|&nbsp;
-  G2 Esports Lotus: 12 series · 265 rounds · 4,846 events (GRID starter data, aggregates only)</p>
+  <p class="evidence" id="evidenceLine"><strong>26 team×map slices · 209 unique series · 111,406 slice events · 6,399 rounds</strong>
+  across 8 maps (Lotus, Haven, Split, Bind, Ascent, Icebox, Pearl, Fracture), VCT Americas + Game Changers.
+  Headline slices: Sentinels Lotus 14 series · Cloud9 Lotus 13 · G2 Lotus 12 · G2 Ascent 12
+  (GRID starter data, aggregates only — <a href="docs/VALIDATION-EXPANDED.md">full 26-slice holdout table</a>)</p>
 </header>
 
 <main id="main" tabindex="-1">
@@ -100,6 +101,32 @@
     <strong>collapsed</strong> = holdout share &lt; 50%; <strong>untested</strong> = no holdout casts.
     Full method and per-series counts: <a href="docs/VALIDATION.md">docs/VALIDATION.md</a>.</p>
     <div id="validationTables" aria-live="polite" aria-busy="true"><p class="meta" role="status">Loading holdout validation…</p></div>
+    <h3>All 26 slices</h3>
+    <p class="meta">The same frozen-tendency test run on every slice (260 tendencies):
+    <strong>96 held · 63 collapsed · 101 untested</strong> — of the 159 tendencies with holdout
+    casts, <strong>60.4% held</strong> at ≥50% share on unseen series. Collapses stay in the table:
+    e.g. VISA KRÜ Blaze attack toxic-screen on Bind fell 90% → 11% (52/58 → 3/28) while the same
+    ability is a near-deterministic habit for NRG, Evil Geniuses and MIBR (98–100% → 100%).
+    Full table: <a href="docs/VALIDATION-EXPANDED.md">docs/VALIDATION-EXPANDED.md</a>.</p>
+  </section>
+
+  <section class="card" id="callouts" aria-labelledby="callouts-h">
+    <h2 id="callouts-h">Callout calibration <span class="hint">sectors anchored to real map regions, with the uncertainty stated</span></h2>
+    <p class="meta">GRID coordinates are game world coordinates. We verified the transform to
+    valorant-api.com minimap callouts with plant/defuse/spawn anchors (Lotus plant→nearest Site:
+    median 792 game units, 98/98 within 1500; mirrored/swapped transforms fail badly).
+    A single callout per 3×3 sector is <strong>not</strong> justified — sectors span regions — so we
+    label only where a sector is homogeneous, at super-region level:</p>
+    <ul>
+      <li><strong>Lotus rows are site bands:</strong> row 1 = C area, row 2 = B / spawns, row 3 = A area.
+      Sentinels' defensive toxic-screen (Sector B2, 145/145) casts cluster at <strong>B Main</strong>;
+      the attack-side wall clusters at <strong>A Lobby</strong>.</li>
+      <li><strong>Ascent columns are site bands:</strong> column A = B area, B = Mid, C = A area
+      (Sector C3 has no callout anchor and is explicitly left unlabelled).</li>
+    </ul>
+    <p class="meta">Method, anchor evidence and per-sector confidence:
+    <a href="docs/callout-calibration.md">docs/callout-calibration.md</a> ·
+    machine-readable map: <a href="docs/callout-map.json">docs/callout-map.json</a>.</p>
   </section>
 
   <section class="card" id="heatmap" aria-labelledby="heatmap-h">
@@ -127,9 +154,10 @@
       <li><strong>Real data, aggregates only.</strong> GRID starter data (Sky's The Limit 2026)
       is hackathon-use-only with no redistribution: raw extracts stay out of the repo and only
       the aggregate JSON / charts on this page are published.</li>
-      <li><strong>Cast positions, sector grid.</strong> No landing locations are provided, and
-      real maps use a neutral 3×3 sector grid rather than uncalibrated callouts — a sector is
-      evidence about habits, not a callout to clear.</li>
+      <li><strong>Cast positions, calibrated sectors.</strong> No landing locations are provided.
+      The 3×3 sector grid is now anchor-verified against real callouts on Lotus/Ascent
+      (super-region labels only where homogeneous; mixed sectors stay unlabelled) — a sector is
+      evidence about habits, not a precise spot to clear.</li>
       <li><strong>Thin samples are flagged, not dressed up.</strong> Operator rows are
       damage/kill engagements (Sentinels 14, Cloud9 6, G2 53; pooled 73 is G2/JAWGEMO-dominated, so per-player claims stay thin-sample-flagged), and
       low-sample tendencies carry warnings instead of confident claims.</li>

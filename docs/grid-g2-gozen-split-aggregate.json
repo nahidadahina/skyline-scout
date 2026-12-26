@@ -1,0 +1,271 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "G2 Gozen",
+  "map": "Split",
+  "side": "",
+  "series_requested": [
+    "2864128",
+    "2864134",
+    "2864136",
+    "2897513",
+    "2897515",
+    "2897516",
+    "2938731",
+    "2938750",
+    "2930018",
+    "2930021"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3493,
+    "rounds": 217,
+    "matches": 10,
+    "utility_events": 3478,
+    "operator_events": 15
+  },
+  "tendencies": [
+    {
+      "ability": "showstopper",
+      "zone": "Sector C2",
+      "hits": 5,
+      "sample": 9,
+      "hit_rounds": 5,
+      "sample_rounds": 9,
+      "players": [
+        "Akita"
+      ],
+      "share": 0.556,
+      "ci_low": 0.267,
+      "ci_high": 0.811,
+      "round_win_rate": 1.0,
+      "avg_time_s": 43.9
+    },
+    {
+      "ability": "shrouded-step",
+      "zone": "Sector A2",
+      "hits": 70,
+      "sample": 130,
+      "hit_rounds": 53,
+      "sample_rounds": 89,
+      "players": [
+        "Vania"
+      ],
+      "share": 0.538,
+      "ci_low": 0.453,
+      "ci_high": 0.622,
+      "round_win_rate": 0.557,
+      "avg_time_s": 16.4
+    },
+    {
+      "ability": "fast-lane",
+      "zone": "Sector C2",
+      "hits": 16,
+      "sample": 30,
+      "hit_rounds": 16,
+      "sample_rounds": 25,
+      "players": [
+        "Akita"
+      ],
+      "share": 0.533,
+      "ci_low": 0.361,
+      "ci_high": 0.698,
+      "round_win_rate": 0.625,
+      "avg_time_s": 19.4
+    },
+    {
+      "ability": "dimensional-drift",
+      "zone": "Sector A2",
+      "hits": 4,
+      "sample": 8,
+      "hit_rounds": 4,
+      "sample_rounds": 8,
+      "players": [
+        "mimi"
+      ],
+      "share": 0.5,
+      "ci_low": 0.215,
+      "ci_high": 0.785,
+      "round_win_rate": 0.5,
+      "avg_time_s": 23.0
+    },
+    {
+      "ability": "poison-cloud",
+      "zone": "Sector B2",
+      "hits": 79,
+      "sample": 169,
+      "hit_rounds": 77,
+      "sample_rounds": 165,
+      "players": [
+        "amy"
+      ],
+      "share": 0.467,
+      "ci_low": 0.394,
+      "ci_high": 0.543,
+      "round_win_rate": 0.582,
+      "avg_time_s": 0.4
+    }
+  ],
+  "operator_profile": {
+    "sample": 15,
+    "timing_buckets": {
+      "0-20s": 0,
+      "20-40s": 6,
+      "40-70s": 6,
+      "70s+": 3
+    },
+    "early_share": 0.0,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector A2",
+        "count": 7,
+        "share": 0.467
+      },
+      {
+        "zone": "Sector C1",
+        "count": 6,
+        "share": 0.4
+      },
+      {
+        "zone": "Sector B1",
+        "count": 1,
+        "share": 0.067
+      },
+      {
+        "zone": "Sector B2",
+        "count": 1,
+        "share": 0.067
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.667
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 8,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 1,
+        "40-70s": 4,
+        "70s+": 3
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A2",
+          "count": 4,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.25
+        },
+        {
+          "zone": "Sector B1",
+          "count": 1,
+          "share": 0.125
+        },
+        {
+          "zone": "Sector B2",
+          "count": 1,
+          "share": 0.125
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.875,
+      "player": "Akita",
+      "team": "G2 Gozen",
+      "role": "unknown"
+    },
+    {
+      "sample": 7,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 5,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.571
+        },
+        {
+          "zone": "Sector A2",
+          "count": 3,
+          "share": 0.429
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.429,
+      "player": "mimi",
+      "team": "G2 Gozen",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "shrouded-step",
+        "zone": "Sector A2",
+        "hits": 70,
+        "sample": 130,
+        "hit_rounds": 53,
+        "share": 0.538,
+        "ci_low": 0.453,
+        "ci_high": 0.622,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+16s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "fast-lane",
+        "zone": "Sector C2",
+        "hits": 16,
+        "sample": 30,
+        "hit_rounds": 16,
+        "share": 0.533,
+        "ci_low": 0.361,
+        "ci_high": 0.698,
+        "confidence": "medium",
+        "action": "Pre-clear Sector C2 with recon/flash around t+19s before committing.",
+        "warning": "Wide confidence interval: share is imprecise."
+      },
+      {
+        "ability": "poison-cloud",
+        "zone": "Sector B2",
+        "hits": 79,
+        "sample": 169,
+        "hit_rounds": 77,
+        "share": 0.467,
+        "ci_low": 0.394,
+        "ci_high": 0.543,
+        "confidence": "high",
+        "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+16s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+19s before committing.",
+      "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+      "Default with utility first into Sector A2: Operator holds it in 47% of rounds, early peek 0% (patient pixel angles)."
+    ],
+    "warnings": [
+      "fast-lane in Sector C2: Wide confidence interval: share is imprecise."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our shrouded-step sits in Sector A2 in 70/130 events (54%, 95% CI 45%-62%). An opponent who scouted us will pre-clear Sector A2 around t+16s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our fast-lane sits in Sector C2 in 16/30 events (53%, 95% CI 36%-70%). An opponent who scouted us will pre-clear Sector C2 around t+19s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our poison-cloud sits in Sector B2 in 79/169 events (47%, 95% CI 39%-54%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Operator tell: our unknown holds Sector A2 in 47% of Operator rounds, early peek 0% (patient pixel angles). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

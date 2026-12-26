@@ -1,0 +1,265 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Evil Geniuses",
+  "map": "Lotus",
+  "side": "",
+  "series_requested": [
+    "2775957",
+    "2775975",
+    "2775981",
+    "2775989",
+    "2775992",
+    "2819678",
+    "2819686",
+    "2819696"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 2897,
+    "rounds": 175,
+    "matches": 8,
+    "utility_events": 2883,
+    "operator_events": 14
+  },
+  "tendencies": [
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector B1",
+      "hits": 6,
+      "sample": 8,
+      "hit_rounds": 6,
+      "sample_rounds": 8,
+      "players": [
+        "supamen"
+      ],
+      "share": 0.75,
+      "ci_low": 0.409,
+      "ci_high": 0.929,
+      "round_win_rate": 0.5,
+      "avg_time_s": 57.3
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector A3",
+      "hits": 90,
+      "sample": 175,
+      "hit_rounds": 90,
+      "sample_rounds": 175,
+      "players": [
+        "supamen"
+      ],
+      "share": 0.514,
+      "ci_low": 0.441,
+      "ci_high": 0.587,
+      "round_win_rate": 0.522,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "poison-cloud",
+      "zone": "Sector B1",
+      "hits": 94,
+      "sample": 191,
+      "hit_rounds": 82,
+      "sample_rounds": 174,
+      "players": [
+        "supamen"
+      ],
+      "share": 0.492,
+      "ci_low": 0.422,
+      "ci_high": 0.563,
+      "round_win_rate": 0.532,
+      "avg_time_s": 0.1
+    },
+    {
+      "ability": "not-dead-yet",
+      "zone": "Sector B3",
+      "hits": 10,
+      "sample": 21,
+      "hit_rounds": 10,
+      "sample_rounds": 21,
+      "players": [
+        "yay"
+      ],
+      "share": 0.476,
+      "ci_low": 0.283,
+      "ci_high": 0.676,
+      "round_win_rate": 0.7,
+      "avg_time_s": 45.4
+    },
+    {
+      "ability": "nightfall",
+      "zone": "Sector B1",
+      "hits": 12,
+      "sample": 26,
+      "hit_rounds": 12,
+      "sample_rounds": 26,
+      "players": [
+        "NaturE"
+      ],
+      "share": 0.462,
+      "ci_low": 0.288,
+      "ci_high": 0.645,
+      "round_win_rate": 0.583,
+      "avg_time_s": 48.0
+    }
+  ],
+  "operator_profile": {
+    "sample": 14,
+    "timing_buckets": {
+      "0-20s": 4,
+      "20-40s": 6,
+      "40-70s": 2,
+      "70s+": 2
+    },
+    "early_share": 0.286,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector C3",
+        "count": 8,
+        "share": 0.571
+      },
+      {
+        "zone": "Sector B2",
+        "count": 2,
+        "share": 0.143
+      },
+      {
+        "zone": "Sector B3",
+        "count": 2,
+        "share": 0.143
+      },
+      {
+        "zone": "Sector A3",
+        "count": 2,
+        "share": 0.143
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.857
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 8,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 4,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.25,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C3",
+          "count": 6,
+          "share": 0.75
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.25
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "icy",
+      "team": "Evil Geniuses",
+      "role": "unknown"
+    },
+    {
+      "sample": 6,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 2,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.333,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector C3",
+          "count": 2,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector B3",
+          "count": 2,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector A3",
+          "count": 2,
+          "share": 0.333
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.667,
+      "player": "Derrek",
+      "team": "Evil Geniuses",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector A3",
+        "hits": 90,
+        "sample": 175,
+        "hit_rounds": 90,
+        "share": 0.514,
+        "ci_low": 0.441,
+        "ci_high": 0.587,
+        "confidence": "high",
+        "action": "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "poison-cloud",
+        "zone": "Sector B1",
+        "hits": 94,
+        "sample": 191,
+        "hit_rounds": 82,
+        "share": 0.492,
+        "ci_low": 0.422,
+        "ci_high": 0.563,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "not-dead-yet",
+        "zone": "Sector B3",
+        "hits": 10,
+        "sample": 21,
+        "hit_rounds": 10,
+        "share": 0.476,
+        "ci_low": 0.283,
+        "ci_high": 0.676,
+        "confidence": "medium",
+        "action": "Pre-clear Sector B3 with recon/flash around t+45s before committing.",
+        "warning": "Low sample (21 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A3 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B3 with recon/flash around t+45s before committing.",
+      "Default with utility first into Sector C3: Operator holds it in 57% of rounds, early peek 29% (mixed timing)."
+    ],
+    "warnings": [
+      "not-dead-yet in Sector B3: Low sample (21 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our toxic-screen sits in Sector A3 in 90/175 events (51%, 95% CI 44%-59%). An opponent who scouted us will pre-clear Sector A3 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our poison-cloud sits in Sector B1 in 94/191 events (49%, 95% CI 42%-56%). An opponent who scouted us will pre-clear Sector B1 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our not-dead-yet sits in Sector B3 in 10/21 events (48%, 95% CI 28%-68%). An opponent who scouted us will pre-clear Sector B3 around t+45s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our nightfall sits in Sector B1 in 12/26 events (46%, 95% CI 29%-64%). An opponent who scouted us will pre-clear Sector B1 around t+48s. Practise a second setup and vary timing before this becomes a free read.",
+      "Operator tell: our unknown holds Sector C3 in 57% of Operator rounds, early peek 29% (mixed timing). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

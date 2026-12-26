@@ -1,0 +1,275 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Shopify Rebellion Gold",
+  "map": "Haven",
+  "side": "",
+  "series_requested": [
+    "2792985",
+    "2833629",
+    "2833639",
+    "2833653",
+    "2833680",
+    "2864135",
+    "2864138",
+    "2864141"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 2762,
+    "rounds": 168,
+    "matches": 8,
+    "utility_events": 2711,
+    "operator_events": 51
+  },
+  "tendencies": [
+    {
+      "ability": "kill-contract",
+      "zone": "Sector A2",
+      "hits": 4,
+      "sample": 7,
+      "hit_rounds": 4,
+      "sample_rounds": 7,
+      "players": [
+        "Noia",
+        "sarah"
+      ],
+      "share": 0.571,
+      "ci_low": 0.25,
+      "ci_high": 0.842,
+      "round_win_rate": 1.0,
+      "avg_time_s": 13.3
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector C3",
+      "hits": 57,
+      "sample": 111,
+      "hit_rounds": 57,
+      "sample_rounds": 111,
+      "players": [
+        "Noia"
+      ],
+      "share": 0.514,
+      "ci_low": 0.422,
+      "ci_high": 0.604,
+      "round_win_rate": 0.421,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "lockdown",
+      "zone": "Sector C2",
+      "hits": 6,
+      "sample": 12,
+      "hit_rounds": 6,
+      "sample_rounds": 12,
+      "players": [
+        "alexis"
+      ],
+      "share": 0.5,
+      "ci_low": 0.254,
+      "ci_high": 0.746,
+      "round_win_rate": 0.5,
+      "avg_time_s": 45.1
+    },
+    {
+      "ability": "neural-theft",
+      "zone": "Sector A2",
+      "hits": 3,
+      "sample": 6,
+      "hit_rounds": 3,
+      "sample_rounds": 6,
+      "players": [
+        "Noia",
+        "alexis"
+      ],
+      "share": 0.5,
+      "ci_low": 0.188,
+      "ci_high": 0.812,
+      "round_win_rate": 1.0,
+      "avg_time_s": 58.9
+    },
+    {
+      "ability": "rolling-thunder",
+      "zone": "Sector B2",
+      "hits": 1,
+      "sample": 2,
+      "hit_rounds": 1,
+      "sample_rounds": 2,
+      "players": [
+        "alexis"
+      ],
+      "share": 0.5,
+      "ci_low": 0.095,
+      "ci_high": 0.905,
+      "round_win_rate": 1.0,
+      "avg_time_s": 23.5
+    }
+  ],
+  "operator_profile": {
+    "sample": 51,
+    "timing_buckets": {
+      "0-20s": 11,
+      "20-40s": 5,
+      "40-70s": 21,
+      "70s+": 14
+    },
+    "early_share": 0.216,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector C2",
+        "count": 26,
+        "share": 0.51
+      },
+      {
+        "zone": "Sector A2",
+        "count": 9,
+        "share": 0.176
+      },
+      {
+        "zone": "Sector A1",
+        "count": 8,
+        "share": 0.157
+      },
+      {
+        "zone": "Sector C1",
+        "count": 6,
+        "share": 0.118
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.667
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 34,
+      "timing_buckets": {
+        "0-20s": 6,
+        "20-40s": 5,
+        "40-70s": 11,
+        "70s+": 12
+      },
+      "early_share": 0.176,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 14,
+          "share": 0.412
+        },
+        {
+          "zone": "Sector A1",
+          "count": 8,
+          "share": 0.235
+        },
+        {
+          "zone": "Sector A2",
+          "count": 8,
+          "share": 0.235
+        },
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 0.059
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.647,
+      "player": "dodonut",
+      "team": "Shopify Rebellion Gold",
+      "role": "unknown"
+    },
+    {
+      "sample": 17,
+      "timing_buckets": {
+        "0-20s": 5,
+        "20-40s": 0,
+        "40-70s": 10,
+        "70s+": 2
+      },
+      "early_share": 0.294,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 12,
+          "share": 0.706
+        },
+        {
+          "zone": "Sector C1",
+          "count": 4,
+          "share": 0.235
+        },
+        {
+          "zone": "Sector A2",
+          "count": 1,
+          "share": 0.059
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.706,
+      "player": "meL",
+      "team": "Shopify Rebellion Gold",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector C3",
+        "hits": 57,
+        "sample": 111,
+        "hit_rounds": 57,
+        "share": 0.514,
+        "ci_low": 0.422,
+        "ci_high": 0.604,
+        "confidence": "high",
+        "action": "Pre-clear Sector C3 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "lockdown",
+        "zone": "Sector C2",
+        "hits": 6,
+        "sample": 12,
+        "hit_rounds": 6,
+        "share": 0.5,
+        "ci_low": 0.254,
+        "ci_high": 0.746,
+        "confidence": "low",
+        "action": "Pre-clear Sector C2 with recon/flash around t+45s before committing.",
+        "warning": "Low sample (12 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "kill-contract",
+        "zone": "Sector A2",
+        "hits": 4,
+        "sample": 7,
+        "hit_rounds": 4,
+        "share": 0.571,
+        "ci_low": 0.25,
+        "ci_high": 0.842,
+        "confidence": "low",
+        "action": "Pre-clear Sector A2 with recon/flash around t+13s before committing.",
+        "warning": "Low sample (7 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector C3 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+45s before committing.",
+      "Default with utility first into Sector C2: Operator holds it in 51% of rounds, early peek 22% (patient pixel angles)."
+    ],
+    "warnings": [
+      "lockdown in Sector C2: Low sample (12 events): treat as a hypothesis, scout more rounds before committing.",
+      "kill-contract in Sector A2: Low sample (7 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our toxic-screen sits in Sector C3 in 57/111 events (51%, 95% CI 42%-60%). An opponent who scouted us will pre-clear Sector C3 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our lockdown sits in Sector C2 in 6/12 events (50%, 95% CI 25%-75%). An opponent who scouted us will pre-clear Sector C2 around t+45s. Practise a second setup and vary timing before this becomes a free read.",
+      "Operator tell: our unknown holds Sector C2 in 51% of Operator rounds, early peek 22% (patient pixel angles). Rotate the opening angle and mix in late setups so the first 20 seconds stop being free information."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

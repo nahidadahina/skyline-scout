@@ -1,0 +1,307 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "VISA KR\u00dc Blaze",
+  "map": "Lotus",
+  "side": "",
+  "series_requested": [
+    "2773193",
+    "2773201",
+    "2773221",
+    "2773228",
+    "2773242",
+    "2815406",
+    "2815414",
+    "2815421",
+    "2815431",
+    "2833548",
+    "2833561",
+    "2833563",
+    "2938623",
+    "2938649",
+    "2938654",
+    "2938656"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 5056,
+    "rounds": 311,
+    "matches": 16,
+    "utility_events": 5015,
+    "operator_events": 41
+  },
+  "tendencies": [
+    {
+      "ability": "razorvine",
+      "zone": "Sector B1",
+      "hits": 58,
+      "sample": 94,
+      "hit_rounds": 34,
+      "sample_rounds": 49,
+      "players": [
+        "micaela"
+      ],
+      "share": 0.617,
+      "ci_low": 0.516,
+      "ci_high": 0.709,
+      "round_win_rate": 0.569,
+      "avg_time_s": 13.3
+    },
+    {
+      "ability": "toxic-screen",
+      "zone": "Sector B2",
+      "hits": 127,
+      "sample": 234,
+      "hit_rounds": 127,
+      "sample_rounds": 234,
+      "players": [
+        "mmonch"
+      ],
+      "share": 0.543,
+      "ci_low": 0.479,
+      "ci_high": 0.605,
+      "round_win_rate": 0.638,
+      "avg_time_s": 0.0
+    },
+    {
+      "ability": "viper's-pit",
+      "zone": "Sector B1",
+      "hits": 3,
+      "sample": 6,
+      "hit_rounds": 3,
+      "sample_rounds": 6,
+      "players": [
+        "mmonch"
+      ],
+      "share": 0.5,
+      "ci_low": 0.188,
+      "ci_high": 0.812,
+      "round_win_rate": 1.0,
+      "avg_time_s": 68.1
+    },
+    {
+      "ability": "lockdown",
+      "zone": "Sector B2",
+      "hits": 3,
+      "sample": 6,
+      "hit_rounds": 3,
+      "sample_rounds": 6,
+      "players": [
+        "biazik"
+      ],
+      "share": 0.5,
+      "ci_low": 0.188,
+      "ci_high": 0.812,
+      "round_win_rate": 0.333,
+      "avg_time_s": 70.8
+    },
+    {
+      "ability": "saturate",
+      "zone": "Sector B1",
+      "hits": 23,
+      "sample": 48,
+      "hit_rounds": 23,
+      "sample_rounds": 48,
+      "players": [
+        "None"
+      ],
+      "share": 0.479,
+      "ci_low": 0.345,
+      "ci_high": 0.617,
+      "round_win_rate": 0.739,
+      "avg_time_s": 27.1
+    }
+  ],
+  "operator_profile": {
+    "sample": 41,
+    "timing_buckets": {
+      "0-20s": 18,
+      "20-40s": 13,
+      "40-70s": 10,
+      "70s+": 0
+    },
+    "early_share": 0.439,
+    "style": "mixed timing",
+    "top_zones": [
+      {
+        "zone": "Sector B1",
+        "count": 15,
+        "share": 0.366
+      },
+      {
+        "zone": "Sector B3",
+        "count": 8,
+        "share": 0.195
+      },
+      {
+        "zone": "Sector C3",
+        "count": 6,
+        "share": 0.146
+      },
+      {
+        "zone": "Sector C1",
+        "count": 4,
+        "share": 0.098
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.805
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 27,
+      "timing_buckets": {
+        "0-20s": 14,
+        "20-40s": 5,
+        "40-70s": 8,
+        "70s+": 0
+      },
+      "early_share": 0.519,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 11,
+          "share": 0.407
+        },
+        {
+          "zone": "Sector B3",
+          "count": 4,
+          "share": 0.148
+        },
+        {
+          "zone": "Sector C3",
+          "count": 4,
+          "share": 0.148
+        },
+        {
+          "zone": "Sector A3",
+          "count": 4,
+          "share": 0.148
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.778,
+      "player": "Tok1o",
+      "team": "VISA KR\u00dc Blaze",
+      "role": "unknown"
+    },
+    {
+      "sample": 12,
+      "timing_buckets": {
+        "0-20s": 4,
+        "20-40s": 6,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.333,
+      "style": "mixed timing",
+      "top_zones": [
+        {
+          "zone": "Sector B3",
+          "count": 4,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector B1",
+          "count": 4,
+          "share": 0.333
+        },
+        {
+          "zone": "Sector C3",
+          "count": 2,
+          "share": 0.167
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.167
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.833,
+      "player": "dods",
+      "team": "VISA KR\u00dc Blaze",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 2,
+        "40-70s": 0,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "None",
+      "team": "VISA KR\u00dc Blaze",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "razorvine",
+        "zone": "Sector B1",
+        "hits": 58,
+        "sample": 94,
+        "hit_rounds": 34,
+        "share": 0.617,
+        "ci_low": 0.516,
+        "ci_high": 0.709,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+13s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "toxic-screen",
+        "zone": "Sector B2",
+        "hits": 127,
+        "sample": 234,
+        "hit_rounds": 127,
+        "share": 0.543,
+        "ci_low": 0.479,
+        "ci_high": 0.605,
+        "confidence": "high",
+        "action": "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "saturate",
+        "zone": "Sector B1",
+        "hits": 23,
+        "sample": 48,
+        "hit_rounds": 23,
+        "share": 0.479,
+        "ci_low": 0.345,
+        "ci_high": 0.617,
+        "confidence": "medium",
+        "action": "Pre-clear Sector B1 with recon/flash around t+27s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector B1 with recon/flash around t+13s before committing.",
+      "Pre-clear Sector B2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector B1 with recon/flash around t+27s before committing.",
+      "Default with utility first into Sector B1: Operator holds it in 37% of rounds, early peek 44% (mixed timing)."
+    ],
+    "warnings": [],
+    "self_scout_weaknesses": [
+      "Predictable: our razorvine sits in Sector B1 in 58/94 events (62%, 95% CI 52%-71%). An opponent who scouted us will pre-clear Sector B1 around t+13s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our toxic-screen sits in Sector B2 in 127/234 events (54%, 95% CI 48%-60%). An opponent who scouted us will pre-clear Sector B2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our saturate sits in Sector B1 in 23/48 events (48%, 95% CI 34%-62%). An opponent who scouted us will pre-clear Sector B1 around t+27s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

@@ -344,7 +344,9 @@ def series_key(match_id: str) -> str:
 
 
 def holdout_validation(events: list[Event], side: str = "",
-                       train_series: int = 10, top_n: int = 5) -> dict:
+                       train_series: int = 10, top_n: int = 5,
+                       train_series_ids: list[str] | None = None,
+                       holdout_series_ids: list[str] | None = None) -> dict:
     """Chronological holdout: freeze tendencies on early series, test late.
 
     Observed series for the selected side are ordered by their numeric GRID
@@ -355,17 +357,28 @@ def holdout_validation(events: list[Event], side: str = "",
     reports the round-opportunity denominator: in how many observed rounds
     on this side the cast happened at all. Rounds without any events cannot
     be counted.
+
+    Callers that know the true chronological (started_at) order may pass
+    ``train_series_ids``/``holdout_series_ids`` explicitly instead; the
+    split is then used exactly as given.
     """
     if train_series < 0:
         raise ValueError("train_series must be non-negative")
     observed = [e for e in events if not side or e.side == side]
     util = [e for e in observed if e.event_type == "utility"]
-    series = sorted({series_key(e.match_id) for e in observed},
-                    key=lambda s: (len(s), s))
-    if len(series) <= train_series:
-        return {"side": side, "series": series, "train_series": series,
-                "holdout_series": [], "results": []}
-    train_ids, hold_ids = series[:train_series], series[train_series:]
+    if train_series_ids is not None or holdout_series_ids is not None:
+        train_ids = list(train_series_ids or [])
+        hold_ids = list(holdout_series_ids or [])
+        if set(train_ids) & set(hold_ids):
+            raise ValueError("train/holdout series overlap")
+        series = train_ids + hold_ids
+    else:
+        series = sorted({series_key(e.match_id) for e in observed},
+                        key=lambda s: (len(s), s))
+        if len(series) <= train_series:
+            return {"side": side, "series": series, "train_series": series,
+                    "holdout_series": [], "results": []}
+        train_ids, hold_ids = series[:train_series], series[train_series:]
     train_id_set, hold_id_set = set(train_ids), set(hold_ids)
     train = [e for e in util if series_key(e.match_id) in train_id_set]
     hold = [e for e in util if series_key(e.match_id) in hold_id_set]

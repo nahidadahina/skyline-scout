@@ -1,0 +1,318 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "Karmine Corp GC",
+  "map": "Lotus",
+  "side": "",
+  "series_requested": [
+    "2803538",
+    "2803540",
+    "2803545",
+    "2938730",
+    "2938736",
+    "2938748",
+    "2938752",
+    "2938756",
+    "2938759"
+  ],
+  "series_note": "series_requested is the adapter input list (started_at order); evidence.matches counts distinct games that produced events for this team/map, which can exceed the series count by one when a feed contains an aborted/remade map start (observed: MIBR (1) Lotus series 2748744 and Team Liquid Visa Haven series 2805114, each with one extra 1-round game).",
+  "evidence": {
+    "events": 3020,
+    "rounds": 175,
+    "matches": 9,
+    "utility_events": 2987,
+    "operator_events": 33
+  },
+  "tendencies": [
+    {
+      "ability": "trapwire",
+      "zone": "Sector A2",
+      "hits": 141,
+      "sample": 339,
+      "hit_rounds": 75,
+      "sample_rounds": 163,
+      "players": [
+        "Safiaa",
+        "safiaa"
+      ],
+      "share": 0.416,
+      "ci_low": 0.365,
+      "ci_high": 0.469,
+      "round_win_rate": 0.482,
+      "avg_time_s": 2.7
+    },
+    {
+      "ability": "spycam",
+      "zone": "Sector B1",
+      "hits": 84,
+      "sample": 212,
+      "hit_rounds": 78,
+      "sample_rounds": 171,
+      "players": [
+        "Safiaa",
+        "safiaa"
+      ],
+      "share": 0.396,
+      "ci_low": 0.333,
+      "ci_high": 0.463,
+      "round_win_rate": 0.619,
+      "avg_time_s": 10.3
+    },
+    {
+      "ability": "cyber-cage",
+      "zone": "Sector B1",
+      "hits": 119,
+      "sample": 303,
+      "hit_rounds": 69,
+      "sample_rounds": 164,
+      "players": [
+        "Safiaa",
+        "safiaa"
+      ],
+      "share": 0.393,
+      "ci_low": 0.339,
+      "ci_high": 0.449,
+      "round_win_rate": 0.597,
+      "avg_time_s": 5.5
+    },
+    {
+      "ability": "paranoia",
+      "zone": "Sector B3",
+      "hits": 47,
+      "sample": 128,
+      "hit_rounds": 47,
+      "sample_rounds": 123,
+      "players": [
+        "Jiex",
+        "anesilia"
+      ],
+      "share": 0.367,
+      "ci_low": 0.289,
+      "ci_high": 0.453,
+      "round_win_rate": 0.511,
+      "avg_time_s": 36.2
+    },
+    {
+      "ability": "dark-cover",
+      "zone": "Sector B3",
+      "hits": 134,
+      "sample": 394,
+      "hit_rounds": 85,
+      "sample_rounds": 169,
+      "players": [
+        "Jiex",
+        "anesilia"
+      ],
+      "share": 0.34,
+      "ci_low": 0.295,
+      "ci_high": 0.388,
+      "round_win_rate": 0.567,
+      "avg_time_s": 25.5
+    }
+  ],
+  "operator_profile": {
+    "sample": 33,
+    "timing_buckets": {
+      "0-20s": 8,
+      "20-40s": 4,
+      "40-70s": 10,
+      "70s+": 11
+    },
+    "early_share": 0.242,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector B2",
+        "count": 12,
+        "share": 0.364
+      },
+      {
+        "zone": "Sector B3",
+        "count": 7,
+        "share": 0.212
+      },
+      {
+        "zone": "Sector B1",
+        "count": 6,
+        "share": 0.182
+      },
+      {
+        "zone": "Sector A3",
+        "count": 4,
+        "share": 0.121
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.697
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 17,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 4,
+        "40-70s": 8,
+        "70s+": 3
+      },
+      "early_share": 0.118,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B3",
+          "count": 5,
+          "share": 0.294
+        },
+        {
+          "zone": "Sector B2",
+          "count": 4,
+          "share": 0.235
+        },
+        {
+          "zone": "Sector A3",
+          "count": 2,
+          "share": 0.118
+        },
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 0.118
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.765,
+      "player": "Alkyia",
+      "team": "Karmine Corp GC",
+      "role": "unknown"
+    },
+    {
+      "sample": 12,
+      "timing_buckets": {
+        "0-20s": 6,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 6
+      },
+      "early_share": 0.5,
+      "style": "aggressive forward angles",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 8,
+          "share": 0.667
+        },
+        {
+          "zone": "Sector B1",
+          "count": 2,
+          "share": 0.167
+        },
+        {
+          "zone": "Sector B3",
+          "count": 2,
+          "share": 0.167
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.5,
+      "player": "alkyia",
+      "team": "Karmine Corp GC",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 0,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B1",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "Safiaa",
+      "team": "Karmine Corp GC",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector A3",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 1.0,
+      "player": "safiaa",
+      "team": "Karmine Corp GC",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "trapwire",
+        "zone": "Sector A2",
+        "hits": 141,
+        "sample": 339,
+        "hit_rounds": 75,
+        "share": 0.416,
+        "ci_low": 0.365,
+        "ci_high": 0.469,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+3s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "spycam",
+        "zone": "Sector B1",
+        "hits": 84,
+        "sample": 212,
+        "hit_rounds": 78,
+        "share": 0.396,
+        "ci_low": 0.333,
+        "ci_high": 0.463,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+10s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "cyber-cage",
+        "zone": "Sector B1",
+        "hits": 119,
+        "sample": 303,
+        "hit_rounds": 69,
+        "share": 0.393,
+        "ci_low": 0.339,
+        "ci_high": 0.449,
+        "confidence": "high",
+        "action": "Pre-clear Sector B1 with recon/flash around t+6s before committing.",
+        "warning": ""
+      }
+    ],
+    "adjustments": [
+      "Default with utility first into Sector B2: Operator holds it in 36% of rounds, early peek 24% (patient pixel angles)."
+    ],
+    "warnings": [],
+    "self_scout_weaknesses": [
+      "No self-tendency clears the predictability bar yet (>=45% share over >=12 samples). Keep varying setups; re-check after more matches."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

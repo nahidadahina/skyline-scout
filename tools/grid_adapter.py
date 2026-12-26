@@ -180,7 +180,8 @@ def parse_series(data_dir: Path, series_id: str, team: str,
     # is impossible, so team filtering happens in build_events using
     # the team id discovered from meta (see --team-id).
     for row in rows:
-        row["round_won"] = winners.get((row["game"], row["round_no"])) == team
+        row["winner"] = winners.get((row["game"], row["round_no"]), "")
+        row["round_won"] = row["winner"] == team
     return rows
 
 
