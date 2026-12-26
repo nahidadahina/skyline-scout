@@ -36,7 +36,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def verdict(result: dict) -> str:
     if not result["holdout_sample"]:
         return "untested"
-    return "held" if result["holdout_share"] >= 0.5 else "collapsed"
+    return ("held" if result["holdout_hits"] * 2 >= result["holdout_sample"]
+            else "collapsed")
 
 
 def main() -> None:
@@ -117,8 +118,13 @@ def main() -> None:
                       "Series majority | Cast rounds / eligible |",
                       "|---|---|---|---|---|---|---|"]
             for r in result["results"]:
+                share = (r["holdout_hits"] / r["holdout_sample"]
+                         if r["holdout_sample"] else None)
+                share_text = ("<50%" if r["verdict"] == "collapsed"
+                              and f"{share:.0%}" == "50%"
+                              else f"{share:.0%}" if share is not None else "")
                 hold = (f"{r['holdout_hits']}/{r['holdout_sample']} "
-                        f"({r['holdout_share']:.0%}, 95% CI "
+                        f"({share_text}, 95% CI "
                         f"{r['holdout_ci_low']:.0%}-"
                         f"{r['holdout_ci_high']:.0%})"
                         if r["holdout_sample"] else "no holdout casts")
@@ -133,10 +139,10 @@ def main() -> None:
         report["slices"].append(entry)
     report["verdict_totals"] = {k: totals[k] for k in
                                 ("held", "collapsed", "untested")}
-    report["tendencies_tested"] = sum(totals.values())
+    report["tendencies_tested"] = totals["held"] + totals["collapsed"]
     header = ["## Summary", "",
               f"Across {len(SLICES)} slices × 2 sides, "
-              f"{report['tendencies_tested']} frozen tendencies: "
+              f"{sum(totals.values())} frozen tendencies: "
               f"**{totals['held']} held**, **{totals['collapsed']} "
               f"collapsed**, **{totals['untested']} untested**.", "",
               "| Team | Map | Side | Train series | Holdout series | "
@@ -150,7 +156,7 @@ def main() -> None:
     (ROOT / "docs" / "VALIDATION-EXPANDED.md").write_text(
         "\n".join(lines), encoding="utf-8")
     print(f"verdict totals: {dict(totals)} over "
-          f"{report['tendencies_tested']} tendencies")
+          f"{sum(totals.values())} frozen tendencies")
     print("wrote docs/grid-validation-expanded.json and "
           "docs/VALIDATION-EXPANDED.md")
 

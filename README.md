@@ -144,6 +144,23 @@ BABYBAY 34; early 0–20s share only 9% — patient pixel angles),
 reported in its aggregate JSON and not yet folded into that
 pooled Lotus profile.
 
+**Full corpus: all 817 valid series.** `tools/corpus.py` parses every
+valid VALORANT series in the starter data in a single pass (all maps,
+both teams; same event extraction as the adapter, verified to reproduce
+all 26 slice aggregates below exactly): **1,342,453 utility casts,
+17,044 Operator engagements, 2,054 games, 40,769 rounds, 160 teams,
+13 maps**. Chronological holdout validation runs on every team×map
+slice with ≥8 series (**126 slices, 1,260 frozen tendencies: 457 held /
+282 collapsed / 521 untested**; 61.8% of the 739 tested tendencies held
+at ≥50% on unseen series, collecting 65.6% of holdout casts). Baselines
+are reported next to the headline, including a league baseline (modal
+sector of other teams, same map/side/ability: 61.2% held, 64.4% of
+casts) — at sector granularity most habits are league-wide meta, so
+tendencies carry action grades (**act 190 / watch 267 / do-not-act 282 /
+no-evidence 521**) instead of bare claims:
+[docs/CORPUS.md](docs/CORPUS.md),
+[docs/grid-corpus-summary.json](docs/grid-corpus-summary.json).
+
 **Expanded coverage: 26 team×map slices.** The unchanged pipeline
 now runs on 26 slices (209 unique series, 111,406 slice-event records summed across slices,
 6,399 rounds, 8 maps, VCT Americas + Game Changers; index in
@@ -159,9 +176,11 @@ NRG/Evil Geniuses/MIBR (98–100% → 100% on holdout) yet collapsed
 
 **Callout calibration.** GRID coordinates are game world
 coordinates; the transform to valorant-api.com minimap callouts is
-anchor-verified on Lotus/Ascent (plant/defuse/spawn distances;
-mirrored transforms fail). Sectors are labelled only at
-super-region level where homogeneous (Lotus rows = C/B/A site
+anchor-verified on 12 maps (Lotus, Ascent, Haven, Split, Bind, Pearl,
+Icebox, Fracture, Sunset, Breeze, Abyss, Corrode; plant/defuse/spawn
+distances, mirrored transforms fail; Pearl/Sunset/Breeze carry explicit
+label-anchor caveats). Sectors are labelled only at
+super-region level where homogeneous (e.g. Lotus rows = C/B/A site
 bands; Ascent columns = B/Mid/A; mixed sectors stay unlabelled) —
 method and per-sector confidence in
 [docs/callout-calibration.md](docs/callout-calibration.md),
@@ -219,6 +238,13 @@ code-style scheme:
 # 4 file(s) scanned. 4 file(s) formatted.
 ```
 
+**Junie CLI 26.12.2 (JetBrains AI Ultimate)** ran five real tasks on this
+repo: holdout-validation bug fixes (12→16 tests), the cross-team
+comparison feature (16→23), corpus-tool review + tests, expansion-tool
+review + tests, and the docs consistency checker (→52 tests, all
+passing). Full record with diffs and verification:
+[JETBRAINS_AI.md](JETBRAINS_AI.md). JetBrains Air was not used.
+
 Open the folder in PyCharm to get inspections, the unit-test runner, and
 refactoring over the typed, dependency-free codebase; the committed `.idea` folder is supporting evidence, per the hackathon's
 encouragement. See `AI_SHOWCASE.md` for the AI-assisted workflow story.
@@ -234,8 +260,11 @@ data/sample_events.csv  synthetic demo dataset
 tools/generate_sample.py  seeded data generator
 tools/grid_adapter.py     GRID starter-data adapter (real telemetry)
 tools/validate.py         chronological holdout validation (aggregates)
+tools/corpus.py           full-corpus aggregate + baselines + action grades
+tools/expand_slices.py    26-slice expansion pipeline
+tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/test_analysis.py  unit tests
+tests/                    52 unit tests (analysis, corpus, tools, docs)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

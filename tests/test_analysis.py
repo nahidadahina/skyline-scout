@@ -460,14 +460,22 @@ class ExpandedEvidenceTest(unittest.TestCase):
         # Collapses are kept, not filtered out of the report.
         self.assertGreater(verdicts["collapsed"], 0)
 
-    def test_callout_map_covers_both_maps_honestly(self):
+    def test_callout_map_covers_twelve_maps_honestly(self):
         root = Path(__file__).resolve().parent.parent
         callouts = json.loads((root / "docs/callout-map.json")
                               .read_text(encoding="utf-8"))
         by_map = {m["map"]: m for m in callouts["maps"]}
-        self.assertEqual(set(by_map), {"Lotus", "Ascent"})
+        self.assertEqual(set(by_map), {
+            "Lotus", "Ascent", "Haven", "Split", "Bind", "Pearl",
+            "Icebox", "Fracture", "Sunset", "Breeze", "Abyss",
+            "Corrode"})
         for entry in by_map.values():
             self.assertEqual(len(entry["sectors"]), 9)
+            for sector in entry["sectors"]:
+                # No single-callout claims: labels are super-region
+                # level only, mixed/empty sectors stay unlabelled.
+                self.assertIn(sector["label_confidence"], {
+                    "medium_super_region_only", "low", "very_low"})
         # Ascent C3 has no callout anchor and must stay unlabelled.
         c3 = next(s for s in by_map["Ascent"]["sectors"]
                   if s["sector"] == "Sector C3")

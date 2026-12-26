@@ -3,13 +3,15 @@
 > Submitted 2026-12-26 under the entrant's own accounts; editable
 > until the deadline. Unified edit done 2026-12-26 22:02 (Junie =
 > Yes briefly, live demo, video v3 https://youtu.be/DezLWGm1AKw).
-> QUEUED INCREMENTAL EDIT (2026-12-26 expansion sprint, paste when
-> convenient): 26 team×map slices / 209 unique series / 111,406
-> slice events / 8 maps; holdout over 260 tendencies (96 held /
-> 63 collapsed / 101 untested, 60.4% of tested held); callout
-> calibration on Lotus/Ascent (super-region labels, anchor-verified);
-> 25 unit tests. Replace the "Real GRID validation" + "Holdout
-> validation" bullets below and the test count; nothing else changes.
+> QUEUED UNIFIED EDIT (paste once, when convenient; scoring assumes
+> this is already applied): full corpus 817/817 valid series /
+> 1,342,453 utility casts / 160 teams / 13 maps; holdout on 126
+> slices, 1,260 tendencies (457 held / 282 collapsed / 521 untested,
+> 61.8% of tested held vs 61.2% league baseline); action grades
+> act 190 / watch 267 / do-not-act 282 / no-evidence 521; callout
+> calibration on 12 maps (super-region, anchor-verified); Junie five
+> real tasks; 52 unit tests. The bullets below are the paste-ready
+> text.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
 > Placement & Operator Profiler**
 > Deadline: Jan 12, 2027, 11:00 am Pacific (Jan 13, 03:00 Beijing)
@@ -48,7 +50,7 @@ those events into calls a coach can make in the veto room.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 25 unit tests.
+  exports. 52 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -64,7 +66,11 @@ those events into calls a coach can make in the veto room.
   both 100%), and a fourth slice on a second map, G2 Esports /
   Ascent (12 series, 247 rounds, 4,899 events; attack shear cast
   from one sector in 146/153 events, 95%, 95% CI 91-98%).
-  Operator engagements pooled across the three Lotus slices: 73,
+  **Full corpus:** every valid series in the starter data parsed in a
+  single pass — **817/817 series, 1,342,453 utility casts, 17,044
+  Operator engagements, 160 teams, 13 maps** (tools/corpus.py,
+  docs/CORPUS.md), verified to reproduce all 26 slice aggregates
+  exactly. Operator engagements pooled across the three Lotus slices: 73,
   G2/JAWGEMO-dominated, thin samples flagged
   (docs/operator-profile.md); the Ascent slice alone adds 87 more
   (early-peek share only 9%). The unchanged pipeline now covers
@@ -73,9 +79,9 @@ those events into calls a coach can make in the veto room.
   GRID coordinates are game world coordinates: the transform to
   valorant-api.com minimap callouts is anchor-verified on
   Lotus/Ascent (plant/defuse/spawn; mirrored transforms fail), and
-  sectors carry super-region labels only where homogeneous
-  (Lotus rows = C/B/A site bands; Ascent columns = B/Mid/A;
-  docs/callout-calibration.md).
+  sectors carry super-region labels only where homogeneous on
+  **12 calibrated maps** (Lotus rows = C/B/A site bands; Ascent
+  columns = B/Mid/A; docs/callout-calibration.md).
 - **Holdout validation:** tendencies frozen on the first 10 series
   and measured unchanged on the rest (docs/VALIDATION.md).
   Sentinels poison-cloud held (84% train → 95% holdout, 37/39);
@@ -90,7 +96,14 @@ those events into calls a coach can make in the veto room.
   docs/VALIDATION-EXPANDED.md). Attack toxic-screen is
   near-deterministic for NRG/Evil Geniuses/MIBR (98–100% → 100%)
   yet collapsed 90% → 11% for VISA KRÜ Blaze on Bind — the tool
-  reports both, which is the point.
+  reports both, which is the point. At corpus scale (126 slices with
+  >=8 series, 1,260 frozen tendencies): **457 held / 282 collapsed /
+  521 untested; 61.8% of tested tendencies held**, collecting 65.6%
+  of holdout casts — against a league baseline (other teams' modal
+  sector) of 61.2% / 64.4%, reported honestly: at sector granularity
+  most habits are league-wide meta, so every tendency carries an
+  action grade (**act 190 / watch 267 / do-not-act 282 /
+  no-evidence 521**) instead of a bare claim.
 
 ## How we built it
 Python standard library only — zero dependencies, runs offline with
@@ -136,7 +149,7 @@ Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI (JetBrains AI Ul
 - Code repository: https://github.com/nahidadahina/skyline-scout
 - Live demo (static, real aggregates): https://nahidadahina.github.io/skyline-scout/
 - Working demo: run `python3 app.py`, open http://127.0.0.1:8765
-- Demo video: https://youtu.be/peo_Wfx5_mI (119s, public)
+- Demo video: https://youtu.be/DezLWGm1AKw (v3, public)
 
 ## Methodology write-up
 Events are normalised to a 0–100 plane and assigned to named tactical

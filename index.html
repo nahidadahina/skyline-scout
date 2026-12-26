@@ -52,10 +52,13 @@
     <a href="#validation">2 · Holdout validation</a>
     <a href="#honesty">3 · Honesty box</a>
   </nav>
-  <p class="evidence" id="evidenceLine"><strong>26 team×map slices · 209 unique series · 111,406 slice-event records summed across slices · 6,399 rounds</strong>
-  across 8 maps (Lotus, Haven, Split, Bind, Ascent, Icebox, Pearl, Fracture), VCT Americas + Game Changers.
-  Headline slices: Sentinels Lotus 14 series · Cloud9 Lotus 13 · G2 Lotus 12 · G2 Ascent 12
-  (GRID starter data, aggregates only — <a href="docs/VALIDATION-EXPANDED.md">full 26-slice holdout table</a>)</p>
+  <p class="evidence" id="evidenceLine"><strong>Full corpus: 817 of 817 valid GRID series parsed · 1,342,453 utility casts ·
+  17,044 Operator engagements · 160 teams · 13 maps</strong>, with chronological holdout validation on every
+  team×map slice with ≥8 series (126 slices, 1,260 frozen tendencies).
+  Headline slices: Sentinels Lotus 14 series · Cloud9 Lotus 13 · G2 Lotus 12 · G2 Ascent 12;
+  26-slice deep dive: 209 unique series · 111,406 slice-event records summed across slices · 6,399 rounds
+  (GRID starter data, aggregates only — <a href="docs/CORPUS.md">corpus report</a> ·
+  <a href="docs/VALIDATION-EXPANDED.md">26-slice holdout table</a>)</p>
 </header>
 
 <main id="main" tabindex="-1">
@@ -108,6 +111,17 @@
     e.g. VISA KRÜ Blaze attack toxic-screen on Bind fell 90% → 11% (52/58 → 3/28) while the same
     ability is a near-deterministic habit for NRG, Evil Geniuses and MIBR (98–100% → 100%).
     Full table: <a href="docs/VALIDATION-EXPANDED.md">docs/VALIDATION-EXPANDED.md</a>.</p>
+    <h3>Corpus scale: all 817 valid series, 126 slices</h3>
+    <p class="meta">The same frozen-tendency test on every team×map slice with ≥8 series:
+    <strong>1,260 tendencies — 457 held · 282 collapsed · 521 untested</strong>; of 739 with holdout casts,
+    <strong>61.8% held</strong> at ≥50% on unseen series, collecting <strong>65.6%</strong> of holdout casts
+    (cast-weighted). Baselines, honestly: uniform-sector guessing collects 11.1%, but the modal sector of
+    <em>other</em> teams on the same map/side/ability (league baseline) already holds 61.2% and collects
+    64.4% — at 3×3 sector granularity most habits are league-wide meta, and team-specific scouting adds a
+    small edge on top. That is exactly why tendencies are graded for action:
+    <strong>act 190</strong> (held, ≥20 holdout casts, CI low ≥50%) · <strong>watch 267</strong> ·
+    <strong>do-not-act 282</strong> (collapsed) · <strong>no-evidence 521</strong>.
+    Full report: <a href="docs/CORPUS.md">docs/CORPUS.md</a>.</p>
   </section>
 
   <section class="card" id="callouts" aria-labelledby="callouts-h">
@@ -123,6 +137,9 @@
       the attack-side wall clusters at <strong>A Lobby</strong>.</li>
       <li><strong>Ascent columns are site bands:</strong> column A = B area, B = Mid, C = A area
       (Sector C3 has no callout anchor and is explicitly left unlabelled).</li>
+      <li><strong>12 maps calibrated</strong> (Lotus, Ascent, Haven, Split, Bind, Pearl, Icebox, Fracture,
+      Sunset, Breeze, Abyss, Corrode), each anchor-verified the same way; mixed or anchorless sectors stay
+      unlabelled on every map, and Pearl/Sunset/Breeze carry explicit label-anchor caveats.</li>
     </ul>
     <p class="meta">Method, anchor evidence and per-sector confidence:
     <a href="docs/callout-calibration.md">docs/callout-calibration.md</a> ·
@@ -155,7 +172,7 @@
       is hackathon-use-only with no redistribution: raw extracts stay out of the repo and only
       the aggregate JSON / charts on this page are published.</li>
       <li><strong>Cast positions, calibrated sectors.</strong> No landing locations are provided.
-      The 3×3 sector grid is now anchor-verified against real callouts on Lotus/Ascent
+      The 3×3 sector grid is now anchor-verified against real callouts on 12 maps
       (super-region labels only where homogeneous; mixed sectors stay unlabelled) — a sector is
       evidence about habits, not a precise spot to clear.</li>
       <li><strong>Thin samples are flagged, not dressed up.</strong> Operator rows are

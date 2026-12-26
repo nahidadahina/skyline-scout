@@ -66,7 +66,8 @@ submission under their own accounts. AI output was accepted only
 after tests and numeric checks passed.
 
 ## Verified Result
-- Unit tests: 23 tests, all passing after Junie round 2 below
+- Unit tests: 52 tests, all passing after Junie rounds 3-5 below
+  (23 after round 2)
   (`python3 -m unittest discover -s tests`); the inspection report in
   `docs/inspection/inspection-report.md` predates that round.
 - Planted tendency recovered end-to-end: Trapwire in B Link
@@ -114,3 +115,39 @@ after tests and numeric checks passed.
   frontend rendering check and an HTTP smoke test of the dashboard and
   unknown-ability report. Holdout headline numbers unchanged; zero
   third-party packages still holds.
+
+## Junie rounds 3-5 — corpus sprint (2026-12-26/27)
+
+Three further real Junie CLI 26.12.2 tasks, each scoped to named files,
+each independently re-verified (full suite re-run, outputs checked
+against committed aggregates):
+
+- **Round 3 — corpus tool review.** Task: review the new
+  `tools/corpus.py` (full-corpus GRID aggregate, holdout baselines,
+  action grades), add `tests/test_corpus.py`, fix real bugs without
+  changing schema/method. Junie fixed binomial extremes (p=0/p=1),
+  zero-count tendencies, tie ranking (share rounded to 3dp before
+  sample tie-break, matching `analysis.zone_tendencies`), zero
+  confidence bounds, baseline precision, missing league evidence and
+  no-holdout reports. 11 new tests; suite 36 (one pre-existing callout
+  test then updated by the agent for the 12-map expansion).
+- **Round 4 — expansion tools review.** Task: review
+  `tools/expand_slices.py` + `tools/validate_expanded.py`, add
+  `tests/test_tools.py`. Junie fixed timezone-aware series ordering,
+  unnecessary raw-file checks for frozen slices, rounded-share verdict
+  misclassification, misleading threshold display and tested-tendency
+  totals; 7 new tests, no filename collisions across the 26 slices;
+  suite 43, expansion dry-run clean (26 slices, 209 unique series).
+- **Round 5 — docs consistency checker.** Task: create
+  `tools/check_docs.py` verifying headline numbers in README/index
+  against committed aggregate JSON (exit nonzero on mismatch), plus
+  fixture tests. Junie delivered the checker (26 checks passing on the
+  real repo) and `tests/test_check_docs.py`; suite **52, all passing**.
+
+Verification independent of Junie: full suite re-run after each round
+(36 → 43 → 52 passing); corpus extraction verified to reproduce all 26
+committed slice aggregates exactly (`tools/corpus.py --check-slices`,
+26/26) before the full 817-series run; headline corpus numbers
+(1,342,453 casts, 457/282/521 verdicts, 61.8% held vs 61.2% league
+baseline) read back from `docs/grid-corpus-summary.json`. JetBrains Air
+still not used.

@@ -34,6 +34,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
+from datetime import datetime, timezone
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -96,8 +97,8 @@ def aggregate_name(slice_row) -> str:
 
 def series_for_slice(data_dir: Path, team: str, team_id: str,
                      map_name: str) -> list[str]:
-    """Series where the team played the map, ordered by started_at."""
-    earliest: dict[str, str] = {}
+    """Series ordered by started_at (naive timestamps are treated as UTC)."""
+    earliest: dict[str, datetime] = {}
     with open(data_dir / "meta" / "games.csv", newline="",
               encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
@@ -116,8 +117,12 @@ def series_for_slice(data_dir: Path, team: str, team_id: str,
                     f"team name mismatch for id {team_id}: "
                     f"registry {team!r} vs games.csv {name!r}")
             sid = row["series_id"]
-            if sid not in earliest or row["started_at"] < earliest[sid]:
-                earliest[sid] = row["started_at"]
+            started = datetime.fromisoformat(
+                row["started_at"].replace("Z", "+00:00"))
+            if started.tzinfo is None:
+                started = started.replace(tzinfo=timezone.utc)
+            if sid not in earliest or started < earliest[sid]:
+                earliest[sid] = started
     return sorted(earliest, key=lambda s: (earliest[s], s))
 
 
@@ -155,7 +160,9 @@ def main() -> None:
     unique_series = {sid for _row, series in plan for sid in series}
     print(f"{len(plan)} slices, {len(unique_series)} unique series, "
           f"{sum(len(s) for _r, s in plan)} slice-series")
-    missing = [sid for sid in sorted(unique_series)
+    needed_series = {sid for row, series in plan if not row[3]
+                     for sid in series}
+    missing = [sid for sid in sorted(needed_series)
                if not (data_dir / "val"
                        / f"events_{sid}_grid.jsonl.zst").exists()
                or not (data_dir / "val-ability-supplements"
@@ -167,7 +174,7 @@ def main() -> None:
             return
         raise SystemExit(1)
     if args.dry_run:
-        print("all series files present locally")
+        print("all required series files present locally")
         return
 
     tasks = sorted({(sid, row[2]) for row, series in plan if not row[3]
