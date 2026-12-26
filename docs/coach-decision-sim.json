@@ -1,0 +1,98 @@
+{
+  "source": "docs/grid-corpus-summary.json aggregates only; no raw GRID data",
+  "method": "Train-only prep policies scored on published holdout verdicts. Retrospective audit, not coach feedback, not match-outcome evidence. Action grades excluded as policy input (derived from holdout; circular).",
+  "tendencies": 1260,
+  "total_held": 457,
+  "policies": {
+    "naive_frequency_70": {
+      "description": "Prep every tendency with train share >= 70% (naive report)",
+      "prep_slots": 870,
+      "tested": 468,
+      "untested_unknown": 402,
+      "held": 310,
+      "wasted_collapsed": 158,
+      "precision_tested": 0.6624,
+      "holdout_cast_share": 0.7398,
+      "held_coverage": 0.6783,
+      "wasted_hours_at_15min": 39.5,
+      "wasted_hours_at_30min": 79.0,
+      "wasted_hours_at_60min": 158.0
+    },
+    "evidence_bar_70_n12": {
+      "description": "Train share >= 70% and train sample >= 12",
+      "prep_slots": 337,
+      "tested": 261,
+      "untested_unknown": 76,
+      "held": 230,
+      "wasted_collapsed": 31,
+      "precision_tested": 0.8812,
+      "holdout_cast_share": 0.7859,
+      "held_coverage": 0.5033,
+      "wasted_hours_at_15min": 7.8,
+      "wasted_hours_at_30min": 15.5,
+      "wasted_hours_at_60min": 31.0
+    },
+    "evidence_bar_70_n20": {
+      "description": "Train share >= 70% and train sample >= 20",
+      "prep_slots": 286,
+      "tested": 239,
+      "untested_unknown": 47,
+      "held": 214,
+      "wasted_collapsed": 25,
+      "precision_tested": 0.8954,
+      "holdout_cast_share": 0.7904,
+      "held_coverage": 0.4683,
+      "wasted_hours_at_15min": 6.2,
+      "wasted_hours_at_30min": 12.5,
+      "wasted_hours_at_60min": 25.0
+    },
+    "ci_bar_n12": {
+      "description": "Train Wilson CI low >= 50% and train sample >= 12",
+      "prep_slots": 420,
+      "tested": 339,
+      "untested_unknown": 81,
+      "held": 297,
+      "wasted_collapsed": 42,
+      "precision_tested": 0.8761,
+      "holdout_cast_share": 0.7323,
+      "held_coverage": 0.6499,
+      "wasted_hours_at_15min": 10.5,
+      "wasted_hours_at_30min": 21.0,
+      "wasted_hours_at_60min": 42.0
+    },
+    "league_same_evidence": {
+      "description": "League-same-zone + train >= 70% + sample >= 12 (default confirmations)",
+      "prep_slots": 227,
+      "tested": 227,
+      "untested_unknown": 0,
+      "held": 207,
+      "wasted_collapsed": 20,
+      "precision_tested": 0.9119,
+      "holdout_cast_share": 0.8037,
+      "held_coverage": 0.453,
+      "wasted_hours_at_15min": 5.0,
+      "wasted_hours_at_30min": 10.0,
+      "wasted_hours_at_60min": 20.0
+    },
+    "league_diff_evidence": {
+      "description": "League-different-zone + train >= 70% + sample >= 12 (team-specific bets)",
+      "prep_slots": 18,
+      "tested": 18,
+      "untested_unknown": 0,
+      "held": 10,
+      "wasted_collapsed": 8,
+      "precision_tested": 0.5556,
+      "holdout_cast_share": 0.5567,
+      "held_coverage": 0.0219,
+      "wasted_hours_at_15min": 2.0,
+      "wasted_hours_at_30min": 4.0,
+      "wasted_hours_at_60min": 8.0
+    }
+  },
+  "caveats": [
+    "Wasted = prepped and collapsed on holdout; untested is unknown, not wasted.",
+    "Minutes per prep slot are sensitivity assumptions (15/30/60), not measured coach time.",
+    "Precision trades against coverage: stricter bars prep less and miss held habits.",
+    "League-different-zone bets are rare and unstable at sector granularity; see callout binning."
+  ]
+}

@@ -18,7 +18,7 @@ presented with their small samples attached. And the team-specific edge
 that remains is real but modest: in an adopted external multi-feature
 experiment (proposed by a GPT reviewer, implemented and evaluated here —
 see [AI_SHOWCASE.md](AI_SHOWCASE.md)), a hierarchical team-conditional
-model beats the league-conditional baseline by **2.251% relative
+model beats the league-conditional baseline by **2.251% lower relative
 log-loss (95% CI [1.984%, 2.535%])** on 136,546 holdout casts across
 126 slices / 227 holdout series (top-1 38.780% vs 37.502%;
 [docs/feature-model.md](docs/feature-model.md), caveats included).
@@ -28,6 +28,16 @@ poison-cloud from one sector in 119/136 events (88%) on Lotus, and it
 survived unseen series (84% → 95%; [docs/VALIDATION.md](docs/VALIDATION.md)).
 
 ![Sentinels on Lotus cast-sector heatmap](docs/grid-heatmap.svg)
+
+**Coach decision simulation:** train-only prep policies scored on the
+holdout verdicts — a naive frequency report wastes 158 prep slots on
+collapsed habits (66.2% precision); an evidence bar cuts that to 31
+(88.1%). Retrospective audit, not coach feedback:
+[docs/coach-decision-sim.md](docs/coach-decision-sim.md).
+**JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + one
+JetBrains Air cloud task (PR #1 merged); the external GPT reviewer is
+credited for proposing the multi-feature experiment, implemented and
+verified here — evidence ledger in [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
 **30-second judge path:** `python3 app.py`, open
 <http://127.0.0.1:8765>, Team Nova on Harbor is preloaded — read the
@@ -338,7 +348,7 @@ tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    140 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model)
+tests/                    144 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

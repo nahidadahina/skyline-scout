@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skyline Scout">
 <meta property="og:title" content="Skyline Scout — spot what breaks from league meta, and know when not to act">
-<meta property="og:description" content="Most opponent habits are league meta (61.8% held vs 61.1% league baseline). Skyline Scout audits 1,260 tendencies on unseen series, flags 282 collapses as do-not-act, surfaces the few different-zone signals, and measures the remaining team edge (+2.251% relative log-loss vs league-conditional, 136,546 holdout casts) — with sample sizes.">
+<meta property="og:description" content="Most opponent habits are league meta (61.8% held vs 61.1% league baseline). Skyline Scout audits 1,260 tendencies on unseen series, flags 282 collapses as do-not-act, surfaces the few different-zone signals, and measures the remaining team edge (+2.251% lower relative log-loss vs league-conditional, 136,546 holdout casts) — with sample sizes.">
 <meta property="og:url" content="https://nahidadahina.github.io/skyline-scout/">
 <meta property="og:image" content="https://nahidadahina.github.io/skyline-scout/docs/grid-heatmap.svg">
 <meta property="og:image:alt" content="3x3 sector heatmap of Sentinels utility cast positions on Lotus; Sector B1 hottest with 371 casts">
@@ -41,7 +41,7 @@
   league baseline (61.8% held vs 61.1% — most habits are league meta, stated plainly).
   The team-specific edge that remains is real but modest: a hierarchical
   team-conditional model beats the league-conditional baseline by
-  <strong>2.251% relative log-loss</strong> (95% CI [1.984%, 2.535%]) on
+  <strong>2.251% lower relative log-loss</strong> (95% CI [1.984%, 2.535%]) on
   136,546 holdout casts — an adopted external experiment, caveats attached
   (<a href="docs/feature-model.md">docs/feature-model.md</a>).</p>
 
@@ -53,7 +53,7 @@
     <li class="big"><span class="num">173</span>
       <span class="cap">same-zone act habits = default confirmations<br>generic prep already covers them</span></li>
     <li class="big"><span class="num">+2.25%</span>
-      <span class="cap">relative log-loss gain, hierarchical team-conditional vs league-conditional<br>2.251% (95% CI [1.984%, 2.535%]) · 136,546 holdout casts, 126 slices, 227 series</span></li>
+      <span class="cap">lower relative log-loss (gain), hierarchical team-conditional vs league-conditional<br>2.251% (95% CI [1.984%, 2.535%]) · 136,546 holdout casts, 126 slices, 227 series</span></li>
     <li class="big"><span class="num">817/817</span>
       <span class="cap">GRID series audited · 1,342,453 casts<br>1,260 tendencies frozen, tested unseen</span></li>
   </ul>
@@ -61,7 +61,7 @@
     <span class="judge-nav-label">30-second tour:</span>
     <a href="#tendencies">1 · Tendency cards</a>
     <a href="#act-cases">2 · Deviations + do-not-act</a>
-    <a href="#replay">3 · Replay prototype</a>
+    <a href="#replay">3 · Aggregate explorer</a>
     <a href="#honesty">4 · Honesty box</a>
   </nav>
   <p class="evidence" id="evidenceLine"><strong>Full corpus: 817 of 817 valid GRID series parsed · 1,342,453 utility casts ·
@@ -175,6 +175,23 @@
     <a href="docs/act-cases.md">docs/act-cases.md</a> · <a href="docs/act-cases.json">act-cases.json</a>.</p>
   </section>
 
+  <section class="card" id="decision-sim" aria-labelledby="decision-sim-h">
+    <h2 id="decision-sim-h">Coach decision simulation <span class="hint">what prep rules would have cost — retrospective audit, not coach feedback</span></h2>
+    <p class="meta">Train-only prep policies scored on the same holdout verdicts (action grades excluded as
+    input — they derive from holdout, so that would be circular). A naive frequency report
+    (train share ≥70%) preps <strong>870</strong> tendencies and <strong>158</strong> of the 468 testable
+    ones collapsed (<strong>66.2% precision</strong>). Adding a sample bar (≥12) cuts wasted prep slots
+    <strong>158 → 31</strong> at <strong>88.1% precision</strong>; a CI bar (train Wilson low ≥50%, n≥12)
+    keeps 65.0% coverage of held habits at 87.6% precision. Minutes-per-slot costs are labelled
+    sensitivity assumptions, not measured coach time:
+    <a href="docs/coach-decision-sim.md">docs/coach-decision-sim.md</a>.</p>
+    <p class="meta"><strong>Built with JetBrains:</strong> PyCharm IDE workflow, six scoped Junie CLI tasks
+    (bug fixes + features, each re-verified), and one JetBrains Air cloud task merged as PR #1.
+    An external GPT reviewer proposed the multi-feature experiment; it was implemented, tested and
+    documented here and is credited as a reviewer contribution, not hidden:
+    <a href="JETBRAINS_AI.md">JETBRAINS_AI.md</a> · <a href="AI_SHOWCASE.md">AI_SHOWCASE.md</a>.</p>
+  </section>
+
   <section class="card" id="callouts" aria-labelledby="callouts-h">
     <h2 id="callouts-h">Callout calibration <span class="hint">sectors anchored to real map regions, with the uncertainty stated</span></h2>
     <p class="meta">GRID coordinates are game world coordinates. We verified the transform to
@@ -203,14 +220,14 @@
     <img class="heatmap" src="docs/grid-heatmap.svg" width="600" height="430" loading="lazy"
          alt="3x3 sector grid heatmap of Sentinels utility cast positions on Lotus; Sector B1 hottest with 371 casts, B2 with 145">
     <figcaption class="meta">Cast-sector heatmap, Sentinels on Lotus (GRID aggregates).
-    Positions are <strong>cast positions</strong> — GRID does not provide landing
+    Positions are <strong>ability cast origins</strong> — GRID does not provide landing
     locations, so this shows where utility is thrown from, not where it lands. Sectors are a
     neutral 3×3 grid (A1–C3), <strong>not calibrated map callouts</strong>.</figcaption>
     </figure>
   </section>
 
   <section class="card" id="replay" aria-labelledby="replay-h">
-    <h2 id="replay-h">Cast-timeline scrubbing
+    <h2 id="replay-h">Aggregate Tendencies Explorer — cast-timeline scrubbing
       <span class="hint" id="replayModeBadge">AGGREGATE · public counts, not a single round</span></h2>
     <p class="meta"><strong>Default — aggregate timeline (public):</strong> Sentinels'
     defensive utility casts on Lotus across the whole slice, binned by real cast time

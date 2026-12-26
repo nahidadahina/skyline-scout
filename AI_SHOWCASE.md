@@ -4,6 +4,19 @@
 > below actually happened and is checkable in this repository;
 > pending items are labelled pending.
 
+## JetBrains evidence chain (30-second Bonus check)
+
+| Step | JetBrains tool | Verified outcome |
+|---|---|---|
+| IDE development | PyCharm Community 2025.2.3, committed `.idea/` + inspection report | Reproducible IDE workflow; formatter output logged, not dressed up as AI |
+| Junie CLI task 1 | Junie 26.12.2, AI Ultimate | Holdout review: split/count/CI bugs fixed, 12 -> 16 tests |
+| Junie CLI tasks 2-6 | Junie, scoped per task | Cross-team comparison, corpus/expansion reviews, docs checker, replay core; suite to 76, each re-verified |
+| JetBrains Air | Entrant-run cloud task, only this repo authorized | Operator-profiling review, PR #1 merged, 76 -> 81 tests, no production bug claimed |
+| Human oversight | Entrant + agent review | AI claims accepted only after tests/numeric checks; collapsed habits and baseline caveats kept in-product |
+| External reviewers | GPT/Gemini panel (relay-claimed identities) | Reviewers, not the workflow engine: GPT proposed the multi-feature experiment; implementation, evaluation and caveats were done and documented here |
+
+Full ledger with per-task scope and test deltas: JETBRAINS_AI.md.
+
 ## The setup
 
 One human entrant, one AI coding agent (Muse), **PyCharm Community
@@ -76,8 +89,8 @@ principle — **no tactical claim without visible evidence**.
    GPT reviewer proposed a multi-feature hierarchical team-conditional
    model (map/side, ability, phase, half, score state, pistol cycle)
    against the league-conditional baseline. We implemented, ran and
-   documented it rather than claiming the idea: **2.251% relative
-   log-loss gain (95% CI [1.984%, 2.535%])** on 136,546 holdout casts
+   documented it rather than claiming the idea: **2.251% lower relative
+   log-loss (95% CI [1.984%, 2.535%])** on 136,546 holdout casts
    (126 slices, 227 holdout series; top-1 38.780% vs 37.502%;
    [docs/feature-model.md](docs/feature-model.md)). The write-up keeps
    the caveats attached — opponent-conditioned league baseline,
@@ -97,7 +110,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (140 tests) runnable from the IDE.
+  unit-test suite (144 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and
