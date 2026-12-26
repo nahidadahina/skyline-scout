@@ -67,3 +67,25 @@ Chronological holdout: tendencies are frozen on the first 10 series and measured
 | poison-cloud | Sector A3 | 48/82 (58%) | 9/17 (53%, 95% CI 31%-74%) | 5/12 | 57/119 |
 | dimensional-drift | Sector A2 | 8/14 (57%) | 0/3 (0%, 95% CI 0%-56%) | 3/10 | 8/119 |
 | fast-lane | Sector A3 | 5/10 (50%) | no holdout casts | 0/1 | 5/119 |
+
+## G2 Esports — Ascent
+
+### defense (train 10 series → holdout 2)
+
+| Ability | Zone | Train | Holdout | Series majority | Cast rounds / eligible |
+|---|---|---|---|---|---|
+| dimensional-drift | Sector B1 | 1/1 (100%) | 0/1 (0%, 95% CI 0%-79%) | 1/2 | 1/103 |
+| zero-point | Sector C2 | 56/95 (59%) | no holdout casts | 5/6 | 42/103 |
+| razorvine | Sector A1 | 107/184 (58%) | 19/36 (53%, 95% CI 37%-68%) | 7/12 | 70/103 |
+| gatecrash | Sector B1 | 25/48 (52%) | 20/42 (48%, 95% CI 33%-62%) | 2/6 | 36/103 |
+| frag-ment | Sector C2 | 19/37 (51%) | no holdout casts | 3/6 | 19/103 |
+
+### attack (train 10 series → holdout 2)
+
+| Ability | Zone | Train | Holdout | Series majority | Cast rounds / eligible |
+|---|---|---|---|---|---|
+| shear | Sector A2 | 124/129 (96%) | 22/24 (92%, 95% CI 74%-98%) | 12/12 | 136/144 |
+| hunter's-fury | Sector A2 | 5/6 (83%) | 2/2 (100%, 95% CI 34%-100%) | 5/6 | 7/144 |
+| armageddon | Sector C2 | 6/8 (75%) | no holdout casts | 4/6 | 6/144 |
+| dimensional-drift | Sector A2 | 5/7 (71%) | 0/3 (0%, 95% CI 0%-56%) | 2/6 | 5/144 |
+| shrouded-step | Sector C2 | 58/88 (66%) | 7/16 (44%, 95% CI 23%-67%) | 7/12 | 57/144 |

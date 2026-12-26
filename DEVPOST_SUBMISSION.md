@@ -3,8 +3,9 @@
 > Submitted 2026-12-26 under the entrant's own accounts; editable
 > until the deadline. QUEUED FOR UNIFIED EDIT (do not edit Devpost
 > piecemeal): Junie = Yes; AI tools text with Junie CLI evidence;
-> 16 tests; three GRID slices incl. G2; Operator pooled 73 with
-> dominance caveat; holdout sentence incl. G2; live demo URL
+> 23 tests; four GRID slices incl. G2 Lotus + G2 Ascent (second
+> map); Operator pooled 73 (Lotus slices) with dominance caveat,
+> Ascent 87 separate; holdout sentence incl. G2 Ascent; live demo URL
 > https://nahidadahina.github.io/skyline-scout/ (after Pages enabled);
 > coach brief example link.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
@@ -45,7 +46,7 @@ those events into calls a coach can make in the veto room.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 16 unit tests.
+  exports. 23 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -58,14 +59,22 @@ those events into calls a coach can make in the veto room.
   Lotus (13 series, 289 rounds, 4,985 events), and a third slice
   G2 Esports / Lotus (12 series, 265 rounds, 4,846 events;
   defensive toxic-screen 146/146 and attack toxic-screen 119/119,
-  both 100%). Operator engagements pooled across slices: 73,
-  G2/JAWGEMO-dominated, thin samples flagged (docs/operator-profile.md).
+  both 100%), and a fourth slice on a second map, G2 Esports /
+  Ascent (12 series, 247 rounds, 4,899 events; attack shear cast
+  from one sector in 146/153 events, 95%, 95% CI 91-98%).
+  Operator engagements pooled across the three Lotus slices: 73,
+  G2/JAWGEMO-dominated, thin samples flagged
+  (docs/operator-profile.md); the Ascent slice alone adds 87 more
+  (early-peek share only 9%).
 - **Holdout validation:** tendencies frozen on the first 10 series
   and measured unchanged on the rest (docs/VALIDATION.md).
   Sentinels poison-cloud held (84% train → 95% holdout, 37/39);
   Cloud9 boom-bot collapsed (76% → 25%) and stays in the table;
   G2 toxic-screen held at 100% on both sides while dimensional-drift
-  collapsed 57% → 0/3, also kept.
+  collapsed 57% → 0/3, also kept. On Ascent (second map) attack
+  shear held 96% → 92% (22/24) while dimensional-drift again
+  collapsed 71% → 0/3 and defensive zero-point/frag-ment had no
+  holdout casts after a composition change — all kept in the table.
 
 ## How we built it
 Python standard library only — zero dependencies, runs offline with
@@ -101,8 +110,8 @@ Every number in Skyline Scout carries its sample size.
 ## What's next
 Calibrated real-map callouts replacing the neutral sector grid (one
 map verified with a coach before expanding), round-by-round replay
-scrubbing, and more GRID slices (more teams/maps, attack-side
-executes) through the same adapter.
+scrubbing, and more GRID slices (more teams, further maps beyond
+Lotus/Ascent, attack-side executes) through the same adapter.
 
 ## Built with
 Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI (JetBrains AI Ultimate).

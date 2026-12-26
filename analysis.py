@@ -226,6 +226,73 @@ def filter_events(events: list[Event], team: str = "", map_name: str = "",
             and (not player or e.player == player)]
 
 
+def _comparison_row(team: str, events: list[Event]) -> dict:
+    """Summarise the most frequent zone, retaining empty samples as unknown."""
+    row = {
+        "team": team, "zone": None, "hits": 0, "sample": len(events),
+        "hit_rounds": 0, "sample_rounds": 0, "share": None,
+        "ci_low": None, "ci_high": None, "avg_time_s": None,
+    }
+    if not events:
+        return row
+    counts = Counter(e.zone for e in events)
+    zone = min(counts, key=lambda name: (-counts[name], name))
+    hits = [e for e in events if e.zone == zone]
+    low, high = wilson_interval(len(hits), len(events))
+    row.update({
+        "zone": zone,
+        "hits": len(hits),
+        "hit_rounds": len({(e.match_id, e.round_no) for e in hits}),
+        "sample_rounds": len({(e.match_id, e.round_no) for e in events}),
+        "share": round(len(hits) / len(events), 3),
+        "ci_low": round(low, 3),
+        "ci_high": round(high, 3),
+        "avg_time_s": round(sum(e.round_time_s for e in hits) / len(hits), 1),
+    })
+    return row
+
+
+def compare_ability_across_teams(events: list[Event], ability: str = "",
+                                 map_name: str = "", side: str = "") -> dict:
+    """Compare each team's top zone for an ability with the pooled top zone.
+
+    Shares describe each row's own top zone, which may differ between teams.
+    Confidence interval overlap is descriptive, not a significance test.
+    """
+    filtered = filter_events(events, map_name=map_name, side=side)
+    by_ability: dict[str, list[Event]] = defaultdict(list)
+    for event in filtered:
+        if event.event_type == "utility":
+            by_ability[event.ability].append(event)
+    abilities = [{"ability": name,
+                  "teams_with_sample": len({e.team for e in group}),
+                  "pooled_sample": len(group)}
+                 for name, group in by_ability.items()]
+    abilities.sort(key=lambda item: (-item["teams_with_sample"],
+                                     -item["pooled_sample"], item["ability"]))
+    if not ability and abilities:
+        ability = abilities[0]["ability"]
+    selected = by_ability.get(ability, [])
+    by_team: dict[str, list[Event]] = defaultdict(list)
+    for event in selected:
+        by_team[event.team].append(event)
+    pooled = _comparison_row("All teams (pooled)", selected)
+    teams = []
+    for team in sorted({e.team for e in filtered}):
+        row = _comparison_row(team, by_team.get(team, []))
+        if row["share"] is None or pooled["share"] is None:
+            row["delta_vs_pooled"] = None
+            row["ci_overlaps_pooled"] = None
+        else:
+            row["delta_vs_pooled"] = round(row["share"] - pooled["share"], 3)
+            row["ci_overlaps_pooled"] = (
+                row["ci_low"] <= pooled["ci_high"]
+                and pooled["ci_low"] <= row["ci_high"])
+        teams.append(row)
+    return {"ability": ability, "map": map_name, "side": side,
+            "abilities": abilities, "teams": teams, "pooled": pooled}
+
+
 def heatmap_grid(events: list[Event], bins: int = 20) -> list[list[int]]:
     """Bin event coordinates into a bins x bins density grid (row = y)."""
     grid = [[0] * bins for _ in range(bins)]
@@ -543,7 +610,8 @@ def tactical_brief_card(tendencies: list[dict], profile: dict,
 
 
 def analyze(events: list[Event], team: str = "", map_name: str = "",
-            side: str = "", player: str = "", mode: str = "opponent") -> dict:
+            side: str = "", player: str = "", mode: str = "opponent",
+            ability: str = "") -> dict:
     """Full coach report for one filter selection, JSON-serialisable.
 
     mode="opponent" yields anti-strat calls; mode="self" yields
@@ -559,7 +627,7 @@ def analyze(events: list[Event], team: str = "", map_name: str = "",
     rounds = {(e.match_id, e.round_no) for e in selected}
     return {
         "filters": {"team": team, "map": map_name, "side": side,
-                    "player": player, "mode": mode},
+                    "player": player, "mode": mode, "ability": ability},
         "evidence": {
             "events": len(selected),
             "rounds": len(rounds),
@@ -573,6 +641,8 @@ def analyze(events: list[Event], team: str = "", map_name: str = "",
                              "time_s": e.round_time_s}
                             for e in selected if e.event_type == "operator"],
         "tendencies": tendencies,
+        "cross_team_comparison": compare_ability_across_teams(
+            events, ability=ability, map_name=map_name, side=side),
         "operator_profile": profile,
         "operator_profiles_by_player": operator_profiles_by_player(selected),
         "has_player_identity": any(e.player for e in selected),

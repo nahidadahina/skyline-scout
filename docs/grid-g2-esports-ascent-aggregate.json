@@ -1,0 +1,374 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+  "team": "G2 Esports",
+  "map": "Ascent",
+  "side": "",
+  "series_requested": [
+    "2775955",
+    "2775962",
+    "2775968",
+    "2775988",
+    "2775993",
+    "2775994",
+    "2819681",
+    "2819682",
+    "2819692",
+    "2819698",
+    "2819704",
+    "2843071"
+  ],
+  "series_note": "series_requested is the adapter input list; evidence.matches is the number of series that actually produced events for this team/map.",
+  "evidence": {
+    "events": 4899,
+    "rounds": 247,
+    "matches": 12,
+    "utility_events": 4812,
+    "operator_events": 87
+  },
+  "tendencies": [
+    {
+      "ability": "shear",
+      "zone": "Sector A2",
+      "hits": 161,
+      "sample": 274,
+      "hit_rounds": 151,
+      "sample_rounds": 241,
+      "players": [
+        "JonahP",
+        "leaf"
+      ],
+      "share": 0.588,
+      "ci_low": 0.528,
+      "ci_high": 0.644,
+      "round_win_rate": 0.578,
+      "avg_time_s": 0.3
+    },
+    {
+      "ability": "hunter's-fury",
+      "zone": "Sector A2",
+      "hits": 7,
+      "sample": 12,
+      "hit_rounds": 7,
+      "sample_rounds": 12,
+      "players": [
+        "trent"
+      ],
+      "share": 0.583,
+      "ci_low": 0.32,
+      "ci_high": 0.807,
+      "round_win_rate": 0.571,
+      "avg_time_s": 56.7
+    },
+    {
+      "ability": "armageddon",
+      "zone": "Sector C2",
+      "hits": 7,
+      "sample": 14,
+      "hit_rounds": 7,
+      "sample_rounds": 14,
+      "players": [
+        "trent"
+      ],
+      "share": 0.5,
+      "ci_low": 0.268,
+      "ci_high": 0.732,
+      "round_win_rate": 0.286,
+      "avg_time_s": 33.4
+    },
+    {
+      "ability": "shrouded-step",
+      "zone": "Sector C2",
+      "hits": 72,
+      "sample": 146,
+      "hit_rounds": 64,
+      "sample_rounds": 106,
+      "players": [
+        "valyn"
+      ],
+      "share": 0.493,
+      "ci_low": 0.413,
+      "ci_high": 0.573,
+      "round_win_rate": 0.611,
+      "avg_time_s": 20.1
+    },
+    {
+      "ability": "zero-point",
+      "zone": "Sector C2",
+      "hits": 91,
+      "sample": 209,
+      "hit_rounds": 72,
+      "sample_rounds": 127,
+      "players": [
+        "JonahP"
+      ],
+      "share": 0.435,
+      "ci_low": 0.37,
+      "ci_high": 0.503,
+      "round_win_rate": 0.615,
+      "avg_time_s": 23.7
+    }
+  ],
+  "operator_profile": {
+    "sample": 87,
+    "timing_buckets": {
+      "0-20s": 8,
+      "20-40s": 18,
+      "40-70s": 39,
+      "70s+": 22
+    },
+    "early_share": 0.092,
+    "style": "patient pixel angles",
+    "top_zones": [
+      {
+        "zone": "Sector C1",
+        "count": 19,
+        "share": 0.218
+      },
+      {
+        "zone": "Sector B2",
+        "count": 18,
+        "share": 0.207
+      },
+      {
+        "zone": "Sector A1",
+        "count": 16,
+        "share": 0.184
+      },
+      {
+        "zone": "Sector C2",
+        "count": 12,
+        "share": 0.138
+      }
+    ],
+    "primary_role": "unknown",
+    "round_win_rate": 0.701
+  },
+  "operator_profiles_by_player": [
+    {
+      "sample": 35,
+      "timing_buckets": {
+        "0-20s": 6,
+        "20-40s": 12,
+        "40-70s": 11,
+        "70s+": 6
+      },
+      "early_share": 0.171,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 11,
+          "share": 0.314
+        },
+        {
+          "zone": "Sector B2",
+          "count": 10,
+          "share": 0.286
+        },
+        {
+          "zone": "Sector B1",
+          "count": 6,
+          "share": 0.171
+        },
+        {
+          "zone": "Sector A1",
+          "count": 6,
+          "share": 0.171
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.771,
+      "player": "JAWGEMO",
+      "team": "G2 Esports",
+      "role": "unknown"
+    },
+    {
+      "sample": 34,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 4,
+        "40-70s": 18,
+        "70s+": 12
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C1",
+          "count": 8,
+          "share": 0.235
+        },
+        {
+          "zone": "Sector A2",
+          "count": 8,
+          "share": 0.235
+        },
+        {
+          "zone": "Sector A1",
+          "count": 8,
+          "share": 0.235
+        },
+        {
+          "zone": "Sector B2",
+          "count": 4,
+          "share": 0.118
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.706,
+      "player": "BABYBAY",
+      "team": "G2 Esports",
+      "role": "unknown"
+    },
+    {
+      "sample": 12,
+      "timing_buckets": {
+        "0-20s": 2,
+        "20-40s": 2,
+        "40-70s": 6,
+        "70s+": 2
+      },
+      "early_share": 0.167,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 6,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector A2",
+          "count": 2,
+          "share": 0.167
+        },
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.167
+        },
+        {
+          "zone": "Sector B1",
+          "count": 2,
+          "share": 0.167
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.667,
+      "player": "leaf",
+      "team": "G2 Esports",
+      "role": "unknown"
+    },
+    {
+      "sample": 4,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 2,
+        "70s+": 2
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector B2",
+          "count": 2,
+          "share": 0.5
+        },
+        {
+          "zone": "Sector A1",
+          "count": 2,
+          "share": 0.5
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.5,
+      "player": "Player 1",
+      "team": "G2 Esports",
+      "role": "unknown"
+    },
+    {
+      "sample": 2,
+      "timing_buckets": {
+        "0-20s": 0,
+        "20-40s": 0,
+        "40-70s": 2,
+        "70s+": 0
+      },
+      "early_share": 0.0,
+      "style": "patient pixel angles",
+      "top_zones": [
+        {
+          "zone": "Sector C2",
+          "count": 2,
+          "share": 1.0
+        }
+      ],
+      "primary_role": "unknown",
+      "round_win_rate": 0.0,
+      "player": "JonahP",
+      "team": "G2 Esports",
+      "role": "unknown"
+    }
+  ],
+  "brief_card": {
+    "mode": "opponent",
+    "top_tendencies": [
+      {
+        "ability": "shear",
+        "zone": "Sector A2",
+        "hits": 161,
+        "sample": 274,
+        "hit_rounds": 151,
+        "share": 0.588,
+        "ci_low": 0.528,
+        "ci_high": 0.644,
+        "confidence": "high",
+        "action": "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+        "warning": ""
+      },
+      {
+        "ability": "hunter's-fury",
+        "zone": "Sector A2",
+        "hits": 7,
+        "sample": 12,
+        "hit_rounds": 7,
+        "share": 0.583,
+        "ci_low": 0.32,
+        "ci_high": 0.807,
+        "confidence": "low",
+        "action": "Pre-clear Sector A2 with recon/flash around t+57s before committing.",
+        "warning": "Low sample (12 events): treat as a hypothesis, scout more rounds before committing."
+      },
+      {
+        "ability": "armageddon",
+        "zone": "Sector C2",
+        "hits": 7,
+        "sample": 14,
+        "hit_rounds": 7,
+        "share": 0.5,
+        "ci_low": 0.268,
+        "ci_high": 0.732,
+        "confidence": "low",
+        "action": "Pre-clear Sector C2 with recon/flash around t+33s before committing.",
+        "warning": "Low sample (14 events): treat as a hypothesis, scout more rounds before committing."
+      }
+    ],
+    "adjustments": [
+      "Pre-clear Sector A2 with recon/flash around t+0s before committing.",
+      "Pre-clear Sector A2 with recon/flash around t+57s before committing.",
+      "Pre-clear Sector C2 with recon/flash around t+33s before committing.",
+      "Default with utility first into Sector C1: Operator holds it in 22% of rounds, early peek 9% (patient pixel angles)."
+    ],
+    "warnings": [
+      "hunter's-fury in Sector A2: Low sample (12 events): treat as a hypothesis, scout more rounds before committing.",
+      "armageddon in Sector C2: Low sample (14 events): treat as a hypothesis, scout more rounds before committing."
+    ],
+    "self_scout_weaknesses": [
+      "Predictable: our shear sits in Sector A2 in 161/274 events (59%, 95% CI 53%-64%). An opponent who scouted us will pre-clear Sector A2 around t+0s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our hunter's-fury sits in Sector A2 in 7/12 events (58%, 95% CI 32%-81%). An opponent who scouted us will pre-clear Sector A2 around t+57s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our armageddon sits in Sector C2 in 7/14 events (50%, 95% CI 27%-73%). An opponent who scouted us will pre-clear Sector C2 around t+33s. Practise a second setup and vary timing before this becomes a free read.",
+      "Predictable: our shrouded-step sits in Sector C2 in 72/146 events (49%, 95% CI 41%-57%). An opponent who scouted us will pre-clear Sector C2 around t+20s. Practise a second setup and vary timing before this becomes a free read."
+    ]
+  },
+  "note": "Utility positions are cast positions (GRID does not provide landing locations). Operator rows are Operator damage/kill engagements, not claimed setups. Zones are a neutral 3x3 sector grid, not calibrated callouts."
+}

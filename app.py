@@ -51,7 +51,8 @@ class Handler(BaseHTTPRequestHandler):
                                  map_name=q.get("map", [""])[0],
                                  side=q.get("side", [""])[0],
                                  player=q.get("player", [""])[0],
-                                 mode=q.get("mode", ["opponent"])[0])
+                                 mode=q.get("mode", ["opponent"])[0],
+                                 ability=q.get("ability", [""])[0])
             except ValueError as exc:
                 self._json({"error": str(exc)}, 400)
                 return

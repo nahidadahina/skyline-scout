@@ -157,12 +157,79 @@ function renderPlayers(report) {
         round win rate ${pct(p.round_win_rate)}</div></div>`).join("");
 }
 
+function renderComparison(report) {
+  const comparison = report.cross_team_comparison;
+  const sel = $("abilitySel"), box = $("comparisonPanel");
+  const current = sel.value;
+  const abilities = Array.isArray(comparison?.abilities) ? comparison.abilities : [];
+  sel.innerHTML = "";
+  abilities.forEach((item) => {
+    if (!item?.ability) return;
+    const option = document.createElement("option");
+    const count = item.teams_with_sample;
+    option.value = item.ability;
+    option.textContent = `${item.ability} (${count} ${count === 1 ? "team" : "teams"} · n=${item.pooled_sample})`;
+    sel.appendChild(option);
+  });
+  const values = Array.from(sel.options, (option) => option.value);
+  const selected = current || comparison?.ability || "";
+  if (selected && !values.includes(selected)) {
+    const option = document.createElement("option");
+    option.value = selected; option.textContent = `${selected} (no sample)`;
+    sel.appendChild(option);
+  } else if (!selected) {
+    const option = document.createElement("option");
+    option.value = ""; option.textContent = "No abilities available";
+    sel.appendChild(option);
+  }
+  sel.value = selected;
+  sel.disabled = !selected && !values.length;
+
+  const teams = Array.isArray(comparison?.teams) ? comparison.teams
+    : Array.isArray(comparison?.rows) ? comparison.rows : [];
+  const pooled = comparison?.pooled;
+  if (!teams.length && !pooled) {
+    box.innerHTML = "<p class='meta'>No cross-team comparison available for these filters.</p>";
+    return;
+  }
+  function row(t, isPooled) {
+    const name = t.team || (isPooled ? "All teams (pooled)" : "Unknown team");
+    if (!Number.isFinite(t.sample) || t.sample <= 0 || !Number.isFinite(t.share)) {
+      const message = t.sample === 0 ? "No sample for this ability — not 0%." : "Comparison data unavailable.";
+      return `<div class="tendency comparison-row${isPooled ? " pooled" : ""}">
+        <div class="head"><strong>${name}</strong></div>
+        <div class="meta">${message}</div></div>`;
+    }
+    const share = Math.max(0, Math.min(1, t.share));
+    const hasCI = Number.isFinite(t.ci_low) && Number.isFinite(t.ci_high);
+    const low = hasCI ? Math.max(0, Math.min(1, t.ci_low)) : 0;
+    const high = hasCI ? Math.max(low, Math.min(1, t.ci_high)) : 0;
+    const rounds = Number.isFinite(t.hit_rounds)
+      ? ` (${t.hit_rounds}${Number.isFinite(t.sample_rounds) ? `/${t.sample_rounds}` : ""} distinct rounds)` : "";
+    const delta = Number.isFinite(t.delta_vs_pooled)
+      ? ` · Δ vs pooled ${t.delta_vs_pooled > 0 ? "+" : ""}${(t.delta_vs_pooled * 100).toFixed(1)} pp` : "";
+    return `<div class="tendency comparison-row${isPooled ? " pooled" : ""}">
+      <div class="head"><span><strong>${name}</strong> → ${t.zone || "Unknown zone"}</span>
+        <span class="share">${pct(share)}</span></div>
+      <div class="bar"><div class="fill" style="width:${share * 100}%"></div>
+        ${hasCI ? `<div class="ci" style="left:${low * 100}%;width:${(high - low) * 100}%"></div>` : ""}</div>
+      <div class="meta">${Number.isFinite(t.hits) ? t.hits : "–"}/${t.sample} events${rounds} ·
+        ${hasCI ? `95% CI ${pct(low)}–${pct(high)}` : "CI unavailable"}${delta}</div></div>`;
+  }
+  box.innerHTML = teams.filter((t) => t && typeof t === "object").map((t) => row(t, false)).join("") +
+    (pooled && typeof pooled === "object" ? row(pooled, true) : "");
+  if (!box.innerHTML) box.innerHTML = "<p class='meta'>No cross-team comparison available for these filters.</p>";
+}
+
+let refreshId = 0;
 async function refresh() {
+  const id = ++refreshId;
   const params = new URLSearchParams({
     team: $("teamSel").value, map: $("mapSel").value, side: $("sideSel").value,
-    player: $("playerSel").value, mode: $("modeSel").value,
+    player: $("playerSel").value, mode: $("modeSel").value, ability: $("abilitySel").value,
   });
   const report = await (await fetch("/api/report?" + params)).json();
+  if (id !== refreshId) return;
   lastReport = report;
   $("datasetLabel").textContent = report.dataset;
   fillSelect($("teamSel"), report.facets.teams, "All opponents");
@@ -183,6 +250,7 @@ async function refresh() {
   drawMap(report);
   renderBrief(report);
   renderTendencies(report);
+  renderComparison(report);
   renderOperator(report);
   renderPlayers(report);
   $("antiTitle").textContent = report.filters.mode === "self"
@@ -193,7 +261,7 @@ async function refresh() {
   $("antiList").innerHTML = report.anti_strat.map((c) => `<li>${c}</li>`).join("");
 }
 
-["teamSel", "mapSel", "sideSel", "playerSel", "modeSel"].forEach((id) =>
+["teamSel", "mapSel", "sideSel", "playerSel", "modeSel", "abilitySel"].forEach((id) =>
   $(id).addEventListener("change", refresh));
 
 $("csvInput").addEventListener("change", async (ev) => {
@@ -203,7 +271,9 @@ $("csvInput").addEventListener("change", async (ev) => {
   const data = await res.json();
   if (!res.ok) { alert("Import failed: " + data.error); return; }
   $("teamSel").value = ""; $("mapSel").value = ""; $("sideSel").value = "";
-  $("playerSel").value = "";
+  $("playerSel").value = ""; $("abilitySel").value = "";
+  await refresh();
+  $("abilitySel").value = "";
   refresh();
 });
 
@@ -217,7 +287,10 @@ $("exportBtn").addEventListener("click", () => {
   URL.revokeObjectURL(a.href);
 });
 
-refresh().then(refresh); // second pass applies default team/map selection
+refresh().then(() => { // second pass applies default team/map selection
+  $("abilitySel").value = "";
+  return refresh();
+});
 
 $("pngBtn").addEventListener("click", () => {
   // Compose a shareable brief image: heatmap + provenance footer.

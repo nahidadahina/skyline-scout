@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from analysis import (analyze, anti_strat, heatmap_grid,
+from analysis import (analyze, anti_strat, compare_ability_across_teams, heatmap_grid,
                       holdout_validation, operator_profiles_by_player,
                       parse_csv, self_scout, tactical_brief_card,
                       wilson_interval, zone_tendencies)
@@ -71,6 +71,155 @@ class TestAnalysis(unittest.TestCase):
                          "aggressive forward angles")
         calls = anti_strat(report["tendencies"], report["operator_profile"])
         self.assertTrue(any("Operator watch" in c for c in calls))
+
+
+class TestCrossTeamComparison(unittest.TestCase):
+    def test_cross_team_top_zones_and_intervals(self) -> None:
+        events = parse_csv(make_csv([
+            "M1,1,Alpha,Harbor,defense,utility,Trapwire,Sentinel,15,25,10,1",
+            "M2,1,Alpha,Harbor,defense,utility,Trapwire,Sentinel,15,25,14,1",
+            "M1,1,Alpha,Harbor,defense,utility,Trapwire,Sentinel,70,55,20,1",
+            "M1,2,Alpha,Harbor,defense,utility,Trapwire,Sentinel,70,55,22,1",
+            "M1,1,Beta,Harbor,defense,utility,Trapwire,Sentinel,75,80,5,1",
+            "M1,1,Beta,Harbor,defense,utility,Trapwire,Sentinel,75,80,7,1",
+            "M1,2,Beta,Harbor,defense,utility,Trapwire,Sentinel,75,80,9,1",
+            "M1,3,Beta,Harbor,defense,utility,Trapwire,Sentinel,15,25,11,1",
+            "M1,1,Gamma,Harbor,defense,utility,Trapwire,Sentinel,45,20,5,1",
+            "M1,2,Gamma,Harbor,defense,utility,Trapwire,Sentinel,70,55,8,1",
+            "M1,3,Gamma,Harbor,defense,utility,Trapwire,Sentinel,70,55,12,1",
+        ]))
+        result = compare_ability_across_teams(events, ability="Trapwire")
+        self.assertEqual([row["team"] for row in result["teams"]],
+                         ["Alpha", "Beta", "Gamma"])
+        for row, zone, hits, sample, hit_rounds, sample_rounds, avg in zip(
+                result["teams"], ["A Main", "B Site", "B Link"], [2, 3, 2],
+                [4, 4, 3], [2, 2, 2], [3, 3, 3], [12.0, 7.0, 10.0]):
+            self.assertEqual((row["zone"], row["hits"], row["sample"]),
+                             (zone, hits, sample))
+            self.assertEqual((row["hit_rounds"], row["sample_rounds"]),
+                             (hit_rounds, sample_rounds))
+            self.assertEqual(row["share"], round(hits / sample, 3))
+            self.assertEqual((row["ci_low"], row["ci_high"]),
+                             tuple(round(v, 3) for v in wilson_interval(hits, sample)))
+            self.assertEqual(row["avg_time_s"], avg)
+
+    def test_cross_team_missing_sample_and_pooled(self) -> None:
+        events = parse_csv(make_csv([
+            "M1,1,Alpha,Harbor,defense,utility,Trapwire,Sentinel,15,25,10,1",
+            "M1,2,Alpha,Harbor,defense,utility,Trapwire,Sentinel,70,55,20,1",
+            "M1,1,Beta,Harbor,defense,utility,Trapwire,Sentinel,70,55,30,1",
+            "M1,3,Gamma,Harbor,defense,operator,Operator,Duelist,15,25,5,1",
+        ]))
+        result = compare_ability_across_teams(events, ability="Trapwire")
+        missing = result["teams"][2]
+        self.assertEqual((missing["team"], missing["zone"], missing["hits"],
+                          missing["sample"], missing["hit_rounds"],
+                          missing["sample_rounds"]), ("Gamma", None, 0, 0, 0, 0))
+        for key in ("share", "ci_low", "ci_high", "avg_time_s",
+                    "delta_vs_pooled", "ci_overlaps_pooled"):
+            self.assertIsNone(missing[key])
+        pooled = result["pooled"]
+        self.assertEqual((pooled["team"], pooled["zone"], pooled["hits"],
+                          pooled["sample"], pooled["hit_rounds"],
+                          pooled["sample_rounds"]),
+                         ("All teams (pooled)", "B Link", 2, 3, 2, 2))
+        self.assertEqual(pooled["share"], 0.667)
+        self.assertEqual((pooled["ci_low"], pooled["ci_high"]),
+                         tuple(round(v, 3) for v in wilson_interval(2, 3)))
+        self.assertEqual(pooled["avg_time_s"], 25.0)
+        self.assertEqual(result["teams"][0]["delta_vs_pooled"], -0.167)
+
+    def test_cross_team_auto_pick_and_map_side_filters(self) -> None:
+        rows = [f"M1,{i},Alpha,Harbor,defense,utility,Bulk,Sentinel,15,25,10,1"
+                for i in range(1, 9)]
+        rows += [f"M2,1,{team},Harbor,defense,utility,{ability},Sentinel,15,25,10,1"
+                 for team in ("Alpha", "Beta") for ability in ("Wide", "Also", "Zero")]
+        rows.append("M2,2,Alpha,Harbor,defense,utility,Wide,Sentinel,15,25,10,1")
+        rows += ["M3,1,Outside,Foundry,defense,utility,Other,Sentinel,15,25,10,1",
+                 "M4,1,Attack,Harbor,attack,utility,Other,Sentinel,15,25,10,1"]
+        events = parse_csv(make_csv(rows))
+        result = compare_ability_across_teams(events, map_name="Harbor", side="defense")
+        self.assertEqual((result["ability"], result["map"], result["side"]),
+                         ("Wide", "Harbor", "defense"))
+        self.assertEqual(result["abilities"], [
+            {"ability": "Wide", "teams_with_sample": 2, "pooled_sample": 3},
+            {"ability": "Also", "teams_with_sample": 2, "pooled_sample": 2},
+            {"ability": "Zero", "teams_with_sample": 2, "pooled_sample": 2},
+            {"ability": "Bulk", "teams_with_sample": 1, "pooled_sample": 8},
+        ])
+        self.assertEqual([row["team"] for row in result["teams"]], ["Alpha", "Beta"])
+        self.assertEqual(compare_ability_across_teams(events, map_name="Foundry")
+                         ["ability"], "Other")
+        self.assertEqual([row["team"] for row in compare_ability_across_teams(
+            events, side="attack")["teams"]], ["Attack"])
+
+    def test_analyze_comparison_ignores_team_and_unknown_ability(self) -> None:
+        events = parse_csv(make_csv([
+            "M1,1,Alpha,Harbor,defense,utility,Trapwire,Sentinel,15,25,10,1",
+            "M1,2,Beta,Harbor,defense,utility,Trapwire,Sentinel,70,55,10,1",
+            "M1,3,Outside,Foundry,defense,utility,Trapwire,Sentinel,15,25,10,1",
+        ]))
+        known = analyze(events, team="Alpha", map_name="Harbor", side="defense",
+                        player="nobody", mode="self", ability="Trapwire")
+        self.assertEqual(known["evidence"]["events"], 0)
+        self.assertEqual([row["sample"] for row in known["cross_team_comparison"]
+                          ["teams"]], [1, 1])
+        self.assertEqual(known["cross_team_comparison"]["pooled"]["sample"], 2)
+        json.dumps(known)
+        report = analyze(events, team="Alpha", map_name="Harbor", side="defense",
+                         player="nobody", mode="self", ability="Unknown")
+        comparison = report["cross_team_comparison"]
+        self.assertEqual(report["filters"]["ability"], "Unknown")
+        self.assertEqual(report["evidence"]["events"], 0)
+        self.assertEqual(comparison["ability"], "Unknown")
+        self.assertEqual([row["team"] for row in comparison["teams"]], ["Alpha", "Beta"])
+        for row in comparison["teams"] + [comparison["pooled"]]:
+            self.assertEqual(row["sample"], 0)
+            self.assertIsNone(row["share"])
+            self.assertIsNone(row["ci_low"])
+            self.assertIsNone(row["ci_high"])
+
+    def test_cross_team_no_utility_or_events(self) -> None:
+        events = parse_csv(make_csv([
+            "M1,1,Alpha,Harbor,defense,operator,Operator,Duelist,15,25,5,1",
+        ]))
+        result = compare_ability_across_teams(events)
+        self.assertEqual((result["ability"], result["abilities"]), ("", []))
+        self.assertEqual(result["teams"][0]["team"], "Alpha")
+        self.assertIsNone(result["teams"][0]["share"])
+        self.assertIsNone(result["pooled"]["share"])
+        self.assertEqual(compare_ability_across_teams([])["teams"], [])
+
+    def test_cross_team_ci_overlap_reports_both_outcomes(self) -> None:
+        rows = []
+        for team in ("Alpha", "Beta", "Gamma"):
+            for i in range(100):
+                x, y = ((15, 25) if team == "Alpha" or (team == "Gamma" and i < 50)
+                        else (70, 55))
+                rows.append(f"M1,{i + 1},{team},Harbor,defense,utility,Trapwire,"
+                            f"Sentinel,{x},{y},10,1")
+        result = compare_ability_across_teams(parse_csv(make_csv(rows)))
+        self.assertEqual(result["pooled"]["share"], 0.5)
+        self.assertEqual([row["ci_overlaps_pooled"] for row in result["teams"]],
+                         [False, False, True])
+        self.assertEqual([row["delta_vs_pooled"] for row in result["teams"]],
+                         [0.5, 0.5, 0.0])
+
+    def test_report_api_passes_ability(self) -> None:
+        from app import Handler
+
+        events = parse_csv(make_csv([
+            "M1,1,Alpha,Harbor,defense,utility,Trapwire,Sentinel,15,25,10,1",
+        ]))
+        handler = Handler.__new__(Handler)
+        handler.path = "/api/report?ability=Unknown"
+        with patch.object(Handler, "events", events), \
+                patch.object(Handler, "_json", autospec=True) as send_json:
+            handler.do_GET()
+        report = send_json.call_args.args[1]
+        self.assertEqual(report["filters"]["ability"], "Unknown")
+        self.assertEqual(report["cross_team_comparison"]["ability"], "Unknown")
+        self.assertIsNone(report["cross_team_comparison"]["pooled"]["share"])
 
 
 class TestValidationAndPlayers(unittest.TestCase):

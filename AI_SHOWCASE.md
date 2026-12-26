@@ -63,7 +63,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (16 tests) runnable from the IDE.
+  unit-test suite (23 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and

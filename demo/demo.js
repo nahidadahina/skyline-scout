@@ -35,7 +35,7 @@ function cardHtml(t) {
     <div class="head"><span><strong>${esc(t.ability)}</strong> → ${esc(t.zone)}
       <span class="conf ${esc(t.confidence)}">${esc(t.confidence)} confidence</span></span>
       <span class="share">${pct(t.share)}</span></div>
-    <div class="bar"><div class="fill" style="width:${t.share * 100}%"></div>
+    <div class="bar" aria-hidden="true"><div class="fill" style="width:${t.share * 100}%"></div>
       <div class="ci" style="left:${t.ci_low * 100}%;width:${(t.ci_high - t.ci_low) * 100}%"></div></div>
     <div class="meta">${meta.join(" · ")}</div>
     ${t.warning ? `<div class="warn-line">⚠ ${esc(t.warning)}</div>` : ""}
@@ -58,35 +58,33 @@ function renderSentinels(agg) {
   $("senCards").innerHTML = cards.map(cardHtml).join("");
 }
 
-function renderCloud9(validation) {
-  const slice = validation.slices.find((s) => s.team === "Cloud9");
-  // Headline side habits; full counts = validation train + holdout.
-  const picks = [["defense", "toxic-screen"], ["attack", "shear"], ["attack", "toxic-screen"]];
-  const cards = picks.map(([side, ability]) => {
-    const r = slice.sides[side].results.find((x) => x.ability === ability);
+/* Side-split cards from validation train + holdout counts. Missing picks are
+   skipped rather than crashing the whole card column. */
+function validationCards(validation, team, picks) {
+  const slice = validation.slices.find((x) => x.team === team);
+  if (!slice) return [];
+  return picks.flatMap(([side, ability]) => {
+    const r = slice.sides[side]?.results.find((x) => x.ability === ability);
+    if (!r) return [];
     const hits = r.train_hits + (r.holdout_hits || 0);
     const sample = r.train_sample + (r.holdout_sample || 0);
+    if (!sample) return [];
     const [lo, hi] = wilson(hits, sample);
-    return { ability: r.ability, zone: r.zone, side, hits, sample,
-             share: hits / sample, ci_low: lo, ci_high: hi,
-             confidence: confidence(sample, lo, hi), warning: "" };
+    return [{ ability: r.ability, zone: r.zone, side, hits, sample,
+              share: hits / sample, ci_low: lo, ci_high: hi,
+              confidence: confidence(sample, lo, hi), warning: "" }];
   });
-  $("c9Cards").innerHTML = cards.map(cardHtml).join("");
+}
+
+function renderCloud9(validation) {
+  const picks = [["defense", "toxic-screen"], ["attack", "shear"], ["attack", "toxic-screen"]];
+  $("c9Cards").innerHTML = validationCards(validation, "Cloud9", picks).map(cardHtml).join("");
 }
 
 function renderG2(validation) {
-  const slice = validation.slices.find((s) => s.team === "G2 Esports");
-  const picks = [["defense", "toxic-screen"], ["attack", "toxic-screen"], ["defense", "poison-cloud"]];
-  const cards = picks.map(([side, ability]) => {
-    const r = slice.sides[side].results.find((x) => x.ability === ability);
-    const hits = r.train_hits + (r.holdout_hits || 0);
-    const sample = r.train_sample + (r.holdout_sample || 0);
-    const [lo, hi] = wilson(hits, sample);
-    return { ability: r.ability, zone: r.zone, side, hits, sample,
-             share: hits / sample, ci_low: lo, ci_high: hi,
-             confidence: confidence(sample, lo, hi), warning: "" };
-  });
-  $("g2Cards").innerHTML = cards.map(cardHtml).join("");
+  // G2 poison-cloud is an attack-side habit in the validation slice.
+  const picks = [["defense", "toxic-screen"], ["attack", "toxic-screen"], ["attack", "poison-cloud"]];
+  $("g2Cards").innerHTML = validationCards(validation, "G2 Esports", picks).map(cardHtml).join("");
 }
 
 function verdict(r) {
@@ -117,39 +115,90 @@ function renderValidation(validation) {
       }).join("");
       return `<h3>${esc(slice.team)} — ${esc(slice.map)}, ${esc(side)}
         <span class="hint">train ${sd.train_series.length} series → holdout ${sd.holdout_series.length}</span></h3>
-        <div class="table-wrap"><table>
-        <thead><tr><th>Ability</th><th>Zone</th><th>Train</th><th>Holdout</th>
-        <th>Series majority</th><th>Cast rounds / eligible</th><th>Verdict</th></tr></thead>
+        <div class="table-wrap" tabindex="0" role="region"
+          aria-label="${esc(slice.team)} ${esc(side)} holdout table, scrollable horizontally"><table>
+        <caption>${esc(slice.team)} — ${esc(slice.map)}, ${esc(side)}: train vs holdout</caption>
+        <thead><tr><th scope="col">Ability</th><th scope="col">Zone</th><th scope="col">Train</th><th scope="col">Holdout</th>
+        <th scope="col">Series majority</th><th scope="col">Cast rounds / eligible</th><th scope="col">Verdict</th></tr></thead>
         <tbody>${rows}</tbody></table></div>`;
     }).join("")
   ).join("");
 }
 
-async function load() {
-  const [sen, c9, g2, validation] = await Promise.all([
-    "docs/grid-sentinels-lotus-aggregate.json",
-    "docs/grid-cloud9-lotus-aggregate.json",
-    "docs/grid-g2-esports-lotus-aggregate.json",
-    "docs/grid-validation.json",
-  ].map(async (url) => {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(url + " → HTTP " + res.status);
-    return res.json();
-  }));
-  const ev = (a) => `${a.team} ${a.map}: ${a.evidence.matches} series · ` +
-    `${a.evidence.rounds} rounds · ${a.evidence.events.toLocaleString("en-US")} events`;
-  $("evidenceLine").textContent =
-    `${ev(sen)}  |  ${ev(c9)}  |  ${ev(g2)} (GRID starter data, aggregates only)`;
-  renderSentinels(sen);
-  renderCloud9(validation);
-  renderG2(validation);
-  renderValidation(validation);
+const SOURCES = [
+  ["sen", "docs/grid-sentinels-lotus-aggregate.json"],
+  ["c9", "docs/grid-cloud9-lotus-aggregate.json"],
+  ["g2", "docs/grid-g2-esports-lotus-aggregate.json"],
+  ["validation", "docs/grid-validation.json"],
+];
+const REGIONS = ["senCards", "g2Cards", "c9Cards", "validationTables"];
+
+async function fetchJson(url, timeoutMs = 10000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error(url + " \u2192 HTTP " + res.status);
+    return await res.json();
+  } catch (err) {
+    if (err.message.startsWith(url)) throw err;
+    throw new Error(err.name === "AbortError" ? url + " timed out"
+      : url + " (" + err.message + ")");
+  } finally { clearTimeout(timer); }
 }
 
-load().catch((err) => {
-  console.error(err);
-  $("loadError").hidden = false;
-  ["senCards", "c9Cards", "g2Cards", "validationTables"].forEach((id) => {
-    $(id).innerHTML = "<p class='meta'>Not loaded — see the note above.</p>";
+function setBusy(busy) {
+  REGIONS.forEach((id) => $(id).setAttribute("aria-busy", String(busy)));
+}
+function placeholder(id, text) {
+  $(id).innerHTML = `<p class="meta" role="status">${esc(text)}</p>`;
+}
+
+/* Partial-failure friendly: render whatever loaded, name what did not,
+   and never blank the page — headline numbers are static HTML. */
+async function load() {
+  $("loadError").hidden = true;
+  setBusy(true);
+  placeholder("senCards", "Loading Sentinels tendencies\u2026");
+  placeholder("g2Cards", "Loading G2 tendencies\u2026");
+  placeholder("c9Cards", "Loading Cloud9 tendencies\u2026");
+  placeholder("validationTables", "Loading holdout validation\u2026");
+  const settled = await Promise.allSettled(SOURCES.map(([, url]) => fetchJson(url)));
+  const data = {}, failures = [];
+  settled.forEach((r, i) => {
+    if (r.status === "fulfilled") data[SOURCES[i][0]] = r.value;
+    else failures.push(r.reason.message);
   });
-});
+  const ev = (a) => `${a.team} ${a.map}: ${a.evidence.matches} series \u00b7 ` +
+    `${a.evidence.rounds} rounds \u00b7 ${a.evidence.events.toLocaleString("en-US")} events`;
+  const loaded = [data.sen, data.c9, data.g2].filter(Boolean);
+  if (loaded.length) {
+    $("evidenceLine").textContent =
+      loaded.map(ev).join("  |  ") + " (GRID starter data, aggregates only)";
+  }
+  const tryRender = (fn, id, label) => {
+    try { fn(); } catch (err) {
+      failures.push(label + ": " + err.message);
+      placeholder(id, "Could not render \u2014 see the note above.");
+    }
+  };
+  if (data.sen) tryRender(() => renderSentinels(data.sen), "senCards", "Sentinels cards");
+  else placeholder("senCards", "Not loaded \u2014 see the note above.");
+  if (data.validation) {
+    tryRender(() => renderG2(data.validation), "g2Cards", "G2 cards");
+    tryRender(() => renderCloud9(data.validation), "c9Cards", "Cloud9 cards");
+    tryRender(() => renderValidation(data.validation), "validationTables", "Validation table");
+  } else {
+    ["g2Cards", "c9Cards", "validationTables"].forEach((id) =>
+      placeholder(id, "Not loaded \u2014 see the note above."));
+  }
+  setBusy(false);
+  if (failures.length) {
+    console.error("Skyline Scout demo load failures:", failures);
+    $("loadErrorDetail").textContent = failures.join("; ");
+    $("loadError").hidden = false;
+  }
+}
+
+$("retryLoad").addEventListener("click", load);
+load();

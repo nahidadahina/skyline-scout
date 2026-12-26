@@ -61,6 +61,13 @@
       <h2>Strongest tendencies <span class="hint">share of that ability's rounds, 95% CI</span></h2>
       <div id="tendencyList"></div>
     </div>
+    <div class="card comparison">
+      <h2>Cross-team comparison <span class="hint">same ability · every team · 95% CI</span></h2>
+      <label for="abilitySel">Ability</label>
+      <select id="abilitySel" disabled></select>
+      <p class="meta">Each share is for that row's top zone, which may differ from the pooled zone. CI overlap is descriptive, not a significance test.</p>
+      <div id="comparisonPanel" aria-live="polite"></div>
+    </div>
     <div class="card">
       <h2>Operator profiler</h2>
       <div id="operatorPanel"></div>

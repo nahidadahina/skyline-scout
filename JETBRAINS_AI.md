@@ -66,10 +66,51 @@ submission under their own accounts. AI output was accepted only
 after tests and numeric checks passed.
 
 ## Verified Result
-- Unit tests: see `docs/inspection/inspection-report.md` for the
-  latest run (16 tests, all passing).
+- Unit tests: 23 tests, all passing after Junie round 2 below
+  (`python3 -m unittest discover -s tests`); the inspection report in
+  `docs/inspection/inspection-report.md` predates that round.
 - Planted tendency recovered end-to-end: Trapwire in B Link
   121/168 events (72%, 95% CI 65–78%); Operator early peek 86%.
 - Real GRID validation on three slices (Sentinels + Cloud9 + G2 Esports, Lotus)
   with chronological holdout: see `docs/VALIDATION.md`.
 - Zero third-party packages; `python3 app.py` runs the full product.
+
+## Junie round 2 — cross-team same-ability comparison (2026-12-26)
+
+- **Task given to Junie CLI 26.12.2:** implement a cross-team
+  same-ability tendency comparison for the dashboard — every team in
+  the dataset side by side for one ability, with hits/sample, distinct
+  rounds, Wilson 95% CI, a pooled all-teams baseline, delta vs pooled
+  and CI-overlap flags — plus unit tests, zero dependencies kept. This
+  was chosen over a round-replay scrubbing prototype because a single
+  team's tendency cannot distinguish a team-specific tell from a
+  league-wide meta habit; the comparison is what makes a tendency
+  actionable, and it is testable as a pure function. Teams with no
+  sample for the ability must be shown as "no sample — not 0%"
+  (share/CI `None`), never as 0%; CI overlap is labelled descriptive,
+  not a significance test.
+- **Files Junie changed:** `analysis.py` (new pure function
+  `compare_ability_across_teams`, wired into `analyze()` as
+  `cross_team_comparison`, respecting map/side filters but comparing
+  across all teams), `app.py` (`ability` query parameter passed
+  through `/api/report`), `static/index.html`, `static/app.js`,
+  `static/styles.css` (comparison card with ability selector, CI bars,
+  pooled baseline row, explicit no-sample rows), and
+  `tests/test_analysis.py` (7 new tests: three-team top zones with
+  exact CI values and deterministic tie-break, missing-sample and
+  pooled aggregation, auto-pick preferring the ability present in the
+  most teams plus map/side filters, `analyze()` integration including
+  unknown ability, empty/no-utility data, CI-overlap both outcomes,
+  and the `/api/report` ability parameter).
+- **Tests:** 16 → **23, all passing**
+  (`python3 -m unittest discover -s tests`).
+- **Verification (independent of Junie):** the entrant's agent diffed
+  every changed file against a pre-run snapshot (only the six files
+  above changed; no other project files were touched by Junie),
+  re-ran the full suite (23 passing), ran `node --check static/app.js`,
+  and sanity-checked the bundled sample end-to-end (e.g. Harbor/defense
+  auto-picks Alarm Bot: Team Nova 108/168, 64%, 95% CI 57–71%, Team
+  Quartz honestly shown as no sample). Junie additionally reported a
+  frontend rendering check and an HTTP smoke test of the dashboard and
+  unknown-ability report. Holdout headline numbers unchanged; zero
+  third-party packages still holds.

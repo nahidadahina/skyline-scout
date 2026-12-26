@@ -3,13 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skyline Scout — Live Demo (real GRID aggregates)</title>
-<meta name="description" content="VALORANT tactical scouting on real GRID data: tendency cards with 95% CIs and chronological holdout validation. Aggregates only, no raw data.">
+<title>Skyline Scout — VALORANT scouting tendencies that survived holdout validation</title>
+<meta name="description" content="VALORANT tactical scouting on real GRID data: utility tendency cards with 95% confidence intervals, chronological holdout validation (misses included), and an honesty box. Aggregates only, no raw data, no backend.">
+<meta name="theme-color" content="#0a1626">
+<link rel="canonical" href="https://nahidadahina.github.io/skyline-scout/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2335b6ff'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='36' font-weight='800' text-anchor='middle' fill='%2304101f'%3ES%3C/text%3E%3C/svg%3E">
+<!-- Social preview (GitHub Pages URL; update if the Pages domain changes) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skyline Scout">
+<meta property="og:title" content="Skyline Scout — scouting tendencies with evidence, not impressions">
+<meta property="og:description" content="Sentinels cast defensive poison-cloud from Sector B1 in 88% of events on Lotus, and the habit survived unseen series (84% → 95%). When a habit collapses (76% → 25%), we show that too. Real GRID aggregates, 95% CIs, holdout validation.">
+<meta property="og:url" content="https://nahidadahina.github.io/skyline-scout/">
+<meta property="og:image" content="https://nahidadahina.github.io/skyline-scout/docs/grid-heatmap.svg">
+<meta property="og:image:alt" content="3x3 sector heatmap of Sentinels utility cast positions on Lotus; Sector B1 hottest with 371 casts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skyline Scout — scouting tendencies with evidence, not impressions">
+<meta name="twitter:description" content="Real GRID aggregates: tendency cards with 95% CIs and chronological holdout validation. Hits and misses both shown.">
+<meta name="twitter:image" content="https://nahidadahina.github.io/skyline-scout/docs/grid-heatmap.svg">
+<meta name="twitter:image:alt" content="3x3 sector heatmap of Sentinels utility cast positions on Lotus; Sector B1 hottest with 371 casts">
 <link rel="stylesheet" href="demo/demo.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="hero">
-  <div class="brand"><div class="logo">S</div>
+  <div class="brand"><div class="logo" aria-hidden="true">S</div>
     <div><h1>Skyline Scout</h1>
     <p>VALORANT tactical scouting — utility tendencies with evidence, not impressions.</p></div>
   </div>
@@ -19,48 +36,57 @@
   of events on Lotus — and the habit <strong>survived unseen series (84% → 95%)</strong>.
   When a habit collapses instead (Cloud9 boom-bot <strong>76% → 25%</strong>), we show that too.</p>
 
-  <div class="big-numbers">
-    <div class="big"><span class="num">88%</span>
-      <span class="cap">Sentinels poison-cloud → Sector B1, defense<br>119/136 events · 95% CI 81–92%</span></div>
-    <div class="big"><span class="num">100%</span>
-      <span class="cap">Sentinels toxic-screen → Sector B2, defense<br>145/145 events · 95% CI 97–100%</span></div>
-    <div class="big"><span class="num">84%→95%</span>
-      <span class="cap">poison-cloud habit on held-out series<br>train 82/97 → holdout 37/39</span></div>
-    <div class="big warn"><span class="num">76%→25%</span>
-      <span class="cap">Cloud9 boom-bot habit that collapsed<br>train 16/21 → holdout 4/16 — kept, not hidden</span></div>
-  </div>
+  <ul class="big-numbers" aria-label="Headline numbers">
+    <li class="big"><span class="num">88%</span>
+      <span class="cap">Sentinels poison-cloud → Sector B1, defense<br>119/136 events · 95% CI 81–92%</span></li>
+    <li class="big"><span class="num">100%</span>
+      <span class="cap">Sentinels toxic-screen → Sector B2, defense<br>145/145 events · 95% CI 97–100%</span></li>
+    <li class="big"><span class="num">84%→95%</span>
+      <span class="cap">poison-cloud habit on held-out series<br>train 82/97 → holdout 37/39</span></li>
+    <li class="big warn"><span class="num">76%→25%</span>
+      <span class="cap">Cloud9 boom-bot habit that collapsed<br>train 16/21 → holdout 4/16 — kept, not hidden</span></li>
+  </ul>
+  <nav class="judge-nav" aria-label="30-second tour">
+    <span class="judge-nav-label">30-second tour:</span>
+    <a href="#tendencies">1 · Tendency cards</a>
+    <a href="#validation">2 · Holdout validation</a>
+    <a href="#honesty">3 · Honesty box</a>
+  </nav>
   <p class="evidence" id="evidenceLine">Sentinels Lotus: 14 series · 292 rounds · 5,182 events &nbsp;|&nbsp;
   Cloud9 Lotus: 13 series · 289 rounds · 4,985 events &nbsp;|&nbsp;
   G2 Esports Lotus: 12 series · 265 rounds · 4,846 events (GRID starter data, aggregates only)</p>
 </header>
 
-<main>
-  <div id="loadError" class="card error" hidden>
-    <h2>Could not load the aggregate JSON</h2>
-    <p class="meta">This page fetches <code>docs/grid-*-aggregate.json</code> and
-    <code>docs/grid-validation.json</code> in the browser, so it needs to be served over HTTP —
-    opening it as a <code>file://</code> page will block those requests. Local preview:
-    <code>python3 -m http.server 8000</code> in the repo root, then open
-    <code>http://127.0.0.1:8000</code>. The headline numbers above are unaffected.</p>
+<main id="main" tabindex="-1">
+  <div id="loadError" class="card error" role="alert" hidden>
+    <h2>Some live data could not be loaded</h2>
+    <p class="meta">The headline numbers above still stand. What failed:
+    <span id="loadErrorDetail">unknown error</span>. This page fetches
+    <code>docs/grid-*-aggregate.json</code> and <code>docs/grid-validation.json</code>
+    in the browser, so it needs HTTP — a <code>file://</code> page blocks those requests.
+    Local preview: <code>python3 -m http.server 8000</code> in the repo root, then open
+    <code>http://127.0.0.1:8000</code>. Or read the same aggregates and method in the
+    <a href="https://github.com/nahidadahina/skyline-scout">GitHub repository</a>.</p>
+    <p><button type="button" id="retryLoad" class="retry-btn">Retry loading</button></p>
   </div>
 
-  <section class="card">
-    <h2>Tendency cards <span class="hint">share of that ability's events, bar = share, whiskers = 95% Wilson CI</span></h2>
+  <section class="card" id="tendencies" aria-labelledby="tendencies-h">
+    <h2 id="tendencies-h">Tendency cards <span class="hint">share of that ability's events, bar = share, whiskers = 95% Wilson CI</span></h2>
     <div class="teams">
       <div>
         <h3>Sentinels — Lotus, defense</h3>
-        <div id="senCards"><p class="meta">Loading…</p></div>
+        <div id="senCards" aria-live="polite" aria-busy="true"><p class="meta" role="status">Loading Sentinels tendencies…</p></div>
       </div>
       <div>
         <h3>G2 Esports — Lotus</h3>
-        <div id="g2Cards"><p class="meta">Loading…</p></div>
+        <div id="g2Cards" aria-live="polite" aria-busy="true"><p class="meta" role="status">Loading G2 tendencies…</p></div>
         <p class="meta">G2 side splits combined from validation train + holdout counts,
         same method as Cloud9. Operator engagements pooled across slices: 73
         (G2/JAWGEMO-dominated — see docs/operator-profile.md for boundaries).</p>
       </div>
       <div>
         <h3>Cloud9 — Lotus</h3>
-        <div id="c9Cards"><p class="meta">Loading…</p></div>
+        <div id="c9Cards" aria-live="polite" aria-busy="true"><p class="meta" role="status">Loading Cloud9 tendencies…</p></div>
         <p class="meta">Cloud9 side splits are combined from the validation file's
         train + holdout counts, with the same Wilson CI the Python pipeline uses
         (that method reproduces the Sentinels defense aggregate exactly).</p>
@@ -68,32 +94,35 @@
     </div>
   </section>
 
-  <section class="card">
-    <h2>Holdout validation <span class="hint">tendencies frozen on the first 10 series, measured unchanged on the rest</span></h2>
+  <section class="card" id="validation" aria-labelledby="validation-h">
+    <h2 id="validation-h">Holdout validation <span class="hint">tendencies frozen on the first 10 series, measured unchanged on the rest</span></h2>
     <p class="meta">Verdict rule: <strong>held</strong> = holdout share ≥ 50%;
     <strong>collapsed</strong> = holdout share &lt; 50%; <strong>untested</strong> = no holdout casts.
     Full method and per-series counts: <a href="docs/VALIDATION.md">docs/VALIDATION.md</a>.</p>
-    <div id="validationTables"><p class="meta">Loading…</p></div>
+    <div id="validationTables" aria-live="polite" aria-busy="true"><p class="meta" role="status">Loading holdout validation…</p></div>
   </section>
 
-  <section class="card">
-    <h2>Cast-sector heatmap <span class="hint">Sentinels on Lotus, GRID aggregates</span></h2>
-    <img class="heatmap" src="docs/grid-heatmap.svg"
+  <section class="card" id="heatmap" aria-labelledby="heatmap-h">
+    <h2 id="heatmap-h">Cast-sector heatmap <span class="hint">Sentinels on Lotus, GRID aggregates</span></h2>
+    <figure class="heatmap-fig">
+    <img class="heatmap" src="docs/grid-heatmap.svg" width="600" height="430" loading="lazy"
          alt="3x3 sector grid heatmap of Sentinels utility cast positions on Lotus; Sector B1 hottest with 371 casts, B2 with 145">
-    <p class="meta">Positions are <strong>cast positions</strong> — GRID does not provide landing
+    <figcaption class="meta">Cast-sector heatmap, Sentinels on Lotus (GRID aggregates).
+    Positions are <strong>cast positions</strong> — GRID does not provide landing
     locations, so this shows where utility is thrown from, not where it lands. Sectors are a
-    neutral 3×3 grid (A1–C3), <strong>not calibrated map callouts</strong>.</p>
+    neutral 3×3 grid (A1–C3), <strong>not calibrated map callouts</strong>.</figcaption>
+    </figure>
   </section>
 
-  <section class="card">
-    <h2>Coach brief, one page</h2>
+  <section class="card" aria-labelledby="brief-h">
+    <h2 id="brief-h">Coach brief, one page</h2>
     <p class="meta">What a coach actually receives for Sentinels on Lotus — top tendencies,
     counter-play, confidence labels and low-sample warnings, every number sourced from the
     aggregates above: <a href="docs/coach-brief-example.md">docs/coach-brief-example.md</a>.</p>
   </section>
 
-  <section class="card honesty">
-    <h2>Honesty box</h2>
+  <section class="card honesty" id="honesty" aria-labelledby="honesty-h">
+    <h2 id="honesty-h">Honesty box</h2>
     <ul>
       <li><strong>Real data, aggregates only.</strong> GRID starter data (Sky's The Limit 2026)
       is hackathon-use-only with no redistribution: raw extracts stay out of the repo and only
