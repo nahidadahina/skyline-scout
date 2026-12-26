@@ -50,7 +50,8 @@
     <span class="judge-nav-label">30-second tour:</span>
     <a href="#tendencies">1 · Tendency cards</a>
     <a href="#validation">2 · Holdout validation</a>
-    <a href="#honesty">3 · Honesty box</a>
+    <a href="#replay">3 · Replay prototype</a>
+    <a href="#honesty">4 · Honesty box</a>
   </nav>
   <p class="evidence" id="evidenceLine"><strong>Full corpus: 817 of 817 valid GRID series parsed · 1,342,453 utility casts ·
   17,044 Operator engagements · 160 teams · 13 maps</strong>, with chronological holdout validation on every
@@ -158,6 +159,46 @@
     </figure>
   </section>
 
+  <section class="card" id="replay" aria-labelledby="replay-h">
+    <h2 id="replay-h">Round-replay scrubbing prototype
+      <span class="hint">aggregate-derived — not a real round, not frame-by-frame replay</span></h2>
+    <p class="meta"><strong>What this is:</strong> Sentinels' top-5 defensive tendencies on Lotus,
+    each placed at its <strong>mean cast time</strong> across the slice in its modal sector
+    (<code>docs/replay-prototype.json</code>, rebuilt from the committed aggregate by
+    <code>tools/build_replay.py</code>). Drag the timeline or press play: habits reveal in
+    mean-time order — the setup wall and poison-cloud in the first seconds, the late
+    viper's-pit around t+63.5s. <strong>What it is not:</strong> no single round ever looked
+    exactly like this; there is no player movement, no per-frame position, and no landing
+    location (GRID gives cast positions only). It answers "when does each habit usually
+    appear?" — the scrubbing interaction a coach would use on real replay, prototyped
+    honestly on the aggregates we are allowed to publish.</p>
+    <p class="meta" id="replayStatus" role="status">Loading replay prototype…</p>
+    <div class="replay-controls">
+      <button type="button" id="replayPlay" class="retry-btn" aria-pressed="false" disabled>Play</button>
+      <button type="button" id="replayRestart" class="retry-btn" disabled>Restart</button>
+      <label class="meta" for="replaySpeed">Speed
+        <select id="replaySpeed">
+          <option value="1">1×</option>
+          <option value="4" selected>4×</option>
+          <option value="10">10×</option>
+        </select></label>
+      <span id="replayTime" class="replay-time" aria-live="off">t+0.0s / t+100.0s</span>
+    </div>
+    <label class="meta" for="replaySlider">Scrub round time (mean cast times, seconds)</label>
+    <input type="range" id="replaySlider" min="0" max="100" step="0.1" value="0"
+           aria-describedby="replayCount" disabled>
+    <p class="meta" id="replayCount" role="status">0 of 5 habits revealed at t+0.0s</p>
+    <div class="replay-layout">
+      <div id="replayGrid" class="replay-grid" role="img"
+           aria-label="3 by 3 sector grid; revealed habits appear as chips in their modal sector"></div>
+      <ol id="replayEvents" class="replay-events"></ol>
+    </div>
+    <noscript><p class="meta">JavaScript is off: the prototype needs JS to scrub.
+    The underlying numbers are the tendency cards above (mean cast times:
+    toxic-screen ~t+0.0s, poison-cloud ~t+1.3s, razorvine ~t+2.4s,
+    dimensional-drift ~t+26.4s, viper's-pit ~t+63.5s).</p></noscript>
+  </section>
+
   <section class="card" aria-labelledby="brief-h">
     <h2 id="brief-h">Coach brief, one page</h2>
     <p class="meta">What a coach actually receives for Sentinels on Lotus — top tendencies,
@@ -181,6 +222,10 @@
       <li><strong>Misses stay in.</strong> The Cloud9 boom-bot collapse (76% → 25%), G2 dimensional-drift 57% → 0/3, and every
       "no holdout casts" row are shown above, because a scouting tool that hides its misses
       is just impressions with charts.</li>
+      <li><strong>Replay prototype is aggregate-derived.</strong> The scrubbing
+      prototype above places top tendencies at their mean cast times; it is labelled
+      <code>is_real_round: false</code> in its data file and reconstructs no actual
+      round, movement, or frame sequence.</li>
       <li><strong>Synthetic sample is separate.</strong> The full local app
       (<code>python3 app.py</code>) preloads a clearly labelled synthetic dataset with fictional
       teams/maps so the pipeline runs offline; import a real telemetry CSV to scout for real.
@@ -198,5 +243,6 @@
 <noscript><p class="meta" style="padding:0 28px">JavaScript is off: the headline numbers above
 still stand; tendency cards and the validation table need JS to render from the aggregate JSON.</p></noscript>
 <script src="demo/demo.js"></script>
+<script src="demo/replay.js"></script>
 </body>
 </html>

@@ -63,7 +63,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (52 tests) runnable from the IDE.
+  unit-test suite (65 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and
@@ -71,8 +71,9 @@ principle — **no tactical claim without visible evidence**.
   headline holdout numbers unchanged. Four more Junie tasks followed:
   the cross-team comparison feature (16 -> 23 tests), corpus-tool
   review, expansion-tool review, and a docs consistency checker
-  (23 -> 52 tests, all passing), each scoped to named files and
-  independently re-verified. Recorded in
+  (23 -> 52 tests), and a sixth implemented the replay-scrubbing
+  pure-logic core (suite now 65 tests, all passing), each scoped to
+  named files and independently re-verified. Recorded in
   [JETBRAINS_AI.md](JETBRAINS_AI.md). JetBrains Air was not used.
 
 ## What the human decided

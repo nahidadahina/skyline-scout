@@ -9,8 +9,11 @@
 > slices, 1,260 tendencies (457 held / 282 collapsed / 521 untested,
 > 61.8% of tested held vs 61.2% league baseline); action grades
 > act 190 / watch 267 / do-not-act 282 / no-evidence 521; callout
-> calibration on 12 maps (super-region, anchor-verified); Junie five
-> real tasks; 52 unit tests. The bullets below are the paste-ready
+> calibration on 12 maps (super-region, anchor-verified); Junie six
+> real tasks; 65 unit tests; aggregate-derived replay-scrubbing
+> prototype on the live demo (labelled not a real round); upload
+> video v4 (docs/skyline-scout-demo-v4.mp4, 141s) and swap the
+> Devpost demo-video URL. The bullets below are the paste-ready
 > text.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
 > Placement & Operator Profiler**
@@ -50,7 +53,7 @@ those events into calls a coach can make in the veto room.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 52 unit tests.
+  exports. 65 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -149,7 +152,7 @@ Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI (JetBrains AI Ul
 - Code repository: https://github.com/nahidadahina/skyline-scout
 - Live demo (static, real aggregates): https://nahidadahina.github.io/skyline-scout/
 - Working demo: run `python3 app.py`, open http://127.0.0.1:8765
-- Demo video: https://youtu.be/DezLWGm1AKw (v3, public)
+- Demo video: https://youtu.be/DezLWGm1AKw (v3, public); v4 ready locally (docs/skyline-scout-demo-v4.mp4) pending upload + URL swap in the unified edit
 
 ## Methodology write-up
 Events are normalised to a 0–100 plane and assigned to named tactical

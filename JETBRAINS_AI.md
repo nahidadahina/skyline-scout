@@ -66,8 +66,8 @@ submission under their own accounts. AI output was accepted only
 after tests and numeric checks passed.
 
 ## Verified Result
-- Unit tests: 52 tests, all passing after Junie rounds 3-5 below
-  (23 after round 2)
+- Unit tests: 65 tests, all passing after Junie round 6 below
+  (52 after rounds 3-5, 23 after round 2)
   (`python3 -m unittest discover -s tests`); the inspection report in
   `docs/inspection/inspection-report.md` predates that round.
 - Planted tendency recovered end-to-end: Trapwire in B Link
@@ -151,3 +151,49 @@ committed slice aggregates exactly (`tools/corpus.py --check-slices`,
 (1,342,453 casts, 457/282/521 verdicts, 61.8% held vs 61.2% league
 baseline) read back from `docs/grid-corpus-summary.json`. JetBrains Air
 still not used.
+
+## Junie round 6 — replay scrubbing core (2026-12-27)
+
+- **Task given to Junie CLI 26.12.2:** implement the pure-logic core of
+  an aggregate-derived round-replay scrubbing prototype, scoped to
+  `analysis.py` + new `tests/test_replay.py` only, zero dependencies.
+  Honesty constraint stated in the task: the repo has no per-frame or
+  per-round replay data, only aggregate tendencies, so the data
+  structures must carry explicit not-a-real-round labelling. Spec:
+  `replay_timeline(tendencies, duration_s=100.0)` returning
+  `source_kind: "aggregate_mean_cast_times"`, `is_real_round: False`
+  and events sorted by (mean cast time, ability) with times clamped
+  into the scrub window; strict `sector_cell("Sector B1") -> (1, 0)`
+  parsing (non-sector zones -> `None`); `events_visible_at(timeline, t)`
+  with inclusive boundary, empty before start, all after end;
+  `ValueError` naming the field for non-positive/non-finite duration,
+  missing ability/zone/avg_time_s, negative/non-finite avg_time_s and
+  non-finite scrub time.
+- **Files Junie changed:** `analysis.py` (+50 lines: `sector_cell`,
+  `replay_timeline`, `events_visible_at`, inserted after
+  `zone_tendencies`; no existing function behaviour changed) and
+  `tests/test_replay.py` (9 tests: sorting/tie-break, clamping,
+  inclusive visibility, before/after range, sector parsing
+  valid/invalid/non-sector, empty input, invalid duration/missing
+  field/negative & non-finite times, honesty labelling).
+- **Tests:** 52 → **61, all passing** in Junie's run; the entrant's
+  agent then added the static-demo UI (`index.html` `#replay` section,
+  `demo/replay.js`, `demo/demo.css`), `tools/build_replay.py` +
+  `docs/replay-prototype.json` (Sentinels Lotus defense top-5
+  tendencies at mean cast times 0.0/1.3/2.4/26.4/63.5s, derived only
+  from the committed aggregate) and `tests/test_replay_data.py`
+  (provenance vs aggregate, rebuild `--check`, Node checks that the
+  JS scrub helpers match the Python semantics): suite **65, all
+  passing**.
+- **Verification (independent of Junie):** diffed `analysis.py`
+  against a pre-run snapshot (only the three new functions added);
+  re-ran the full suite (65 passing), `tools/check_docs.py` (all
+  headline checks still OK), `node --check` on both demo scripts, and
+  an HTTP smoke test of the static page + replay JSON/JS (200s, all
+  element ids referenced by `demo/replay.js` present in
+  `index.html`). Placement decision: static demo page rather than the
+  local app, so judges see the prototype without running anything;
+  the prototype is labelled aggregate-derived in the UI, the data
+  file and the honesty box, and reconstructs no real round.
+  JetBrains Air still not used (no user login performed; Junie CLI
+  was available, so no Air fallback was needed).

@@ -21,7 +21,8 @@ tactical brief card, flip to self-scout, export the coach brief.
 
 **<https://nahidadahina.github.io/skyline-scout/>** — tendency cards with
 95% CIs for both teams, the full holdout-validation table (including the
-habits that collapsed), the cast-sector heatmap, and a one-page
+habits that collapsed), the cast-sector heatmap, an aggregate-derived
+round-replay scrubbing prototype (below), and a one-page
 [coach brief example](docs/coach-brief-example.md). Pure HTML/CSS/JS
 (`index.html` + `demo/`) reading the committed aggregate JSON in `docs/`;
 no backend, no raw data.
@@ -59,6 +60,16 @@ python3 -m http.server 8000
   quoting event-based shares plus distinct-round counts.
 - **Self-scout mode** — the same evidence bar turned inward: flags our
   own predictable setups and Operator tells an opponent would exploit.
+- **Round-replay scrubbing prototype** (live demo, `#replay`) — drag a
+  0–100s timeline or press play (1×/4×/10×) and Sentinels' top-5 defensive
+  Lotus tendencies reveal in **mean cast-time order** in their modal
+  sectors (toxic-screen ~t+0.0s → viper's-pit ~t+63.5s). Honestly labelled
+  aggregate-derived (`is_real_round: false` in
+  `docs/replay-prototype.json`, rebuilt from the committed aggregate by
+  `tools/build_replay.py`): the repo publishes aggregates only, so this
+  prototypes the scrubbing interaction without pretending to reconstruct
+  any real round, movement, or frame sequence. Placed on the static demo
+  rather than the local app so judges see it without running anything.
 - **Filters** by opponent, map, side, and player; **strict CSV import**
   (validation errors name the line and field); **exports** for the
   coaching staff: JSON report, heatmap PNG with provenance footer, and
@@ -238,11 +249,12 @@ code-style scheme:
 # 4 file(s) scanned. 4 file(s) formatted.
 ```
 
-**Junie CLI 26.12.2 (JetBrains AI Ultimate)** ran five real tasks on this
+**Junie CLI 26.12.2 (JetBrains AI Ultimate)** ran six real tasks on this
 repo: holdout-validation bug fixes (12→16 tests), the cross-team
 comparison feature (16→23), corpus-tool review + tests, expansion-tool
-review + tests, and the docs consistency checker (→52 tests, all
-passing). Full record with diffs and verification:
+review + tests, the docs consistency checker (→52 tests), and the
+replay-scrubbing pure-logic core (`replay_timeline` / `events_visible_at`
++ tests; suite now 65, all passing). Full record with diffs and verification:
 [JETBRAINS_AI.md](JETBRAINS_AI.md). JetBrains Air was not used.
 
 Open the folder in PyCharm to get inspections, the unit-test runner, and
@@ -263,8 +275,9 @@ tools/validate.py         chronological holdout validation (aggregates)
 tools/corpus.py           full-corpus aggregate + baselines + action grades
 tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
+tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    52 unit tests (analysis, corpus, tools, docs)
+tests/                    65 unit tests (analysis, corpus, tools, docs, replay)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

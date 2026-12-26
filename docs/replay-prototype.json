@@ -1,0 +1,72 @@
+{
+  "team": "Sentinels",
+  "map": "Lotus",
+  "side": "defense",
+  "duration_s": 100.0,
+  "source_kind": "aggregate_mean_cast_times",
+  "is_real_round": false,
+  "source_file": "docs/grid-sentinels-lotus-aggregate.json",
+  "note": "Aggregate-derived prototype, NOT a real round and NOT frame-by-frame replay. Each event is a top-5 defensive tendency placed at its mean cast time (avg_time_s) in its modal 3x3 sector, from GRID aggregates only. Scrubbing reveals habits in mean-time order; it does not reconstruct any single round's sequence, positions, or movement. Cast positions only — GRID provides no landing locations.",
+  "events": [
+    {
+      "t_s": 0.0,
+      "ability": "toxic-screen",
+      "zone": "Sector B2",
+      "hits": 145,
+      "sample": 145,
+      "share": 1.0,
+      "sector_cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "t_s": 1.3,
+      "ability": "poison-cloud",
+      "zone": "Sector B1",
+      "hits": 119,
+      "sample": 136,
+      "share": 0.875,
+      "sector_cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "t_s": 2.4,
+      "ability": "razorvine",
+      "zone": "Sector B1",
+      "hits": 173,
+      "sample": 270,
+      "share": 0.641,
+      "sector_cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "t_s": 26.4,
+      "ability": "dimensional-drift",
+      "zone": "Sector C2",
+      "hits": 2,
+      "sample": 3,
+      "share": 0.667,
+      "sector_cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "t_s": 63.5,
+      "ability": "viper's-pit",
+      "zone": "Sector C2",
+      "hits": 8,
+      "sample": 11,
+      "share": 0.727,
+      "sector_cell": [
+        2,
+        1
+      ]
+    }
+  ]
+}

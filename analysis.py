@@ -337,6 +337,56 @@ def zone_tendencies(events: list[Event], top_n: int = 5) -> list[dict]:
     return tendencies[:top_n]
 
 
+def sector_cell(zone: str) -> tuple[int, int] | None:
+    """Return the zero-based column and row for an exact sector name."""
+    if (isinstance(zone, str) and len(zone) == 9 and zone.startswith("Sector ")
+            and zone[7] in "ABC" and zone[8] in "123"):
+        return (ord(zone[7]) - ord("A"), int(zone[8]) - 1)
+    return None
+
+
+def replay_timeline(tendencies: list[dict], duration_s: float = 100.0) -> dict:
+    """Build a synthetic timeline from aggregate mean cast times, not a round."""
+    try:
+        duration_s = float(duration_s)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("duration_s must be positive and finite") from exc
+    if not math.isfinite(duration_s) or duration_s <= 0:
+        raise ValueError("duration_s must be positive and finite")
+
+    events = []
+    for tendency in tendencies:
+        for field in ("ability", "zone", "avg_time_s"):
+            if field not in tendency:
+                raise ValueError(f"missing {field}")
+        try:
+            avg_time_s = float(tendency["avg_time_s"])
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("avg_time_s must be non-negative and finite") from exc
+        if not math.isfinite(avg_time_s) or avg_time_s < 0:
+            raise ValueError("avg_time_s must be non-negative and finite")
+        cell = sector_cell(tendency["zone"])
+        events.append({
+            "t_s": min(duration_s, max(0.0, avg_time_s)),
+            "ability": tendency["ability"],
+            "zone": tendency["zone"],
+            "hits": tendency["hits"],
+            "sample": tendency["sample"],
+            "share": tendency["share"],
+            "sector_cell": list(cell) if cell is not None else None,
+        })
+    events.sort(key=lambda event: (event["t_s"], event["ability"]))
+    return {"duration_s": duration_s, "source_kind": "aggregate_mean_cast_times",
+            "is_real_round": False, "events": events}
+
+
+def events_visible_at(timeline: dict, t_s: float) -> list[dict]:
+    """Return aggregate-derived events visible at the inclusive scrub time."""
+    if not math.isfinite(t_s):
+        raise ValueError("t_s must be finite")
+    return [event for event in timeline["events"] if event["t_s"] <= t_s]
+
+
 def series_key(match_id: str) -> str:
     """Series identifier inside a match_id (GRID ids embed the series)."""
     parts = match_id.split("-")
