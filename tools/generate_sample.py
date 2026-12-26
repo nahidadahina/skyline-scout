@@ -29,6 +29,18 @@ HABITS = [
     ("Team Harbor", "Summit", "Turret", "Sentinel", "B Hall", 0.52, (8, 22)),
     ("Team Harbor", "Foundry", "Slow Orb", "Controller", "Mid Doors", 0.57, (12, 35)),
 ]
+# Fictional player identities per (team, role) so per-player profiles
+# can be evaluated offline. Deterministic mapping: consumes no RNG,
+# so event counts and planted habits are unchanged.
+PLAYERS = {
+    ("Team Nova", "Sentinel"): "Nova Lark",
+    ("Team Nova", "Duelist"): "Nova Vex",
+    ("Team Quartz", "Initiator"): "Quartz Iona",
+    ("Team Quartz", "Sentinel"): "Quartz Mira",
+    ("Team Harbor", "Sentinel"): "Harbor Sable",
+    ("Team Harbor", "Controller"): "Harbor Ondine",
+    ("Team Harbor", "Duelist"): "Harbor Rook",
+}
 OPERATOR_HABITS = [
     # (team, map, role, favourite zone, probability, early-peek probability)
     ("Team Nova", "Harbor", "Duelist", "A Main", 0.62, 0.78),
@@ -60,7 +72,8 @@ def main() -> None:
                     "match_id": f"M{match_no:03d}", "round_no": round_no,
                     "team": team, "map": map_name, "side": "defense",
                     "event_type": "utility", "ability": ability,
-                    "player_role": role, "x": x, "y": y,
+                    "player_role": role, "player": PLAYERS[(team, role)],
+                    "x": x, "y": y,
                     "round_time_s": round(rng.uniform(t0, t1), 1),
                     "round_won": int(rng.random() < (0.58 if zone == fav else 0.47)),
                 })
@@ -77,7 +90,8 @@ def main() -> None:
                     "match_id": f"M{match_no:03d}", "round_no": round_no,
                     "team": team, "map": map_name, "side": "defense",
                     "event_type": "operator", "ability": "Operator",
-                    "player_role": role, "x": x, "y": y,
+                    "player_role": role, "player": PLAYERS[(team, role)],
+                    "x": x, "y": y,
                     "round_time_s": round(
                         rng.uniform(3, 20) if early else rng.uniform(25, 75), 1),
                     "round_won": int(rng.random() < 0.56),

@@ -83,7 +83,7 @@ function renderTendencies(report) {
         <div class="fill" style="width:${t.share * 100}%"></div>
         <div class="ci" style="left:${t.ci_low * 100}%;width:${(t.ci_high - t.ci_low) * 100}%"></div>
       </div>
-      <div class="meta">${t.hits}/${t.sample} rounds · 95% CI ${pct(t.ci_low)}–${pct(t.ci_high)}
+      <div class="meta">${t.hits}/${t.sample} events (${t.hit_rounds} distinct rounds) · 95% CI ${pct(t.ci_low)}–${pct(t.ci_high)}
         · set at ~t+${t.avg_time_s}s · round win rate ${pct(t.round_win_rate)}</div>
     </div>`).join("");
 }
@@ -109,9 +109,32 @@ function renderOperator(report) {
     <p class="meta">Favourite angles: ${zones}</p>`;
 }
 
+function renderPlayers(report) {
+  const box = $("playerPanel");
+  if (!report.has_player_identity) {
+    box.innerHTML = "<p class='meta'>No player identity in this dataset — " +
+      "profiles above are role-level only. Add a player/player_id column " +
+      "to the CSV for per-player profiles.</p>";
+    return;
+  }
+  if (!report.operator_profiles_by_player.length) {
+    box.innerHTML = "<p class='meta'>No per-player Operator rounds match.</p>";
+    return;
+  }
+  box.innerHTML = "<h3>Per-player Operator profiles</h3>" +
+    report.operator_profiles_by_player.map((p) => `
+      <div class="tendency"><div class="head">
+        <span><strong>${p.player}</strong> (${p.team} · ${p.role})</span>
+        <span class="share">${pct(p.early_share)} early</span></div>
+      <div class="meta">${p.sample} Operator rounds · ${p.style} ·
+        favourite ${p.top_zones[0].zone} ${pct(p.top_zones[0].share)} ·
+        round win rate ${pct(p.round_win_rate)}</div></div>`).join("");
+}
+
 async function refresh() {
   const params = new URLSearchParams({
     team: $("teamSel").value, map: $("mapSel").value, side: $("sideSel").value,
+    player: $("playerSel").value, mode: $("modeSel").value,
   });
   const report = await (await fetch("/api/report?" + params)).json();
   lastReport = report;
@@ -119,6 +142,7 @@ async function refresh() {
   fillSelect($("teamSel"), report.facets.teams, "All opponents");
   fillSelect($("mapSel"), report.facets.maps, "All maps");
   fillSelect($("sideSel"), report.facets.sides, "Both sides");
+  fillSelect($("playerSel"), report.facets.players || [], "All players");
   if (!$("teamSel").value && report.facets.teams.length) {
     $("teamSel").value = report.facets.teams[0];
   }
@@ -133,10 +157,16 @@ async function refresh() {
   drawMap(report);
   renderTendencies(report);
   renderOperator(report);
+  renderPlayers(report);
+  $("antiTitle").textContent = report.filters.mode === "self"
+    ? "Predictability risks (self-scout)" : "Anti-strat calls";
+  $("teamLabel").firstChild.textContent =
+    report.filters.mode === "self" ? "Our team " : "Opponent ";
+  $("methodNote").textContent = report.methodology_note || "";
   $("antiList").innerHTML = report.anti_strat.map((c) => `<li>${c}</li>`).join("");
 }
 
-["teamSel", "mapSel", "sideSel"].forEach((id) =>
+["teamSel", "mapSel", "sideSel", "playerSel", "modeSel"].forEach((id) =>
   $(id).addEventListener("change", refresh));
 
 $("csvInput").addEventListener("change", async (ev) => {
@@ -146,6 +176,7 @@ $("csvInput").addEventListener("change", async (ev) => {
   const data = await res.json();
   if (!res.ok) { alert("Import failed: " + data.error); return; }
   $("teamSel").value = ""; $("mapSel").value = ""; $("sideSel").value = "";
+  $("playerSel").value = "";
   refresh();
 });
 
@@ -160,3 +191,29 @@ $("exportBtn").addEventListener("click", () => {
 });
 
 refresh().then(refresh); // second pass applies default team/map selection
+
+$("pngBtn").addEventListener("click", () => {
+  // Compose a shareable brief image: heatmap + provenance footer.
+  const src = $("mapCanvas");
+  const out = document.createElement("canvas");
+  out.width = src.width; out.height = src.height + 64;
+  const ctx = out.getContext("2d");
+  ctx.fillStyle = "#081426"; ctx.fillRect(0, 0, out.width, out.height);
+  ctx.drawImage(src, 0, 0);
+  ctx.fillStyle = "#e8f1fc"; ctx.font = "600 16px system-ui";
+  const f = lastReport ? lastReport.filters : {};
+  ctx.fillText(`Skyline Scout · ${f.mode || "opponent"} · ${f.team || "all teams"} · ` +
+    `${f.map || "all maps"} · ${f.side || "both sides"}`, 14, src.height + 26);
+  ctx.fillStyle = "#ffb340"; ctx.font = "14px system-ui";
+  ctx.fillText(($("datasetLabel").textContent || "") + " · " +
+    ($("evidenceLine").textContent || ""), 14, src.height + 50);
+  out.toBlob((blob) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "skyline-scout-heatmap.png";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+});
+
+$("printBtn").addEventListener("click", () => window.print());

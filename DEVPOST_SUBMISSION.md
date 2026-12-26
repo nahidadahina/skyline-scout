@@ -10,8 +10,8 @@
 Skyline Scout
 
 ## Tagline
-Turn opponent telemetry into a game plan: utility heatmaps, Operator
-tendencies with confidence intervals, and evidence-backed anti-strat calls.
+Turn opponent telemetry into evidence-backed anti-strats, Operator
+tendencies, and utility heatmaps — with optional self-scouting.
 
 ## Inspiration
 Before every match, VALORANT and Game Changers coaches scrub hours of
@@ -29,10 +29,18 @@ those events into calls a coach can make in the veto room.
   (72%, 95% CI 65–78%), set at ~t+12s."
 - Operator profiler: timing buckets, favourite angles, primary holder,
   aggression style (aggressive forward angles vs patient pixel angles).
+  Optional `player`/`player_id` CSV data enables per-player profiles,
+  with role-level fallback and no invented identities.
 - Anti-strat generator that only speaks when a tendency clears an
-  evidence bar (≥45% share, ≥12 samples), and quotes its own numbers.
-- Filters by opponent/map/side, CSV import for real telemetry (GRID
-  exports map onto the schema), JSON report export.
+  evidence bar (≥45% share, ≥12 events), and quotes its own numbers;
+  shares are event-based with distinct-round counts and a methodology
+  note in the UI.
+- Self-scout mode: flags our own predictable habits before an opponent
+  exploits them.
+- Filters by opponent/map/side/player; strict CSV import for real
+  telemetry (validation errors name line and field; GRID exports map
+  onto the schema); JSON report, heatmap PNG with provenance footer,
+  and printable coach-brief exports. 9 unit tests.
 
 ## How we built it
 Python standard library only — zero dependencies, runs offline with
@@ -42,8 +50,8 @@ anti-strat); `app.py` serves a vanilla JS/canvas dashboard. Developed
 with **PyCharm Community Edition 2025.2.3**: all Python sources were
 formatted with PyCharm's formatter using the committed code-style
 scheme, and the typed, dependency-free codebase is built for PyCharm
-inspections and its test runner. An AI coding agent (Muse) assisted
-with implementation,
+inspections and its test runner. AI coding agents assisted
+with implementation, independent product/code review, and copy editing,
 tests, and docs under human direction — see `AI_SHOWCASE.md`.
 
 ## Challenges
@@ -65,15 +73,15 @@ Coaches don't need more charts; they need fewer, defensible claims.
 Every number in Skyline Scout carries its sample size.
 
 ## What's next
-GRID telemetry importer, per-player (not just per-role) Operator
-profiles, round-by-round replay scrubbing, and self-scouting mode to
-find our own predictable habits.
+GRID telemetry importer and end-to-end validation on authorised real
+data, round-by-round replay scrubbing, and calibrated real-map
+callouts (one map verified with a coach before expanding).
 
 ## Built with
 Python, vanilla JavaScript, HTML/CSS canvas, PyCharm Community Edition.
 
 ## Try it
-- Code repository: <PUBLIC REPO URL — to be added by entrant>
+- Code repository: https://github.com/nahidadahina/skyline-scout
 - Working demo: run `python3 app.py`, open http://127.0.0.1:8765
   (or hosted demo URL — to be added)
 - Demo video: <YOUTUBE URL — to be added, < 3 minutes>

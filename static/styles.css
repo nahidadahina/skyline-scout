@@ -66,3 +66,11 @@ h2 { margin: 0 0 12px; font-size: 17px; }
 .anti li { margin: 8px 0; line-height: 1.5; font-size: 14.5px; }
 .anti { border-color: #14532d; }
 footer { color: var(--muted); font-size: 12.5px; padding: 8px 28px 22px; }
+h3 { margin: 14px 0 4px; font-size: 15px; }
+@media print {
+  body { background: #fff; color: #111; }
+  .controls, footer { display: none; }
+  .card { box-shadow: none; border-color: #bbb; background: #fff; color: #111; }
+  .meta, .hint, header p { color: #444; }
+  main { grid-template-columns: 1fr; }
+}

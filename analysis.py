@@ -21,6 +21,11 @@ REQUIRED_COLUMNS = {
     "match_id", "round_no", "team", "map", "side", "event_type",
     "ability", "player_role", "x", "y", "round_time_s", "round_won",
 }
+# Optional identity column: "player" (or alias "player_id"). Old CSVs
+# without it still parse; profiles then stay honestly role-level.
+OPTIONAL_COLUMNS = {"player", "player_id"}
+VALID_EVENT_TYPES = {"utility", "operator"}
+VALID_SIDES = {"attack", "defense", "atk", "def"}
 
 # Abstract tactical zones per map. Coordinates are normalised to 0-100 on
 # both axes; zones are original, simplified callouts (no game assets).
@@ -68,6 +73,7 @@ class Event:
     y: float
     round_time_s: float
     round_won: bool
+    player: str = ""  # optional identity; "" means role-level only
 
     @property
     def zone(self) -> str:
@@ -80,31 +86,95 @@ class Event:
 
 
 def parse_csv(text: str) -> list[Event]:
-    """Parse event CSV text, raising ValueError on schema problems."""
+    """Parse and validate event CSV text.
+
+    Raises ValueError naming the line and field on schema problems:
+    missing columns, empty required text, unknown event_type/side,
+    coordinates outside 0-100, negative times, or bad numbers. The
+    optional ``player``/``player_id`` column enables per-player
+    profiles; without it events stay role-level.
+    """
     reader = csv.DictReader(io.StringIO(text))
     if reader.fieldnames is None:
         raise ValueError("CSV has no header row")
-    missing = REQUIRED_COLUMNS - {name.strip() for name in reader.fieldnames}
+    # Normalise headers so " team " etc. read back under clean names.
+    reader.fieldnames = [name.strip() if name else name
+                         for name in reader.fieldnames]
+    headers = {name for name in reader.fieldnames if name}
+    missing = REQUIRED_COLUMNS - headers
     if missing:
         raise ValueError(f"CSV is missing columns: {sorted(missing)}")
+    player_col = "player" if "player" in headers else (
+        "player_id" if "player_id" in headers else "")
     events: list[Event] = []
     for line_no, row in enumerate(reader, start=2):
+        def field(name: str) -> str:
+            value = (row.get(name) or "").strip()
+            if not value:
+                raise ValueError(f"line {line_no}: field '{name}' is empty")
+            return value
+
         try:
+            event_type = field("event_type").lower()
+            if event_type not in VALID_EVENT_TYPES:
+                raise ValueError(
+                    f"line {line_no}: field 'event_type' must be one of "
+                    f"{sorted(VALID_EVENT_TYPES)}, got '{event_type}'")
+            side = field("side").lower()
+            if side not in VALID_SIDES:
+                raise ValueError(
+                    f"line {line_no}: field 'side' must be one of "
+                    f"{sorted(VALID_SIDES)}, got '{side}'")
+            try:
+                round_no = int(field("round_no"))
+            except ValueError:
+                raise ValueError(
+                    f"line {line_no}: field 'round_no' must be an integer")
+            if round_no < 1:
+                raise ValueError(
+                    f"line {line_no}: field 'round_no' must be >= 1")
+            coords = {}
+            for name in ("x", "y", "round_time_s"):
+                try:
+                    coords[name] = float(field(name))
+                except ValueError:
+                    raise ValueError(
+                        f"line {line_no}: field '{name}' must be a number")
+                if not math.isfinite(coords[name]):
+                    raise ValueError(
+                        f"line {line_no}: field '{name}' must be finite")
+            x, y = coords["x"], coords["y"]
+            for name, value in (("x", x), ("y", y)):
+                if not 0.0 <= value <= 100.0:
+                    raise ValueError(
+                        f"line {line_no}: field '{name}'={value} "
+                        "outside 0-100 normalised range")
+            round_time_s = coords["round_time_s"]
+            if round_time_s < 0:
+                raise ValueError(
+                    f"line {line_no}: field 'round_time_s' must be >= 0")
+            won_raw = field("round_won").lower()
+            if won_raw not in {"1", "0", "true", "false", "yes", "no"}:
+                raise ValueError(
+                    f"line {line_no}: field 'round_won' must be 1/0, "
+                    f"true/false or yes/no, got '{won_raw}'")
             events.append(Event(
-                match_id=row["match_id"].strip(),
-                round_no=int(row["round_no"]),
-                team=row["team"].strip(),
-                map_name=row["map"].strip(),
-                side=row["side"].strip().lower(),
-                event_type=row["event_type"].strip().lower(),
-                ability=row["ability"].strip(),
-                player_role=row["player_role"].strip(),
-                x=float(row["x"]),
-                y=float(row["y"]),
-                round_time_s=float(row["round_time_s"]),
-                round_won=row["round_won"].strip().lower() in {"1", "true", "yes"},
+                match_id=field("match_id"),
+                round_no=round_no,
+                team=field("team"),
+                map_name=field("map"),
+                side=side,
+                event_type=event_type,
+                ability=field("ability"),
+                player_role=field("player_role"),
+                x=x, y=y,
+                round_time_s=round_time_s,
+                round_won=won_raw in {"1", "true", "yes"},
+                player=(row.get(player_col) or "").strip() if player_col else "",
             ))
-        except (KeyError, ValueError, AttributeError) as exc:
+        except ValueError as exc:
+            if str(exc).startswith("line "):
+                raise
             raise ValueError(f"Bad CSV row at line {line_no}: {exc}") from exc
     if not events:
         raise ValueError("CSV contains no event rows")
@@ -123,13 +193,15 @@ def wilson_interval(successes: int, total: int, z: float = 1.96) -> tuple[float,
 
 
 def filter_events(events: list[Event], team: str = "", map_name: str = "",
-                  side: str = "", event_type: str = "") -> list[Event]:
+                  side: str = "", event_type: str = "",
+                  player: str = "") -> list[Event]:
     """Return events matching every non-empty filter."""
     return [e for e in events
             if (not team or e.team == team)
             and (not map_name or e.map_name == map_name)
             and (not side or e.side == side)
-            and (not event_type or e.event_type == event_type)]
+            and (not event_type or e.event_type == event_type)
+            and (not player or e.player == player)]
 
 
 def heatmap_grid(events: list[Event], bins: int = 20) -> list[list[int]]:
@@ -158,6 +230,12 @@ def zone_tendencies(events: list[Event], top_n: int = 5) -> list[dict]:
             "zone": zone,
             "hits": hits,
             "sample": len(group),
+            # Denominator clarity: share is event-based; distinct rounds
+            # are reported separately so same-round duplicates are visible.
+            "hit_rounds": len({(e.match_id, e.round_no)
+                                for e in zone_events}),
+            "sample_rounds": len({(e.match_id, e.round_no) for e in group}),
+            "players": sorted({e.player for e in zone_events if e.player}),
             "share": round(hits / len(group), 3),
             "ci_low": round(low, 3),
             "ci_high": round(high, 3),
@@ -210,7 +288,8 @@ def anti_strat(tendencies: list[dict], profile: dict) -> list[str]:
         if t["share"] >= 0.45 and t["sample"] >= 12:
             calls.append(
                 f"Pre-clear {t['zone']}: {t['ability']} sits there in "
-                f"{t['hits']}/{t['sample']} rounds "
+                f"{t['hits']}/{t['sample']} events "
+                f"({t.get('hit_rounds', t['hits'])} distinct rounds) "
                 f"({t['share']:.0%}, 95% CI {t['ci_low']:.0%}-{t['ci_high']:.0%}). "
                 f"Send a recon dart or a flash through {t['zone']} before "
                 f"committing the execute, around t+{t['avg_time_s']:.0f}s.")
@@ -229,16 +308,79 @@ def anti_strat(tendencies: list[dict], profile: dict) -> list[str]:
     return calls
 
 
+def operator_profiles_by_player(events: list[Event]) -> list[dict]:
+    """Per-player Operator profiles; empty when no player identity.
+
+    Never invents identity: events without a player name are excluded
+    here and remain visible only in the role-level aggregate profile.
+    """
+    by_player: dict[str, list[Event]] = defaultdict(list)
+    for e in events:
+        if e.event_type == "operator" and e.player:
+            by_player[e.player].append(e)
+    profiles = []
+    for player, group in by_player.items():
+        profile = operator_profile(group)
+        profile["player"] = player
+        profile["team"] = Counter(e.team for e in group).most_common(1)[0][0]
+        profile["role"] = Counter(
+            e.player_role for e in group).most_common(1)[0][0]
+        profiles.append(profile)
+    profiles.sort(key=lambda p: p["sample"], reverse=True)
+    return profiles
+
+
+def self_scout(tendencies: list[dict], profile: dict) -> list[str]:
+    """Predictability risks in OUR OWN habits (self-scouting mode).
+
+    Same evidence bar as anti-strat, framed as what an opponent who
+    scouted us would exploit, plus a concrete variation to practise.
+    """
+    risks: list[str] = []
+    for t in tendencies:
+        if t["share"] >= 0.45 and t["sample"] >= 12:
+            risks.append(
+                f"Predictable: our {t['ability']} sits in {t['zone']} in "
+                f"{t['hits']}/{t['sample']} events ({t['share']:.0%}, "
+                f"95% CI {t['ci_low']:.0%}-{t['ci_high']:.0%}). An opponent "
+                f"who scouted us will pre-clear {t['zone']} around "
+                f"t+{t['avg_time_s']:.0f}s. Practise a second setup and "
+                "vary timing before this becomes a free read.")
+    if profile.get("sample", 0) >= 10:
+        top = profile["top_zones"][0]
+        if top["share"] >= 0.4 or profile["early_share"] >= 0.5:
+            risks.append(
+                f"Operator tell: our {profile['primary_role']} holds "
+                f"{top['zone']} in {top['share']:.0%} of Operator rounds, "
+                f"early peek {profile['early_share']:.0%} "
+                f"({profile['style']}). Rotate the opening angle and mix "
+                "in late setups so the first 20 seconds stop being free "
+                "information.")
+    if not risks:
+        risks.append("No self-tendency clears the predictability bar yet "
+                     "(>=45% share over >=12 samples). Keep varying "
+                     "setups; re-check after more matches.")
+    return risks
+
+
 def analyze(events: list[Event], team: str = "", map_name: str = "",
-            side: str = "") -> dict:
-    """Full coach report for one filter selection, JSON-serialisable."""
-    selected = filter_events(events, team=team, map_name=map_name, side=side)
+            side: str = "", player: str = "", mode: str = "opponent") -> dict:
+    """Full coach report for one filter selection, JSON-serialisable.
+
+    mode="opponent" yields anti-strat calls; mode="self" yields
+    predictability risks for our own team (self-scouting).
+    """
+    if mode not in {"opponent", "self"}:
+        raise ValueError("mode must be 'opponent' or 'self'")
+    selected = filter_events(events, team=team, map_name=map_name, side=side,
+                             player=player)
     utility = [e for e in selected if e.event_type == "utility"]
     tendencies = zone_tendencies(utility)
     profile = operator_profile(selected)
     rounds = {(e.match_id, e.round_no) for e in selected}
     return {
-        "filters": {"team": team, "map": map_name, "side": side},
+        "filters": {"team": team, "map": map_name, "side": side,
+                    "player": player, "mode": mode},
         "evidence": {
             "events": len(selected),
             "rounds": len(rounds),
@@ -253,7 +395,15 @@ def analyze(events: list[Event], team: str = "", map_name: str = "",
                             for e in selected if e.event_type == "operator"],
         "tendencies": tendencies,
         "operator_profile": profile,
-        "anti_strat": anti_strat(tendencies, profile),
+        "operator_profiles_by_player": operator_profiles_by_player(selected),
+        "has_player_identity": any(e.player for e in selected),
+        "anti_strat": (self_scout(tendencies, profile) if mode == "self"
+                       else anti_strat(tendencies, profile)),
+        "methodology_note": (
+            "Shares are event-based (hits/sample events); distinct-round "
+            "counts are shown alongside. Wilson 95% CI; recommendations "
+            "require >=45% share over >=12 events and are hypotheses to "
+            "validate, not certainties."),
     }
 
 
@@ -263,4 +413,5 @@ def facets(events: list[Event]) -> dict:
         "teams": sorted({e.team for e in events}),
         "maps": sorted({e.map_name for e in events}),
         "sides": sorted({e.side for e in events}),
+        "players": sorted({e.player for e in events if e.player}),
     }

@@ -6,7 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from analysis import (analyze, anti_strat, heatmap_grid, parse_csv,
+from analysis import (analyze, anti_strat, heatmap_grid,
+                      operator_profiles_by_player, parse_csv, self_scout,
                       wilson_interval, zone_tendencies)
 
 HEADER = ("match_id,round_no,team,map,side,event_type,ability,"
@@ -64,6 +65,68 @@ class TestAnalysis(unittest.TestCase):
                          "aggressive forward angles")
         calls = anti_strat(report["tendencies"], report["operator_profile"])
         self.assertTrue(any("Operator watch" in c for c in calls))
+
+
+class TestValidationAndPlayers(unittest.TestCase):
+    def test_validation_names_line_and_field(self) -> None:
+        bad = make_csv(["M1,1,T,Harbor,defense,utility,Trapwire,Sentinel,"
+                        "150,55,10,1"])
+        with self.assertRaisesRegex(ValueError, "line 2.*'x'.*0-100"):
+            parse_csv(bad)
+        bad_type = make_csv(["M1,1,T,Harbor,defense,grenade,Trapwire,"
+                             "Sentinel,70,55,10,1"])
+        with self.assertRaisesRegex(ValueError, "event_type"):
+            parse_csv(bad_type)
+
+    def test_header_spaces_and_nonfinite_rejected(self) -> None:
+        spaced = (" match_id , round_no , team , map , side , event_type ,"
+                  " ability , player_role , x , y , round_time_s ,"
+                  " round_won \nM1,1,T,Harbor,defense,utility,Trapwire,"
+                  "Sentinel,70,55,10,1\n")
+        self.assertEqual(parse_csv(spaced)[0].team, "T")
+        for bad_value, name in (("nan", "round_time_s"), ("inf", "x")):
+            row = ["M1", "1", "T", "Harbor", "defense", "utility",
+                   "Trapwire", "Sentinel", "70", "55", "10", "1"]
+            row[8 if name == "x" else 10] = bad_value
+            with self.assertRaisesRegex(ValueError, f"'{name}'.*finite"):
+                parse_csv(make_csv([",".join(row)]))
+        with self.assertRaisesRegex(ValueError, "'round_no'.*integer"):
+            parse_csv(make_csv(["M1,one,T,Harbor,defense,utility,Trapwire,"
+                                "Sentinel,70,55,10,1"]))
+
+    def test_optional_player_column_and_old_csv_compat(self) -> None:
+        old = parse_csv(make_csv(
+            ["M1,1,T,Harbor,defense,operator,Operator,Duelist,15,25,8,1"]))
+        self.assertEqual(old[0].player, "")
+        self.assertEqual(operator_profiles_by_player(old), [])
+        header = HEADER.replace("player_role,", "player_role,player_id,")
+        rows = []
+        for i in range(6):  # Vex: early A Main
+            rows.append(f"M1,{i+1},T,Harbor,defense,operator,Operator,"
+                        f"Duelist,Vex,15,25,8,1")
+        for i in range(6):  # Rook: late, same role, must stay distinct
+            rows.append(f"M1,{i+7},T,Harbor,defense,operator,Operator,"
+                        f"Duelist,Rook,45,20,50,0")
+        events = parse_csv(header + "\n".join(rows) + "\n")
+        profiles = {p["player"]: p
+                    for p in operator_profiles_by_player(events)}
+        self.assertEqual(profiles["Vex"]["early_share"], 1.0)
+        self.assertEqual(profiles["Rook"]["early_share"], 0.0)
+
+    def test_self_scout_and_denominator_rounds(self) -> None:
+        rows = []
+        for i in range(14):  # 14 events but only 7 distinct rounds
+            rows.append(f"M1,{i // 2 + 1},Us,Harbor,defense,utility,"
+                        "Trapwire,Sentinel,70,55,10,1")
+        events = parse_csv(make_csv(rows))
+        report = analyze(events, team="Us", map_name="Harbor", mode="self")
+        top = report["tendencies"][0]
+        self.assertEqual((top["hits"], top["hit_rounds"]), (14, 7))
+        self.assertTrue(any("Predictable" in r
+                            for r in report["anti_strat"]))
+        with self.assertRaises(ValueError):
+            analyze(events, mode="bogus")
+        self.assertTrue(self_scout([], {"sample": 0}))
 
 
 if __name__ == "__main__":

@@ -13,10 +13,20 @@ round-event telemetry into an instantly readable game plan:
   No pattern is presented without its sample size.
 - **Operator profiler** — timing buckets (0–20s / 20–40s / 40–70s / 70s+),
   favourite angles, primary holder, and an aggression style label.
+  With the optional `player`/`player_id` CSV column it profiles each
+  player individually; without identity data it stays honestly
+  role-level and never invents names.
 - **Anti-strat calls** — rule-based counter-play generated only from
-  tendencies that clear an evidence bar (≥45% share over ≥12 samples).
-- **Filters** by opponent, map, and side; **CSV import** for real
-  telemetry exports; **JSON report export** for the coaching staff.
+  tendencies that clear an evidence bar (≥45% share over ≥12 events),
+  quoting event-based shares plus distinct-round counts.
+- **Self-scout mode** — the same evidence bar turned inward: flags our
+  own predictable setups and Operator tells an opponent would exploit.
+- **Filters** by opponent, map, side, and player; **strict CSV import**
+  (validation errors name the line and field); **exports** for the
+  coaching staff: JSON report, heatmap PNG with provenance footer, and
+  a printable coach brief.
+
+![Utility heatmap evidence](docs/heatmap-evidence.svg)
 
 ## Run it (zero dependencies)
 
@@ -50,7 +60,8 @@ It plants realistic habits — e.g. Team Nova's Trapwire in B Link in
 
 To scout a real opponent, import a telemetry CSV with columns:
 `match_id, round_no, team, map, side, event_type (utility|operator),
-ability, player_role, x, y (0–100 normalised), round_time_s, round_won`.
+ability, player_role, x, y (0–100 normalised), round_time_s, round_won`
+plus optional `player` (or `player_id`) for per-player profiles.
 GRID exports can be mapped onto this schema; GRID data is optional per
 the hackathon rules.
 

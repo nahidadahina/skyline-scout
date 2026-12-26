@@ -45,10 +45,16 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/report":
             q = parse_qs(parsed.query)
-            report = analyze(Handler.events,
-                             team=q.get("team", [""])[0],
-                             map_name=q.get("map", [""])[0],
-                             side=q.get("side", [""])[0])
+            try:
+                report = analyze(Handler.events,
+                                 team=q.get("team", [""])[0],
+                                 map_name=q.get("map", [""])[0],
+                                 side=q.get("side", [""])[0],
+                                 player=q.get("player", [""])[0],
+                                 mode=q.get("mode", ["opponent"])[0])
+            except ValueError as exc:
+                self._json({"error": str(exc)}, 400)
+                return
             report["dataset"] = Handler.dataset_label
             report["facets"] = facets(Handler.events)
             self._json(report)

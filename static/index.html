@@ -19,7 +19,13 @@
 </header>
 
 <section class="controls card">
-  <label>Opponent
+  <label>Mode
+    <select id="modeSel">
+      <option value="opponent">Scout opponent</option>
+      <option value="self">Self-scout (our tells)</option>
+    </select>
+  </label>
+  <label id="teamLabel">Opponent
     <select id="teamSel"></select>
   </label>
   <label>Map
@@ -28,10 +34,15 @@
   <label>Side
     <select id="sideSel"></select>
   </label>
+  <label>Player
+    <select id="playerSel"></select>
+  </label>
   <label class="upload">Import telemetry CSV
     <input type="file" id="csvInput" accept=".csv">
   </label>
   <button id="exportBtn" type="button">Export coach report (JSON)</button>
+  <button id="pngBtn" type="button">Export heatmap (PNG)</button>
+  <button id="printBtn" type="button">Print coach brief</button>
 </section>
 
 <main>
@@ -49,10 +60,12 @@
     <div class="card">
       <h2>Operator profiler</h2>
       <div id="operatorPanel"></div>
+      <div id="playerPanel"></div>
     </div>
     <div class="card anti">
-      <h2>Anti-strat calls</h2>
+      <h2 id="antiTitle">Anti-strat calls</h2>
       <ul id="antiList"></ul>
+      <p class="meta" id="methodNote"></p>
     </div>
   </section>
 </main>
