@@ -18,10 +18,7 @@
 > signals, stability trade-off stated); adopted GPT-proposed multi-feature
 > model (docs/feature-model.md: hierarchical team-conditional vs
 > league-conditional +2.251% relative log-loss, 95% CI [1.984%, 2.535%],
-> 136,546 holdout casts, caveats stated); coach decision simulation (docs/coach-decision-sim.md: naive prep wastes 158 slots at 66.2% precision, evidence bar 31 at 88.1%, retrospective audit not coach feedback); JetBrains evidence chain front-loaded in AI_SHOWCASE/JETBRAINS_AI; 149 tests; video v5 rendered
-> (docs/skyline-scout-demo-v5.mp4, 121s, do-not-act-first cut;
-> v4 narration superseded, do not upload v4), upload v5 and swap
-> the Devpost demo-video URL. The bullets below are the paste-ready
+> 136,546 holdout casts, caveats stated); coach decision simulation (docs/coach-decision-sim.md: naive prep wastes 158 slots at 66.2% precision, evidence bar 31 at 88.1%, retrospective audit not coach feedback); JetBrains evidence chain front-loaded in AI_SHOWCASE/JETBRAINS_AI; fixed-budget prep backtest (docs/prep-budget.md: same 3 slots/matchup, evidence-aware validated yield 66.9% vs naive 40.0%, +27.0pp bootstrap CI [22.0,32.0]pp) + opponent watchcards (docs/watchcards.md: 84/126 three-read, 5 honest blank, 311 cards); replacement audit (docs/replacement-audit.md: 195 swaps, 107 wins vs 5 losses, specificity-first tested and rejected); blind placebo falsification (docs/blind-placebo.md: 10,000 within-matchup verdict shuffles, gain +102 held vs placebo mean +0.07, p=0.0001; stricter opponent-swap inconclusive by construction, disclosed); 184 tests; video v8 rendered (payoff-first cut, script in VIDEO_SCRIPT.md). Upload v8 (preferred over v7/v6; do not upload v4/v5) and swap the Devpost demo-video URL. The bullets below are the paste-ready
 > text.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
 > Placement & Operator Profiler**
@@ -31,7 +28,7 @@
 Skyline Scout
 
 ## Tagline
-Spot what breaks from league meta — and know when not to act.
+Three prep slots per opponent, per map — ranked by what holds.
 
 ## Inspiration
 A frequent utility pattern is not necessarily an opponent weakness —
@@ -43,6 +40,12 @@ already collapsed — so the veto-room call rests on evidence, not
 impressions.
 
 ## What it does
+- **The payoff:** with the same 3 prep slots per matchup, evidence-aware
+  ranking validated **66.9%** of reads versus **40.0%** for naive frequency
+  (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
+  **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
+  Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
+  cloud task merged as PR #1; zero dependencies, 184 unit tests.
 - **Do-not-act audit (the headline):** the expensive scouting mistake
   is prepping for a habit that already moved. We froze 1,260 tendencies
   across 126 team×map slices and measured them unchanged on unseen
@@ -75,13 +78,20 @@ impressions.
   "league" = other teams in the same training series
   (opponent-conditioned), frozen-fit CI, prior exploration limits
   confirmatory claims. Read: the team-specific edge is real but
-  modest — it does not rescue the 282 collapsed tendencies.
+  modest — it does not rescue the 282 collapsed tendencies. Follow-up ablation (docs/feature-model-v2.md): economy / player / previous-round features each worsened holdout log-loss (−0.15% to −0.27%, Holm-corrected); negative result reported, model unchanged.
 - Utility placement heatmap over abstract map callouts, Operator setups
   plotted on top.
 - Tendency cards that always show their evidence: hits/sample, share,
   95% Wilson confidence interval, average set time, round win rate.
   Example from the bundled sample: "Trapwire → B Link, 121/168 rounds
   (72%, 95% CI 65–78%), set at ~t+12s."
+- **Fixed-budget prep backtest + watchcards:** same 3 prep slots per
+  opponent×map (126 matchups), evidence-aware ranking validates
+  **66.9%** of reads vs naive frequency **40.0%** (+27.0pp, bootstrap
+  CI [22.0, 32.0]pp; K=5 55.6% vs 38.6%) — filtering hard leaves more
+  to prep, not less. Watchcards: 84/126 matchups get three
+  evidence-qualified reads, 5 an honest blank (insufficient evidence),
+  311 cards (docs/prep-budget.md, docs/watchcards.md). Replacement audit: 195 swapped slots, 107 wins vs 5 losses on unseen series, 78/126 matchups improve; specificity-first (opponent-fingerprint) ranking tested and rejected — different-zone qualified reads held 50% vs 90.8% league-default (docs/replacement-audit.md). Blind placebo: 10,000 verdict shuffles, +102 held vs placebo mean +0.07 (p=0.0001); opponent-swap inconclusive by construction, disclosed (docs/blind-placebo.md).
 - Operator profiler: timing buckets, favourite angles, primary holder,
   aggression style (aggressive forward angles vs patient pixel angles).
   Optional `player`/`player_id` CSV data enables per-player profiles,
@@ -95,7 +105,7 @@ impressions.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 149 unit tests.
+  exports. 184 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -217,7 +227,7 @@ Python, vanilla JavaScript, HTML/CSS canvas, PyCharm, Junie CLI + JetBrains Air 
 - Code repository: https://github.com/nahidadahina/skyline-scout
 - Live demo (static, real aggregates): https://nahidadahina.github.io/skyline-scout/
 - Working demo: run `python3 app.py`, open http://127.0.0.1:8765
-- Demo video: https://youtu.be/DezLWGm1AKw (v3, public); v5 ready locally (docs/skyline-scout-demo-v5.mp4, 121s) pending upload + URL swap in the unified edit
+- Demo video: https://youtu.be/DezLWGm1AKw (v3, public); v6 ready locally (docs/skyline-scout-demo-v6.mp4, 136.7s) pending upload + URL swap in the unified edit
 
 ## Methodology write-up
 Events are normalised to a 0–100 plane and assigned to named tactical

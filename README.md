@@ -1,6 +1,13 @@
-# Skyline Scout — VALORANT Tactical Scouting, Utility Placement & Operator Profiler
+# Skyline Scout — Three Prep Slots Per Opponent, Per Map, Ranked by What Holds
 
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VAL/GC).
+
+> **The payoff:** with the same 3 prep slots per matchup, evidence-aware
+> ranking validated **66.9%** of reads versus **40.0%** for naive frequency
+> (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
+> **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
+> Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
+> cloud task merged as PR #1; zero dependencies, 184 unit tests.
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
 mistake: **prepping for a habit that already moved.** Across the full
@@ -21,7 +28,7 @@ see [AI_SHOWCASE.md](AI_SHOWCASE.md)), a hierarchical team-conditional
 model beats the league-conditional baseline by **2.251% lower relative
 log-loss (95% CI [1.984%, 2.535%])** on 136,546 holdout casts across
 126 slices / 227 holdout series (top-1 38.780% vs 37.502%;
-[docs/feature-model.md](docs/feature-model.md), caveats included).
+[docs/feature-model.md](docs/feature-model.md), caveats included). Follow-up ablation ([docs/feature-model-v2.md](docs/feature-model-v2.md)): adding economy, player identity, or previous-round outcome each made holdout log-loss worse (−0.15% to −0.27% vs the strongest model, Holm-corrected) — reported as a negative result; the shipped model stays unchanged.
 Zero dependencies, Python standard
 library. Example habit, for scale: Sentinels cast defensive
 poison-cloud from one sector in 119/136 events (88%) on Lotus, and it
@@ -39,6 +46,18 @@ slices — prep-first act tendencies and collapsed-habit warnings per map,
 plus survival by train sample size (thin-sample <12 held only 36.0% vs
 84.1% at 30-79; stability proxy, not proof of opponent adaptation):
 [docs/prep-briefs.md](docs/prep-briefs.md) (`tools/prep_briefs.py`).
+**Fixed-budget prep backtest + watchcards:** same 3 prep slots per
+opponent x map (126 matchups), evidence-aware ranking validates
+**66.9%** of reads vs naive frequency **40.0%** (+27.0pp, bootstrap
+95% CI [22.0pp, 32.0pp]; K=5: 55.6% vs 38.6%) — the evidence bar does
+not win by recommending less: [docs/prep-budget.md](docs/prep-budget.md).
+Opponent watchcards turn that into a worksheet: 84/126 matchups get
+three evidence-qualified reads, 5 get an honest blank (insufficient
+evidence, no recommendation invented), 311 cards:
+[docs/watchcards.md](docs/watchcards.md).
+**Replacement audit:** over naive frequency, evidence ranking swaps 195/378 prep slots (107 wins, 5 losses on unseen series; 78/126 matchups improve, 4 worsen) and rejects specificity-first after opponent-specific reads held 50% vs 90.8% league-default: [docs/replacement-audit.md](docs/replacement-audit.md).
+
+**Blind placebo falsification:** shuffling holdout verdicts within each matchup 10,000 times, the evidence-ranking gain is +102 held vs placebo mean +0.07 (p99 +21, max +32, p=0.0001); a stricter opponent-swap test was inconclusive by construction and is disclosed: [docs/blind-placebo.md](docs/blind-placebo.md).
 **JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + one
 JetBrains Air cloud task (PR #1 merged); the external GPT reviewer is
 credited for proposing the multi-feature experiment, implemented and
@@ -108,7 +127,7 @@ python3 -m http.server 8000
 
 ![Utility heatmap evidence](docs/heatmap-evidence.svg)
 
-Demo video v3 is linked from the Devpost submission; v5 (121s, do-not-act-first cut, docs/skyline-scout-demo-v5.mp4) is rendered and ready to upload and swap in.
+Demo video v3 is linked from the Devpost submission; v8 (payoff-first cut, docs/skyline-scout-demo-v8.mp4, script in VIDEO_SCRIPT.md) is rendered and ready to upload and swap in — preferred over v7/v6; do not upload v4/v5.
 JetBrains + AI workflow evidence: [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
 ## Run it (zero dependencies)
@@ -353,7 +372,7 @@ tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    149 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim)
+tests/                    184 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

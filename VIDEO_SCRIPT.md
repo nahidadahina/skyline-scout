@@ -167,3 +167,204 @@ Narration (verbatim, numbers spelled as spoken):
 > github dot io slash skyline dash scout. Skyline Scout. Scout
 > smarter. Draft sharper. And never plan around a habit that already
 > moved.
+
+## Demo video v6 (136.7s rendered; decision-sim first; supersedes v5 narration)
+
+`docs/skyline-scout-demo-v6.mp4` — 1920x1080, 24fps, H.264 + AAC,
+13.7 MB. Narration 328 words (BreezeBlue TTS, entrant-chosen voice
+`voc_rn489h83rcvs`, tempo-normalised per beat to ~148 WPM);
+keyword subtitle pill per beat, slow zoom, fade transitions,
+original 108 BPM synth music bed, persistent "AI-generated
+narration & visuals" disclosure, loudness normalised to -16 LUFS
+(measured -15.95). Not uploaded; upload/replace decision is the
+entrant's. Script below is the verbatim narration used.
+
+New evidence vs v5: coach decision simulation (wasted prep slots
+158 -> 31, precision 66.2% -> 88.1%, docs/coach-decision-sim.md),
+per-map prep briefs + stability-vs-sample audit (36% held thin
+sample vs 84% at n>=30, docs/prep-briefs.md), feature model
++2.251% log-loss vs league conditional with team-only still ahead
+(docs/feature-model.md), 149 tests. Retained: 282 collapsed,
+817/817 series / 1.34M casts, callout 7 vs 3, Junie six rounds +
+Air PR #1. Cast positions (not landing spots) and aggregates-only
+stated on screen and in narration; decision sim framed as a
+replayed audit, not live coach feedback. External model (oinkie
+relay, script only) reviewed the narration; its fixes applied:
+domain named in beat 1, "held-out series", callout beat reordered,
+grade beat opener. URL kept spoken (judges may only listen).
+
+Beats: decision sim 158->31 → 282 collapsed / 1,260 frozen →
+full corpus + cast/aggregate honesty → per-map prep briefs →
+stability audit → callout 7 vs 3 → feature model honest caveat →
+four grades → Junie six + Air PR #1 / 149 tests → live demo → close.
+
+Narration (verbatim, numbers spelled as spoken):
+
+> A naive scouting report preps every opponent utility habit above
+> seventy percent. Replaying that rule on past habits wasted one
+> hundred fifty-eight prep slots on tendencies that collapsed.
+> Skyline Scout's evidence bar cuts that waste to thirty-one, and
+> precision rises from sixty-six point two to eighty-eight point
+> one percent. Our audit froze one thousand two hundred sixty
+> tendencies, then checked them on held-out series. Two hundred
+> eighty-two collapsed, so we flag those as do not act and keep
+> them out of the brief. It runs on the full GRID starter corpus:
+> all eight hundred seventeen valid series, one point three four
+> million utility casts, one hundred sixty teams, thirteen maps.
+> Cast positions only, not landing spots; aggregates only, per
+> licence. Every map gets a prep brief: what to prep first, and
+> what not to prep despite a strong-looking history. Each card
+> quotes hits, sample, share, set time, and a ninety-five percent
+> interval. Why the bar works: stability rises with sample.
+> Thin-sample tendencies held only thirty-six percent of the time;
+> with thirty or more casts, eighty-four percent held. Small
+> samples mostly evaporate. When we map utility to the nearest
+> real callout instead of a coarse sector grid, finer bins surface
+> seven team-specific act signals versus three at sector level.
+> Stability dropped, and we say so on the card. A feature model
+> adds context: conditioning on team and situation beats the
+> league-only baseline by two point two five percent in log loss.
+> Honestly, a team-only model still edges out our hierarchical
+> one, so we report both. In the end, every tendency earns one of
+> four grades. Act. Watch. Do not act. Or no evidence, no guess.
+> JetBrains Junie ran six real rounds on this repo, plus one Air
+> cloud task merged as pull request number one. One hundred
+> forty-nine tests, all passing. Try it live at nahidadahina dot
+> github dot io slash skyline dash scout. Skyline Scout. Scout
+> smarter. Draft sharper. And never plan around a habit that
+> already moved.
+
+## Demo video v7 (142.7s rendered; placebo + replacement cut)
+
+`docs/skyline-scout-demo-v7.mp4` — 1920x1080, 24fps, H.264 + AAC,
+4.1 MB. Narration 349 words (BreezeBlue TTS, entrant-chosen voice
+`voc_rn489h83rcvs`, tempo-normalised 1.08x), keyword subtitle pill
+per beat, fade transitions, synth music bed, persistent
+"AI-generated narration & visuals" disclosure, loudness normalised
+-16 LUFS. Not uploaded; upload/replace decision is the entrant's.
+GPT-led narration (gpt-6.3-astra via relay, numbers verified against
+repo; audit in docs/presentation-audit-r16.md). On-screen pills carry
+digits (282 / 66.9 vs 40.0 / 107–5 / p=0.0001 / 184). Render
+preferred over uploading v6.
+
+Narration (verbatim, numbers spelled as spoken):
+
+> In VALORANT, one expensive scouting mistake is prepping for a habit
+> that already moved. If you only have three prep slots for an
+> opponent on a map, which reads deserve them?
+>
+> Skyline Scout gives each read one of four grades: act, watch, do
+> not act, or no evidence.
+>
+> We analyzed all eight hundred seventeen series in the GRID starter
+> corpus. That's one million three hundred forty-two thousand four
+> hundred fifty-three utility casts across one hundred sixty teams
+> and thirteen maps. We report aggregates only. Positions show where
+> players cast utility, not where it landed.
+>
+> We froze one thousand two hundred sixty tendencies across one
+> hundred twenty-six opponent and map pairings, then tested them on
+> unseen series. Four hundred fifty-seven held. Five hundred
+> twenty-one went untested. Two hundred eighty-two collapsed, earning
+> a do not act grade. Of those, one hundred fifty-eight had looked
+> strong in training.
+>
+> With three prep slots per matchup, picking by frequency alone gave
+> us a validated yield of forty point zero percent. Factoring in
+> evidence raised that to sixty-six point nine percent.
+>
+> We swapped out one hundred ninety-five of three hundred
+> seventy-eight prep slots. On unseen series, the replacement read
+> held while the original failed one hundred seven times. The reverse
+> happened just five times. Those are scouting comparisons from a
+> retrospective audit, not match wins or coach feedback.
+>
+> Could random grades do that? We ran a blind placebo test, shuffling
+> verdicts within each matchup ten thousand times. Our net gain was
+> one hundred two held reads. The placebo averaged plus zero point
+> zero seven. P equals zero point zero zero zero one. A stricter
+> opponent swap test was inconclusive by construction.
+>
+> We also rejected ranking opponent-specific reads first. They held
+> fifty percent of the time, compared with ninety point eight percent
+> for league defaults.
+>
+> We built Skyline Scout in PyCharm with six scoped Junie CLI tasks
+> and one JetBrains Air cloud task merged as pull request number one.
+> All one hundred eighty-four unit tests pass, with zero dependencies.
+>
+> Try it at nahidadahina dot github dot io slash skyline dash scout.
+>
+> Prep for habits that hold.
+
+## Demo video v8 (141.5s rendered; payoff-first + product-demo cut)
+
+`docs/skyline-scout-demo-v8.mp4` — 1920x1080, 24fps, H.264 + AAC,
+4.2 MB. Narration 319 words (BreezeBlue TTS, entrant-chosen voice
+`voc_rn489h83rcvs`, tempo-normalised; opening beat 12.3s with the
+66.9% vs 40.0% payoff spoken inside the first ~9 seconds and the
+retrospective-audit qualifier in the same beat), keyword subtitle
+pill per beat carrying digits + qualifiers, dashboard/heatmap
+product visuals in the opening and demo beats, fade transitions,
+synth music bed, persistent "AI-generated narration & visuals"
+disclosure, loudness normalised -16 LUFS. Not uploaded;
+upload/replace decision is the entrant's. Render preferred over v7.
+
+Round-18 changes (GPT `gpt-6.3-astra` CRITICAL-qualifier review +
+Gemini `gemini-4-carbon` narrative review via oinkie relay, work
+content only; numbers verified against repo): payoff moved to the
+opening beat with "retrospective audit, not a win-rate promise"
+adjacent; new product-demo beat (select opponent/map, three graded
+prep slots, tendency card fields, collapsed habits excluded from
+exported coach brief); replacement wording "did not hold" (not
+"failed", which conflates collapsed/untested); 158 given its >=70%
+threshold; specificity-rejection beat moved before the placebo
+capstone; placebo stricter-test limitation disclosed beside the
+p-value in narration and pill. H1 synced everywhere: "Three prep
+slots per opponent, per map — ranked by what holds."
+
+Narration (verbatim, numbers spelled as spoken):
+
+> Three prep slots per map. Frequency alone: forty percent survive
+> unseen series. Evidence ranking: sixty-six point nine percent.
+> Skyline Scout is a retrospective audit, not a win-rate promise.
+>
+> Select an opponent and map. Skyline Scout fills three prep slots,
+> each with one of four grades: act, watch, do not act, or no
+> evidence. Each tendency card pairs hits, sample, share and cast
+> timing with a ninety-five percent interval. Collapsed habits stay
+> out of the exported coach brief.
+>
+> It runs on all eight hundred seventeen GRID starter series: one
+> point three four million utility casts, one hundred sixty teams,
+> thirteen maps. Aggregates only. Positions show where utility was
+> cast, not where it landed.
+>
+> We froze one thousand two hundred sixty tendencies across one
+> hundred twenty-six opponent and map pairings, then tested them on
+> unseen series. Four hundred fifty-seven held. Five hundred
+> twenty-one went untested. Two hundred eighty-two collapsed,
+> including one hundred fifty-eight with training shares of at least
+> seventy percent.
+>
+> Evidence ranking swapped one hundred ninety-five of three hundred
+> seventy-eight slots. The replacement held while the original did
+> not hold one hundred seven times; the reverse happened five
+> times. Scouting comparisons, not match wins or coach feedback.
+>
+> We also rejected ranking opponent-specific reads first. In this
+> retrospective audit, they held fifty percent of the time, versus
+> ninety point eight percent for league defaults.
+>
+> Shuffle the verdicts within each matchup ten thousand times, and
+> the observed gain of one hundred two held reads almost never
+> appears: placebo mean plus zero point zero seven, p equals zero
+> point zero zero zero one. A stricter opponent-swap test was
+> inconclusive by construction, disclosed beside the p-value.
+>
+> Built in JetBrains PyCharm with six scoped Junie CLI tasks and one
+> JetBrains Air cloud task merged as pull request number one. One
+> hundred eighty-four unit tests pass, zero dependencies.
+>
+> Try it at nahidadahina dot github dot io slash skyline dash
+> scout. Prep for habits that hold.
