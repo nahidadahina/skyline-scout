@@ -28,7 +28,7 @@ below is coach feedback; the simulated panel is AI-simulated.
 | E19 | JetBrains: PyCharm, Junie 6 tasks, Air PR #1 + PR #2 | [../JETBRAINS_AI.md](../JETBRAINS_AI.md), [jetbrains-depth.md](jetbrains-depth.md) | `tests/test_jetbrains_depth.py` | config evidence, not claimed GUI execution |
 | E20 | Hero 38 words, Freeze/Test/Spend, 3 numbers | [hero-restructure.md](hero-restructure.md) | `tests/test_hero.py` | presentation only |
 | E21 | Video v9 script 350-390 words, beats E3/E7-E15/E19 | [../VIDEO_SCRIPT.md](../VIDEO_SCRIPT.md) | `tests/test_evidence_index_ci_video.py` | script only; v8-pro2 remains uploaded video |
-| E22 | CI: unittest + check_docs on push/PR, zero deps | [../.github/workflows/ci.yml](../.github/workflows/ci.yml) | workflow file + local run | green claim only after a real CI run |
+| E22 | CI: unittest + check_docs on push/PR, zero deps |  [ci-workflow.yml](ci-workflow.yml) template; live path `.github/workflows/ci.yml` | workflow file + local run | push blocked 403 workflow permission; not live, no green claim |
 
 Reproduce locally: `python3 -m unittest discover -s tests` and
 `python3 tools/check_docs.py`.

@@ -23,7 +23,7 @@ class EvidenceIndexCiVideoTests(unittest.TestCase):
         self.assertIn("not real coach feedback", v9)
         self.assertIn("not a landing spot", v9)
     def test_ci_workflow(self):
-        ci=(ROOT/".github/workflows/ci.yml").read_text()
+        ci=(ROOT/"docs/ci-workflow.yml").read_text()
         self.assertIn("python3 -m unittest discover -s tests", ci)
         self.assertIn("python3 tools/check_docs.py", ci)
         self.assertIn("contents: read", ci)

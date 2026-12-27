@@ -2,7 +2,7 @@
 
 Fixed rubric (`docs/cold-eval-rubric.md`), five evaluator models
 (relay-claimed identities), evidence block updated for round 33 only:
-evidence index (22 claims), CI workflow, video v9 script only
+evidence index (22 claims), CI workflow template (live push blocked 403 workflow permission, not active), video v9 script only
 (366 words, not rendered/uploaded; v8-pro2 remains uploaded), 296 tests.
 GPT gate (gpt-6.3-astra) set 350-390 words / must-include beats /
 forbidden claims / index + CI criteria; Gemini narrative audit flagged
