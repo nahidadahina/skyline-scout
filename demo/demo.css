@@ -191,3 +191,20 @@ code { overflow-wrap: anywhere; }
 }
 .pd-decision { min-height: 36px; margin: 2px 2px 2px 8px; }
 .pd-chosen { outline: 2px solid var(--accent); font-weight: 800; }
+
+/* Blind Prep Challenge (round 27) */
+.bc-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; margin: 12px 0; }
+.bc-vs { align-self: center; color: var(--muted); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.bc-card { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(53,182,255,.04); color: inherit; font: inherit; cursor: pointer; }
+button.bc-card:hover, button.bc-card:focus-visible { border-color: var(--accent); background: rgba(53,182,255,.1); }
+.bc-team { font-weight: 800; font-size: 16px; }
+.bc-what { color: var(--muted); font-size: 13.5px; }
+.bc-share { font-size: 34px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.bc-n { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.bc-cta { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.bc-revealed { cursor: default; }
+.bc-held { border-color: #14532d; }
+.bc-collapsed { border-color: #6e2a1a; }
+.bc-held .bc-verdict { color: var(--good); font-weight: 800; }
+.bc-collapsed .bc-verdict { color: var(--bad); font-weight: 800; }
+@media (max-width: 640px) { .bc-pair { grid-template-columns: 1fr; } .bc-vs { text-align: center; } }
