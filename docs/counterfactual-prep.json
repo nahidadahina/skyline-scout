@@ -1,0 +1,38 @@
+{
+  "gate": "evidence >=+10% relative yield at >=2/3 budgets, none regress >5%",
+  "rows": [
+    {
+      "budget": 3,
+      "naive_yield": 0.3995,
+      "evidence_yield": 0.6693,
+      "relative_gain_pct": 67.5,
+      "gain_pp": 26.98,
+      "marginal_held_per_slot_evidence": 0.6693,
+      "opportunity_cost_waste_naive": 66,
+      "opportunity_cost_waste_evidence": 39
+    },
+    {
+      "budget": 5,
+      "naive_yield": 0.3857,
+      "evidence_yield": 0.5556,
+      "relative_gain_pct": 44.0,
+      "gain_pp": 16.99,
+      "marginal_held_per_slot_evidence": 0.5556,
+      "opportunity_cost_waste_naive": 114,
+      "opportunity_cost_waste_evidence": 89
+    },
+    {
+      "budget": 10,
+      "naive_yield": 0.3627,
+      "evidence_yield": 0.3627,
+      "relative_gain_pct": 0.0,
+      "gain_pp": 0.0,
+      "marginal_held_per_slot_evidence": 0.3627,
+      "opportunity_cost_waste_naive": 282,
+      "opportunity_cost_waste_evidence": 282
+    }
+  ],
+  "budgets_won": 2,
+  "verdict": "SHIP",
+  "caveat": "Retrospective proxy utility on reused holdout; not match-outcome or coaching benefit. K=10 selects all candidates so policies coincide."
+}

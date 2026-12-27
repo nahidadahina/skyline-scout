@@ -36,3 +36,6 @@ below is coach feedback; the simulated panel is AI-simulated.
 
 Reproduce locally: `python3 -m unittest discover -s tests` and
 `python3 tools/check_docs.py`.
+- E27 Counterfactual prep optimizer: docs/counterfactual-prep.md (K=3 +67.5% relative, K=5 +44.0%, K=10 tie by construction; retrospective proxy)
+- E28 Stability stress: docs/stability-stress.md (252 contexts, 50,400 perturbations, median Jaccard 1.0, mean 0.7598; synthetic sensitivity)
+- E29 Evidence audit: docs/evidence-audit.md (311/311 cards resolve, deterministic receipts; not VOD links)

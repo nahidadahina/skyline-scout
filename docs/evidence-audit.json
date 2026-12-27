@@ -1,0 +1,10 @@
+{
+  "gate": "100% cards resolve to aggregate evidence, deterministic receipt IDs",
+  "cards": 311,
+  "resolved": 311,
+  "coverage": 1.0,
+  "unique_receipts": 311,
+  "source": "docs/watchcards.json aggregates only; no raw GRID",
+  "verdict": "SHIP",
+  "caveat": "Aggregate traceability is not event-level verification; evidence reference is not a VOD link; cast origin is not landing."
+}

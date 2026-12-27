@@ -1,0 +1,9 @@
+{
+  "gate": "median top-3 Jaccard >=0.70, 200 seeded binomial perturbations",
+  "contexts": 252,
+  "perturbations": 50400,
+  "median_jaccard": 1.0,
+  "mean_jaccard": 0.7598,
+  "verdict": "SHIP",
+  "caveat": "Synthetic perturbations of aggregate counts measure ranking sensitivity, not real distribution shift, calibration, or coaching value. Cast origin, not landing."
+}
