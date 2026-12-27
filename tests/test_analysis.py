@@ -14,8 +14,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from analysis import (analyze, anti_strat, compare_ability_across_teams, heatmap_grid,
                       holdout_validation, operator_profile,
                       operator_profiles_by_player,
-                      parse_csv, self_scout, tactical_brief_card,
-                      wilson_interval, zone_tendencies)
+                      parse_csv, rank_tendencies_shrunk, self_scout,
+                      shrunk_share, tactical_brief_card, wilson_interval,
+                      zone_tendencies)
 
 HEADER = ("match_id,round_no,team,map,side,event_type,ability,"
           "player_role,x,y,round_time_s,round_won\n")
@@ -508,6 +509,112 @@ class TestHoldoutValidation(unittest.TestCase):
         self.assertIn("1/1 (100%, 95% CI", markdown)
         self.assertIn("Eligible rounds include only rounds with observed events",
                       markdown)
+
+
+class TestShrunkRanking(unittest.TestCase):
+    def test_shrunk_share_exact_values_and_zero_sample(self) -> None:
+        self.assertAlmostEqual(shrunk_share(3, 3, 0.5, 20), 13 / 23)
+        self.assertAlmostEqual(shrunk_share(119, 136, 0.5, 20), 129 / 156)
+        self.assertEqual(shrunk_share(0, 0, 0.375, 20), 0.375)
+
+    def test_large_sample_converges_to_observed_share(self) -> None:
+        self.assertAlmostEqual(shrunk_share(850_000, 1_000_000, 0.5), 0.85,
+                               places=4)
+
+    def test_shrunk_share_rejects_invalid_values(self) -> None:
+        invalid = ((-1, 1, 0.5, 20), (2, 1, 0.5, 20), (0, -1, 0.5, 20),
+                   (0, 1, -0.1, 20), (0, 1, 1.1, 20), (0, 1, 0.5, 0),
+                   (0, 1, 0.5, float("nan")),
+                   (0, 1, 0.5, float("inf")),
+                   (None, 1, 0.5, 20), (0, float("inf"), 0.5, 20))
+        for values in invalid:
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                shrunk_share(*values)
+
+    def test_shrinkage_reverses_thin_sample_raw_order(self) -> None:
+        tendencies = [
+            {"ability": "thin", "zone": "A", "hits": 3, "sample": 3,
+             "share": 1.0},
+            {"ability": "established", "zone": "B", "hits": 119,
+             "sample": 136, "share": 0.875},
+        ]
+        ranked = rank_tendencies_shrunk(
+            tendencies, {("thin", "A"): 0.5, ("established", "B"): 0.5})
+        self.assertEqual([row["ability"] for row in ranked],
+                         ["established", "thin"])
+        by_ability = {row["ability"]: row for row in ranked}
+        self.assertEqual(by_ability["thin"]["raw_rank"], 1)
+        self.assertEqual(by_ability["established"]["raw_rank"], 2)
+        self.assertAlmostEqual(by_ability["thin"]["shrunk_share"], 13 / 23,
+                               places=3)
+        self.assertEqual(by_ability["established"]["shrunk_share"], 0.827)
+
+    def test_league_prior_overrides_fallback_for_matching_key(self) -> None:
+        tendencies = [{"ability": "cloud", "zone": "Mid", "hits": 8,
+                       "sample": 10, "share": 0.8}]
+        ranked = rank_tendencies_shrunk(
+            tendencies, {("cloud", "Mid"): 0.25})
+        self.assertEqual(ranked[0]["prior_share"], 0.25)
+        self.assertEqual(ranked[0]["shrunk_share"], 0.433)
+        self.assertEqual(
+            rank_tendencies_shrunk(tendencies, {("cloud", "Other"): 0.25})
+            [0]["prior_share"], 0.8)
+
+    def test_default_prior_is_mean_of_supplied_shares(self) -> None:
+        tendencies = [
+            {"ability": "a", "zone": "A", "hits": 9, "sample": 10,
+             "share": 0.9},
+            {"ability": "b", "zone": "B", "hits": 1, "sample": 10,
+             "share": 0.1},
+        ]
+        ranked = rank_tendencies_shrunk(tendencies)
+        self.assertEqual({row["prior_share"] for row in ranked}, {0.5})
+
+    def test_ranking_copies_rows_and_uses_deterministic_ties(self) -> None:
+        tendencies = [
+            {"ability": "zeta", "zone": "B", "hits": 2, "sample": 4,
+             "share": 0.5, "players": ["P"]},
+            {"ability": "alpha", "zone": "A", "hits": 1, "sample": 2,
+             "share": 0.5, "players": ["Q"]},
+        ]
+        before = [dict(row) for row in tendencies]
+        ranked = rank_tendencies_shrunk(
+            tendencies, {("zeta", "B"): 0.5, ("alpha", "A"): 0.5})
+        self.assertEqual(tendencies, before)
+        self.assertEqual([row["ability"] for row in ranked], ["zeta", "alpha"])
+        self.assertIsNot(ranked[0], tendencies[0])
+        self.assertIs(ranked[0]["players"], tendencies[0]["players"])
+        self.assertEqual([row["shrunk_rank"] for row in ranked], [1, 2])
+
+    def test_empty_and_invalid_tendencies(self) -> None:
+        self.assertEqual(rank_tendencies_shrunk([]), [])
+        with self.assertRaisesRegex(ValueError, "missing tendency field"):
+            rank_tendencies_shrunk([{"ability": "cloud", "zone": "Mid"}])
+
+    def test_analyze_adds_shrunk_output_without_changing_raw_tendencies(self) -> None:
+        events = parse_csv(make_csv([
+            "M1,1,T,Harbor,defense,utility,Trapwire,Sentinel,70,55,10,1",
+            "M1,2,T,Harbor,defense,utility,Trapwire,Sentinel,15,25,10,0",
+        ]))
+        report = analyze(events, team="T", map_name="Harbor")
+        raw = zone_tendencies([event for event in events
+                               if event.event_type == "utility"])
+        self.assertEqual(report["tendencies"], raw)
+        self.assertEqual([row["ability"] for row in report["tendencies_shrunk"]],
+                         [row["ability"] for row in raw])
+        self.assertEqual(list(report), [
+            "filters", "evidence", "zones", "heatmap", "operator_points",
+            "tendencies", "tendencies_shrunk", "cross_team_comparison",
+            "operator_profile", "operator_profiles_by_player",
+            "has_player_identity", "anti_strat", "brief_card",
+            "methodology_note"])
+        self.assertTrue(report["methodology_note"].startswith(
+            "Shares are event-based (hits/sample events); distinct-round "
+            "counts are shown alongside."))
+        self.assertIn("Shrunk tendencies use empirical-Bayes priors",
+                      report["methodology_note"])
+        self.assertEqual(analyze(events, team="missing")["tendencies_shrunk"],
+                         [])
 
 
 class ExpandedEvidenceTest(unittest.TestCase):
