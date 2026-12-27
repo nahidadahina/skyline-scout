@@ -9,6 +9,45 @@
 const pdEsc = (s) => String(s).replace(/[&<>\"']/g,
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pdPct = (x) => Math.round(x * 100) + "%";
+/* Round 29: callout naming + round evidence references
+   (docs/callout-evidence.json). Modal nearest-anchor callout over the
+   card's train casts; representative/counterexample are series/round/
+   round-relative-time references only -- evidence reference, not a
+   VOD link (no VOD URL exists in the source data). */
+let PD_EVIDENCE = null;
+function pdKey(c) { return [c.team, c.map, c.side, c.ability].join("|"); }
+function pdEv(c) {
+  return PD_EVIDENCE && PD_EVIDENCE.byKey ? PD_EVIDENCE.byKey[pdKey(c)] : null;
+}
+function pdPlace(c) {
+  const e = pdEv(c);
+  return e ? `nearest ${e.callout} (${c.zone})` : c.zone;
+}
+function pdRefText(r) {
+  if (!r) return "none in train data";
+  const t = r.round_time_s == null ? `event ${r.event_utc || "time n/a"}` : `t=${r.round_time_s}s after freezetime`;
+  return `series ${r.series}, round ${r.round}, ${t}, cast nearest ${r.callout} — evidence reference, not a VOD link`;
+}
+function pdEvidenceText(c) {
+  const e = pdEv(c);
+  if (!e) return "callout evidence unavailable";
+  const counter = e.counterexample ? pdRefText(e.counterexample)
+    : "no counterexample in train data (no cast outside the modal callout)";
+  return `callout ${e.callout} ${e.callout_train_hits}/${e.callout_train_sample} train casts; representative: ${pdRefText(e.representative)}; counterexample: ${counter}`;
+}
+function pdSchematicHtml(ws) {
+  if (!PD_EVIDENCE || !PD_EVIDENCE.schematic_layout || !ws.cards.length) return "";
+  const layout = PD_EVIDENCE.schematic_layout[ws.map] || [];
+  const hot = {};
+  ws.cards.forEach((c, i) => { const e = pdEv(c); if (e) hot[e.callout] = i + 1; });
+  const dots = layout.map((a) => {
+    const slot = hot[a.label];
+    return `<span class="pd-callout-dot${slot ? " pd-callout-hot" : ""}" style="left:${a.u * 100}%;top:${a.v * 100}%" title="${pdEsc(a.label)}">${slot ? slot + " · " : ""}${pdEsc(a.label)}</span>`;
+  }).join("");
+  return `<div class="pd-schematic" role="img" aria-label="Neutral schematic callout layout for ${pdEsc(ws.map)}, numbered slots mark this matchup's watchcard callouts">
+    <p class="meta"><strong>${pdEsc(ws.map)} callout schematic</strong> — original neutral layout from public callout anchor positions, not a map image, not to scale. Numbered labels are this matchup's watchcard callouts (cast origin, nearest anchor).</p>
+    <div class="pd-schematic-box">${dots}</div></div>`;
+}
 
 function pdDistinctLabel(c) {
   if (c.distinctiveness === "different from league modal zone")
@@ -32,9 +71,10 @@ function pdSheetText(ws, url) {
     lines.push("Sheet left blank rather than padded with low-confidence filler (5 of 126 matchups ship blank).");
   }
   ws.cards.forEach((c, i) => {
-    lines.push(`#${i + 1} ${c.side} ${c.ability} — cast from ${c.zone}`);
+    lines.push(`#${i + 1} ${c.side} ${c.ability} — cast from ${pdPlace(c)}`);
     lines.push(`WATCH: ${c.watch}`);
     lines.push(`EVIDENCE: ${c.evidence}; ${pdDistinctLabel(c)}`);
+    lines.push(`CALLOUT EVIDENCE: ${pdEvidenceText(c)}`);
     lines.push(`VOD CHECK: ${c.check}`);
     lines.push(`PREP IF CONFIRMED: ${c.response}`);
     lines.push("LIMIT: cast origin only — not the landing spot, not intent.");
@@ -51,13 +91,14 @@ function pdCardHtml(c, i) {
   return `<article class="prep-card">
     <div class="prep-card-head"><span class="prep-slot">Slot ${i + 1}</span>
       <strong>${pdEsc(c.side)} ${pdEsc(c.ability)}</strong>
-      <span class="prep-zone">cast from ${pdEsc(c.zone)}</span>
+      <span class="prep-zone">cast from ${pdEsc(pdPlace(c))}</span>
       <span class="prep-share">${pdPct(c.train_share)}</span></div>
     <div class="bar" aria-hidden="true"><div class="fill" style="width:${c.train_share * 100}%"></div>
       <div class="ci" style="left:${c.train_ci_low * 100}%;width:${Math.max(0, (1 - c.train_ci_low)) * 100}%"></div></div>
     <dl class="prep-fields">
-      <dt>Watch</dt><dd>${pdEsc(c.watch)}</dd>
+      <dt>Watch</dt><dd>${pdEsc(c.side + " " + c.ability + " cast from " + pdPlace(c))}</dd>
       <dt>Evidence</dt><dd>${pdEsc(c.evidence)} · ${pdEsc(pdDistinctLabel(c))}</dd>
+      <dt>Callout + rounds</dt><dd>${pdEsc(pdEvidenceText(c))}</dd>
       <dt>VOD check</dt><dd>${pdEsc(c.check)}</dd>
       <dt>Prep if confirmed</dt><dd>${pdEsc(c.response)}</dd>
       <dt>Limit</dt><dd>Cast origin only — not the landing spot, not intent.</dd>
@@ -74,7 +115,7 @@ function pdRender(ws) {
       Leaving this sheet blank rather than padding it with low-confidence filler
       (5 of 126 matchups ship blank).</p></div>`;
   }
-  let html = head + ws.cards.map(pdCardHtml).join("");
+  let html = head + pdSchematicHtml(ws) + ws.cards.map(pdCardHtml).join("");
   for (let i = ws.cards.length; i < 3; i++)
     html += `<p class="prep-withheld">Slot ${i + 1} — withheld: no further read cleared the evidence bar.</p>`;
   return html;
@@ -93,7 +134,7 @@ function pdBoardBlocks(c) {
     ? "Distinctiveness unknown: discuss information gathering first; do not build a counter on this read alone."
     : "League-default zone: generic prep covers it — discuss only whether your default already answers it before spending a slot.";
   return {
-    observe: `${c.watch} (${c.evidence}).`,
+    observe: `${c.side} ${c.ability} cast from ${pdPlace(c)} (${c.evidence}). ${pdEvidenceText(c)}.`,
     verify: c.check,
     discuss,
     abandon: "Abandon the read if the cast origin does not recur in VOD, or current-round information contradicts it. Cast origin only — not the landing spot, not intent.",
@@ -133,7 +174,7 @@ function pdBriefText(ws, decisions, url) {
   ws.cards.forEach((c, i) => {
     if (decisions[i] === "x") return; /* Passed cards are excluded */
     const b = pdBoardBlocks(c);
-    lines.push(`#${i + 1} [${PD_DECISIONS[decisions[i]]}] ${c.side} ${c.ability} — cast from ${c.zone}`);
+    lines.push(`#${i + 1} [${PD_DECISIONS[decisions[i]]}] ${c.side} ${c.ability} — cast from ${pdPlace(c)}`);
     lines.push(`OBSERVE: ${b.observe}`);
     lines.push(`VERIFY: ${b.verify}`);
     lines.push(`DISCUSS: ${b.discuss}`);
@@ -157,6 +198,15 @@ async function pdInit() {
     const res = await fetch("docs/watchcards.json");
     if (!res.ok) throw new Error("HTTP " + res.status);
     data = await res.json();
+    try {
+      const er = await fetch("docs/callout-evidence.json");
+      if (er.ok) {
+        const ev = await er.json();
+        ev.byKey = {};
+        ev.entries.forEach((e) => { ev.byKey[e.key] = e; });
+        PD_EVIDENCE = ev;
+      }
+    } catch { /* sector labels remain as fallback */ }
   } catch (err) {
     out.innerHTML = `<p class="meta" role="status">Prep Desk data could not load (${pdEsc(err.message)}).
       The same worksheets are in <a href="docs/watchcards.md">docs/watchcards.md</a>.</p>`;
@@ -238,4 +288,4 @@ async function pdInit() {
 }
 
 if (typeof document !== "undefined") pdInit();
-if (typeof module !== "undefined") module.exports = { pdSheetText, pdRender, pdDistinctLabel, pdBoardHtml, pdBriefText, pdBoardBlocks, PD_DECISIONS };
+if (typeof module !== "undefined") module.exports = { pdSheetText, pdRender, pdDistinctLabel, pdBoardHtml, pdBriefText, pdBoardBlocks, PD_DECISIONS, pdPlace, pdEvidenceText, pdSchematicHtml, setEvidence: (ev) => { ev.byKey = {}; ev.entries.forEach((e) => { ev.byKey[e.key] = e; }); PD_EVIDENCE = ev; } };

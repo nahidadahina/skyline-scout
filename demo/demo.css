@@ -211,3 +211,9 @@ button.bc-card:hover, button.bc-card:focus-visible { border-color: var(--accent)
 .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .sim-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--card2); }
 .sim-card h3 { margin: 0 0 6px; font-size: 15px; }
+
+/* Round 29 callout schematic (neutral layout, not a map image) */
+.pd-schematic { margin: 10px 0; }
+.pd-schematic-box { position: relative; height: 300px; border: 1px solid var(--line); border-radius: 12px; background: rgba(53,182,255,.03); overflow: hidden; }
+.pd-callout-dot { position: absolute; transform: translate(-50%,-50%); font-size: 10.5px; color: var(--muted); white-space: nowrap; padding: 1px 5px; border-radius: 999px; }
+.pd-callout-hot { color: #04101f; background: var(--accent); font-weight: 800; font-size: 12px; z-index: 2; }
