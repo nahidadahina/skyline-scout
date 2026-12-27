@@ -55,7 +55,7 @@ decision: `docs/jetbrains-evidence-card.md` in the repository.
   earlier [PR #1](https://github.com/nahidadahina/skyline-scout/pull/1)
   Operator-profiling tests (76 -> 81) are supporting evidence.
 
-Full ledger: `JETBRAINS_AI.md`. Current suite: **335 unit tests, all
+Full ledger: `JETBRAINS_AI.md`. Current suite: **342 unit tests, all
 passing** (`python3 -m unittest discover -s tests`) - the project's
 engineering verification result, not attributed to any single AI
 tool.

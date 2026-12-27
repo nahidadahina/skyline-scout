@@ -3,7 +3,7 @@
 > Submitted 2026-12-26 under the entrant's own accounts; editable
 > until the deadline. Scoring assumes the paste package
 > `docs/devpost-paste-v2.txt` (R44 metric reorder, prep-sheet case,
-> JetBrains evidence card, corrected ship-gate wording, 335 tests,
+> JetBrains evidence card, corrected ship-gate wording, 342 tests,
 > gallery image `00-prep-sheet-case.png` first) is already pasted.
 > This file is the long-form source; the paste package is what the
 > entrant copies in one block.
@@ -131,7 +131,7 @@ impressions.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 335 unit tests.
+  exports. 342 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
@@ -220,7 +220,7 @@ fixed split/count/CI bugs (12 -> 16 tests), and JetBrains Air
 (empirical-Bayes shrinkage ranking, 230 -> 239 tests) as the main
 Air example, with
 [PR #1](https://github.com/nahidadahina/skyline-scout/pull/1)
-(Operator-profiling tests, 76 -> 81) supporting. The 335-test suite
+(Operator-profiling tests, 76 -> 81) supporting. The 342-test suite
 is the project's engineering verification result, not attributed to
 any single AI tool. Ship-gate wording, corrected: an external GPT
 reviewer proposed the gates for four experiments; the entrant/agent

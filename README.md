@@ -36,7 +36,7 @@ Blind Prep Challenge → frame replay) ·
 [evidence index](docs/evidence-index.md) ·
 [JetBrains evidence card](docs/jetbrains-evidence-card.md) ·
 [gallery pack](docs/gallery/README.md) — or `python3 app.py`, open
-<http://127.0.0.1:8765>. Zero dependencies; 341 unit tests (engineering
+<http://127.0.0.1:8765>. Zero dependencies; 342 unit tests (engineering
 verification, not attributed to any single AI tool).
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
@@ -414,7 +414,7 @@ tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
 tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
-tests/                    341 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
+tests/                    342 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

@@ -25,7 +25,7 @@ below is coach feedback; the simulated panel is AI-simulated.
 | E16 | Feature model +2.251% lower log-loss, CI [1.984,2.535], 136,546 casts; ablations negative | [feature-model.md](feature-model.md), [feature-model-v2.md](feature-model-v2.md) | `tests/test_feature_model.py` | GPT-proposed, disclosed |
 | E17 | Four NO-SHIPs: handoff, utility clock, recency, early load | [handoff-cards.md](handoff-cards.md), [utility-clock.md](utility-clock.md), [opening-sector-recency.md](opening-sector-recency.md), [early-utility-load.md](early-utility-load.md) | respective tests | predeclared gates, not retuned |
 | E18 | Sequence tendencies NO-SHIP validity (plant artifact) | [operator-sequence.md](operator-sequence.md) | `tests/test_operator_sequence.py` | apparent gain invalidated, not cited |
-| E19 | JetBrains: PyCharm formatter, Junie 6 scoped tasks, Air PR #2 main + PR #1 supporting | [jetbrains-evidence-card.md](jetbrains-evidence-card.md), [../JETBRAINS_AI.md](../JETBRAINS_AI.md) | `tests/test_jetbrains_depth.py` + PR links | config files are entry points, not claimed GUI execution; 335 tests not attributed to one AI tool |
+| E19 | JetBrains: PyCharm formatter, Junie 6 scoped tasks, Air PR #2 main + PR #1 supporting | [jetbrains-evidence-card.md](jetbrains-evidence-card.md), [../JETBRAINS_AI.md](../JETBRAINS_AI.md) | `tests/test_jetbrains_depth.py` + PR links | config files are entry points, not claimed GUI execution; 342 tests not attributed to one AI tool |
 | E20 | Hero 38 words, Freeze/Test/Spend, 3 numbers | [hero-restructure.md](hero-restructure.md) | `tests/test_hero.py` | presentation only |
 | E21 | Video v9 script 350-390 words, beats E3/E7-E15/E19 | [../VIDEO_SCRIPT.md](../VIDEO_SCRIPT.md) | `tests/test_evidence_index_ci_video.py` | v9 rendered and uploaded by entrant |
 | E22 | CI: unittest + check_docs on push/PR, zero deps |  [ci-workflow.yml](ci-workflow.yml) template; live path `.github/workflows/ci.yml` | workflow file + local run | push blocked 403 workflow permission; not live, no green claim |
@@ -33,17 +33,18 @@ below is coach feedback; the simulated panel is AI-simulated.
 | E24 | SSE stream seq/cursor/Last-Event-ID resume, 1000 events, 10 reconnects no dup/gap | `app.py` `/api/stream`, `demo/stream-client.js` | `tests/test_tech_levers.py` | local server only; sample/uploaded dataset replay |
 | E26 | Player aim fingerprint NO-SHIP: +2.19% log-loss (gate 5%), 61.0% players positive (gate 65%), shuffled -1.10%, 282 players | [player-aim.md](player-aim.md) | `tests/test_player_aim.py` | aggregate only, no player names; aim sector not landing; weak signal not deployed |
 | E25 | Aim distance sweep 0-6000, plateau 1000-3000, 2000 frozen | [aim-sweep.md](aim-sweep.md), `aim-sweep.json` | `tests/test_tech_levers.py` | sensitivity validation, not tuning; not landing spot |
-
-Reproduce locally: `python3 -m unittest discover -s tests` and
-`python3 tools/check_docs.py`.
 - E27 Counterfactual prep optimizer: docs/counterfactual-prep.md (K=3 +67.5% relative, K=5 +44.0%, K=10 tie by construction; retrospective proxy)
 - E28 Stability stress: docs/stability-stress.md (252 contexts, 50,400 perturbations, median Jaccard 1.0, mean 0.7598; synthetic sensitivity)
 - E29 Evidence audit: docs/evidence-audit.md (311/311 cards resolve, deterministic receipts; not VOD links)
 - E30 Calibrated confidence NO-SHIP: docs/calibrated-confidence.md (GPT predeclared gate; EB prior on modal-selected train shares predicts ~95% held vs 61.9% observed, ECE 33.2pp, Brier skill -46.8%, prep replay 47.1% vs 66.9%; not deployed, selection-bias lesson disclosed)
-- E30 Calibration+abstention: docs/calibration-abstention.md (held 46.3%→92.5% across train-share bins; CI-low frontier)
+- E30b Calibration+abstention: docs/calibration-abstention.md (held 46.3%→92.5% across train-share bins; CI-low frontier)
 - E31 Repro manifest: docs/repro-manifest.md (SHA256 of aggregate JSONs)
 - E32 Distinctiveness audit R43: docs/distinctiveness-audit.md (GPT gate NO-SHIP; league-default held 79.7% 349/438 vs team-specific 31.6% 66/209, qualified 90.8% vs 50.0%, OR 8.5 CI 5.85-12.34; different-zone = fragility warning, not prep-first)
 - E33 Default-aware ranking R44: docs/default-aware-ranking.md (GPT gate NO-SHIP; K=3 66.9%->69.0% +2.12pp CI [+0.3,+4.0]pp vs gate 72%/CI-low +2pp/waste -2pp, not deployed; matched stratification overlap-weighted default advantage +30.8pp CI [+22.3,+39.3]pp, not a sample-size artifact; exploratory, reuses motivating holdout)
 - E34 Prep-sheet case R44 P1: docs/prep-sheet-case.md + docs/prep-sheet-case.json (predeclared stable-ID selection, 100 Thieves/Haven slice #14/126, naive vs Skyline three slots, highlighted swap spycam out / cyber-cage in, representative+counterexample references, scan audit in JSON; outcomes did not filter selection; figure docs/gallery/00-prep-sheet-case.png is a local gallery upload asset, binary not in GitHub snapshot)
 - E35 JetBrains evidence card R44 B1/B2: docs/jetbrains-evidence-card.md (PyCharm formatter auxiliary, Junie holdout-review example, Air PR #2 main + PR #1 link, human check + release decision per tool; corrected ship-gate attribution: reviewer proposed, entrant/agent froze and honoured four NO-SHIPs scoped to those four)
 - E36 Two-tier prep board R45: docs/two-tier-prep-board.md (GPT gate; meta-default held 79.7% 349/438 vs team-specific 31.6% 66/209 descriptive R43, cases 100 Thieves Bind A2 66/68 and Gentle Mates (2) Haven B3 238/341 from watchcards.json; presentation only, no new model/ranking, R44 NO-SHIP stands; gallery 09 pending upload)
+- E37 Paired ledger R45: docs/paired-ledger.md + docs/paired-ledger.json (protocol frozen before running in docs/EVALUATION_PROTOCOL.md; same K=3 budget/baseline/split/metric as prep-budget; 126 slices, wins/ties/losses 78/44/4, median +1 held slot, mean +0.81, total +102 held slots 253 vs 151, missing 0; predeclared gate PASS; retrospective audit, not match outcomes or coach adoption)
+
+Reproduce locally: `python3 -m unittest discover -s tests` and
+`python3 tools/check_docs.py`.

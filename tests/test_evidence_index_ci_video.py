@@ -28,4 +28,21 @@ class EvidenceIndexCiVideoTests(unittest.TestCase):
         self.assertIn("python3 tools/check_docs.py", ci)
         self.assertIn("contents: read", ci)
         self.assertNotIn("secrets.", ci)
+    def test_r46_traceability_consistency(self):
+        ev=(ROOT/"docs/evidence-index.md").read_text()
+        self.assertIn("E37 Paired ledger", ev); self.assertIn("E30b", ev)
+        self.assertEqual(ev.count("- E30 "),1)
+        for f in ["README.md","index.html","docs/devpost-paste-v2.txt"]:
+            txt=(ROOT/f).read_text()
+            for n in ["78","44","paired"]:
+                self.assertIn(n, txt, f)
+        for f in ["docs/devpost-paste-v2.txt","docs/evidence-index.md","docs/jetbrains-evidence-card.md","docs/bonus-story.md"]:
+            self.assertNotIn("335", (ROOT/f).read_text(), f)
+        gal=(ROOT/"docs/gallery/README.md").read_text()
+        self.assertIn("09-two-tier-prep-board.png", gal)
+        self.assertTrue((ROOT/"docs/gallery/09-two-tier-prep-board.png").exists())
+        self.assertTrue((ROOT/"docs/paired-ledger.json").exists())
+        paste=(ROOT/"docs/devpost-paste-v2.txt").read_text()
+        self.assertIn("09-two-tier-prep-board.png", paste)
+        self.assertIn("no demonstrated uplift", paste)
 if __name__=="__main__": unittest.main()

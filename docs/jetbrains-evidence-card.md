@@ -3,7 +3,7 @@
 One checkable example per tool. This card deliberately does **not**
 stack configuration files as proof of execution, does not count
 redeemed licences or Yes/No form answers as evidence, and does not
-attribute the current 335-test suite to any AI tool: 335 is the
+attribute the current 342-test suite to any AI tool: 342 is the
 project's engineering verification result
 (`python3 -m unittest discover -s tests`), accumulated across human,
 agent, Junie and Air work. Full ledger: [`../JETBRAINS_AI.md`](../JETBRAINS_AI.md).
