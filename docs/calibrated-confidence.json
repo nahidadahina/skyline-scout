@@ -1,0 +1,57 @@
+{
+  "round": 40,
+  "gate_set_by": "gpt-6.3-astra (relay-claimed identity), predeclared before evaluation",
+  "prior": {
+    "alpha": 410.4333,
+    "beta": 89.5667,
+    "mu": 0.8209,
+    "kappa": 500.0,
+    "fit": "method of moments on train shares of all 1260 frozen tendencies, sampling-variance corrected"
+  },
+  "reference_casts": 5,
+  "tested": 739,
+  "base_held_rate": 0.6184,
+  "logloss_raw": 0.7597,
+  "logloss_posterior": 0.69182,
+  "mae_raw": 0.2958,
+  "mae_posterior": 0.33455,
+  "brier": 0.34634,
+  "brier_base": 0.23598,
+  "reliability_bins": [
+    {
+      "bin": "0.6-0.8",
+      "n": 1,
+      "mean_pred": 0.7908,
+      "observed_held": 0.0
+    },
+    {
+      "bin": "0.8-1.0",
+      "n": 738,
+      "mean_pred": 0.9508,
+      "observed_held": 0.6192
+    }
+  ],
+  "hi_conf_held_rate": 0.6192,
+  "lo_conf_held_rate": null,
+  "checks": {
+    "logloss_rel_reduction_pct": 8.93,
+    "mae_rel_reduction_pct": -13.1,
+    "brier_skill_pct": -46.77,
+    "ece_pp": 33.22,
+    "separation_pp": null,
+    "hi_n": 738,
+    "lo_n": 0,
+    "bootstrap_ll_diff_ci95_low": 0.0276,
+    "bootstrap_brier_diff_ci95_low": -0.13446,
+    "prep_replay_yield_pct": 47.09
+  },
+  "verdict": "NO-SHIP",
+  "headline_upgrade": false,
+  "caveats": [
+    "cast origin, not landing spot",
+    "retrospective holdout already informed development",
+    "series-cluster bootstrap not feasible from aggregates; tendency-level paired bootstrap used",
+    "61.8% base is a retrospective benchmark, not train-derived",
+    "not coach feedback, not a VOD link"
+  ]
+}
