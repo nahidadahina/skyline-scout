@@ -295,7 +295,7 @@ Narration (verbatim, numbers spelled as spoken):
 >
 > Try it at nahidadahina dot github dot io slash skyline dash scout.
 >
-> Prep for habits that hold.
+> Every number carries its sample size, its baseline, and its caveat, so a coach can challenge the read before spending scarce preparation time on it. Prep for habits that hold.
 
 ## Demo video v8 (141.5s rendered; payoff-first + product-demo cut)
 
@@ -367,4 +367,41 @@ Narration (verbatim, numbers spelled as spoken):
 > hundred eighty-four unit tests pass, zero dependencies.
 >
 > Try it at nahidadahina dot github dot io slash skyline dash
-> scout. Prep for habits that hold.
+> scout. Every number carries its sample size, its baseline, and its caveat, so a coach can challenge the read before spending scarce preparation time on it. Prep for habits that hold.
+
+## Demo video v9 script (round 33, script only — not rendered, not uploaded)
+
+GPT gate (gpt-6.3-astra via relay, work content only): 350-390 narration
+words, hard cap 3:00; must-include hero, Prep Desk, Counterplay, Planner,
+Blind Challenge, callout/round evidence, Operator economy, self-scout,
+aim, simulated panel, Junie 6 + Air PR #1/PR #2; quantitative beats
+66.9 vs 40.0 fixed-budget, 282, 107-5, placebo p=0.0001, 61.8 vs 61.1,
+aim -16.45% log-loss. Forbidden: VOD-link claims, landing prediction,
+real-coach claims, guaranteed wins. Evidence cross-ref:
+[docs/evidence-index.md](docs/evidence-index.md) E3/E7-E15/E19/E21.
+Uploaded video remains v8-pro2 (youtu.be/sUrdp_GPAf0); replacing it is
+the entrant's decision. Narration 366 words (~2:30-2:45 at
+145-155 WPM plus transitions; timed read required before render).
+
+| Beat | Screen | Evidence |
+|---|---|---|
+| Payoff + caveat | Hero, 66.9 vs 40.0 | E3 |
+| Corpus + freeze | 817 series, 282 collapsed, 61.8 vs 61.1 | E1/E2 |
+| Prep Desk + callout | 126 matchups, 311 cards, round ref | E7/E11 |
+| Counterplay + Planner | Board prompts, minutes, displaced | E8/E9 |
+| Blind Challenge | Spend slot, reveal | E10 |
+| Aim/Operator/self-scout/simulated | Aim sector, economy, panel disclosure | E12-E15 |
+| Swaps + placebo | 107-5, p=0.0001 | E4/E5 |
+| JetBrains + index/CI + CTA | Junie/Air, evidence index, demo URL | E19/E21/E22 |
+
+Narration (verbatim):
+
+> Three prep slots per opponent, per map, ranked by what holds. With the same fixed budget, evidence ranking validated sixty six point nine percent of reads, versus forty percent for naive frequency. This is a retrospective audit, not a win rate promise.
+> 
+> Skyline Scout runs on eight hundred seventeen GRID series and one point three four million utility casts. Positions show where utility was cast, not where it landed. We froze one thousand two hundred sixty tendencies, tested them on unseen series, and found two hundred eighty two collapsed habits to not act on, including one hundred fifty eight that had looked strong in training. Held reads were sixty one point eight percent, against a sixty one point one percent league baseline, so most habits are league meta, and we say so.
+> 
+> Open the Prep Desk: one hundred twenty six matchups, three hundred eleven watchcards, five honest blanks. Each card names its nearest callout, evidence, and representative round reference, not a VOD link. The Counterplay Board turns cards into observe, verify, discuss, or abandon prompts, with manual coach decisions. The Planner allocates fifteen to sixty analyst minutes and lists displaced tasks instead of hiding trade offs.
+> 
+> Try the Blind Prep Challenge: spend a slot on training evidence alone, then see whether it held. It is curated and honor system, a calibration drill, not coach validation. Aim projection improves target sector prediction, with sixteen point four five percent lower log loss, but it is not a landing spot. Operator economy and self scout views add context, while an AI simulated coach panel, explicitly not real coach feedback, told us to prioritise callouts and evidence.
+> 
+> Evidence ranking swapped one hundred ninety five slots, producing one hundred seven wins against five losses in scouting comparisons, and a blind placebo gave p equals zero point zero zero zero one. Built with PyCharm, six Junie tasks, and two JetBrains Air tasks merged as pull requests one and two, with zero dependencies and an evidence index and CI checking every headline claim. Every number carries its sample size, its baseline, and its caveat, so a coach can challenge the read before spending scarce preparation time on it. Prep for habits that hold.
