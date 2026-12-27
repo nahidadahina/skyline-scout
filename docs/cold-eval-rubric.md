@@ -72,5 +72,6 @@ first-tier rivals, headline held-rate close to league baseline
   (CI [1.984, 2.535]); ablations negative, disclosed.
 - Watchcards 311; prep briefs 10 maps; coach-decision sim waste 158->31.
 - NO-SHIP results disclosed: handoff cards, utility clock, opening sector recency, early utility load (round 22, delta BA -0.71pp).
-- Tests: 213 passing (round 22). Zero dependencies.
+- Tests: 219 passing (round 23). Zero dependencies.
+- Product surface (round 23): interactive Opponent Prep Desk in live demo — any of 126 matchups, up to 3 watchcards (311 total, 5 honest blanks), copy/print/deep-link prep sheet; previously watchcards were docs-only.
 - JetBrains: PyCharm formatting, six Junie tasks, Air PR #1 merged.

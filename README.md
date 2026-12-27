@@ -7,7 +7,7 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
 > Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
-> cloud task merged as PR #1; zero dependencies, 213 unit tests.
+> cloud task merged as PR #1; zero dependencies, 219 unit tests.
 
 **30-second judge path:** live demo <https://nahidadahina.github.io/skyline-scout/> — or `python3 app.py`, open <http://127.0.0.1:8765>, read the tactical brief card, flip to self-scout, export the coach brief.
 
@@ -57,6 +57,7 @@ Opponent watchcards turn that into a worksheet: 84/126 matchups get
 three evidence-qualified reads, 5 get an honest blank (insufficient
 evidence, no recommendation invented), 311 cards:
 [docs/watchcards.md](docs/watchcards.md). Before a match, a coach opens one opponent-by-map worksheet — at most three evidence-ranked reads, each naming the ability and cast sector with its train n/N, Wilson CI low and league-default flag, plus an early-round/VOD check to run before prepping any counter; where evidence is thin, the sheet stays honestly blank.
+**Interactive Opponent Prep Desk (live demo, first section):** select any of 126 opponent × map matchups to view up to 3 evidence-qualified watchcards (311 total, 5 honest blanks), copy/print the prep sheet, or deep-link directly to a matchup — the headline workflow, usable in the browser, not just documented: [docs/prep-desk.md](docs/prep-desk.md).
 **Replacement audit:** over naive frequency, evidence ranking swaps 195/378 prep slots (107 wins, 5 losses on unseen series; 78/126 matchups improve, 4 worsen) and rejects specificity-first after opponent-specific reads held 50% vs 90.8% league-default: [docs/replacement-audit.md](docs/replacement-audit.md).
 
 **Blind placebo falsification:** shuffling holdout verdicts within each matchup 10,000 times, the evidence-ranking gain is +102 held vs placebo mean +0.07 (p99 +21, max +32, p=0.0001); a stricter opponent-swap test was inconclusive by construction and is disclosed: [docs/blind-placebo.md](docs/blind-placebo.md).
@@ -372,7 +373,7 @@ tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
 tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
-tests/                    213 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load)
+tests/                    219 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

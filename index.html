@@ -45,7 +45,7 @@
   136,546 holdout casts — an adopted external experiment, caveats attached
   (<a href="docs/feature-model.md">docs/feature-model.md</a>).
   Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air cloud task merged as PR #1;
-  zero dependencies, 213 unit tests.</p>
+  zero dependencies, 219 unit tests.</p>
 
   <ul class="big-numbers" aria-label="Headline numbers">
     <li class="big"><span class="num">66.9% vs 40.0%</span>
@@ -61,7 +61,7 @@
   </ul>
   <nav class="judge-nav" aria-label="30-second tour">
     <span class="judge-nav-label">30-second tour:</span>
-    <a href="#tendencies">1 · Tendency cards</a>
+    <a href="#prep-desk">1 · Build a prep sheet</a>
     <a href="#act-cases">2 · Deviations + do-not-act</a>
     <a href="#replay">3 · Aggregate explorer</a>
     <a href="#honesty">4 · Honesty box</a>
@@ -87,6 +87,26 @@
     <a href="https://github.com/nahidadahina/skyline-scout">GitHub repository</a>.</p>
     <p><button type="button" id="retryLoad" class="retry-btn">Retry loading</button></p>
   </div>
+
+  <section class="card" id="prep-desk" aria-labelledby="prep-desk-h">
+    <h2 id="prep-desk-h">Opponent Prep Desk <span class="hint">pick an opponent and map — three review slots, spent where the evidence holds</span></h2>
+    <p class="meta">Select any of <strong>126 opponent × map matchups</strong> to pull up to three
+    evidence-qualified watchcards (<strong>311 total</strong>, evidence bar: train Wilson CI low ≥ 50%, n ≥ 12),
+    copy or print the prep sheet, or share a deep link. <strong>5 matchups ship an honest blank</strong> —
+    no read cleared the bar, so no recommendation is invented. Cast origin only, not the landing spot;
+    confirm in VOD before prepping a counter. Method: <a href="docs/watchcards.md">docs/watchcards.md</a> ·
+    equal-budget validation: <a href="docs/prep-budget.md">docs/prep-budget.md</a>.</p>
+    <div class="prep-controls">
+      <label>Opponent <select id="prepTeam" aria-label="Opponent"></select></label>
+      <label>Map <select id="prepMap" aria-label="Map"></select></label>
+      <button type="button" id="prepCopy" class="retry-btn">Copy prep sheet</button>
+      <button type="button" id="prepPrint" class="retry-btn">Print</button>
+      <button type="button" id="prepShare" class="retry-btn">Copy deep link</button>
+      <button type="button" id="prepBlankExample" class="retry-btn">See an abstention example</button>
+    </div>
+    <p class="meta" id="prepStatus" role="status">Loading prep desk…</p>
+    <div id="prepSheet" aria-live="polite"></div>
+  </section>
 
   <section class="card" id="tendencies" aria-labelledby="tendencies-h">
     <h2 id="tendencies-h">Tendency cards <span class="hint">share of that ability's events, bar = share, whiskers = 95% Wilson CI</span></h2>
@@ -349,5 +369,6 @@
 still stand; tendency cards and the validation table need JS to render from the aggregate JSON.</p></noscript>
 <script src="demo/demo.js"></script>
 <script src="demo/replay.js"></script>
+<script src="demo/prep-desk.js"></script>
 </body>
 </html>

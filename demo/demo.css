@@ -166,3 +166,26 @@ code { overflow-wrap: anywhere; }
 .replay-events li.pending { opacity: .45; }
 .replay-event-time { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .replay-events li { transition: none; } }
+
+/* --- Opponent Prep Desk (round 23) --- */
+.prep-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 12px 0 6px; }
+.prep-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.prep-controls select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--text); font: inherit; padding: 6px 10px; max-width: 240px; }
+.prep-controls .retry-btn { min-height: 44px; }
+.prep-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; background: var(--card2); }
+.prep-card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.prep-slot { color: var(--accent); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.prep-zone { color: var(--muted); }
+.prep-share { margin-left: auto; font-weight: 800; font-size: 20px; color: var(--accent); }
+.prep-fields { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; margin: 10px 0 0; }
+.prep-fields dt { color: var(--muted); font-weight: 700; font-size: 13.5px; }
+.prep-fields dd { margin: 0; line-height: 1.45; }
+@media (max-width: 560px) { .prep-fields { grid-template-columns: 1fr; } .prep-fields dt { margin-top: 6px; } }
+.prep-blank { border: 1px dashed var(--line); border-radius: 12px; padding: 14px; margin: 10px 0; }
+.prep-withheld { color: var(--muted); font-style: italic; margin: 8px 0; }
+@media print {
+  body * { visibility: hidden; }
+  #prep-desk, #prep-desk * { visibility: visible; }
+  #prep-desk { position: absolute; inset: 0; border: none; }
+  .prep-controls, #prepStatus { display: none !important; }
+}
