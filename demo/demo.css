@@ -208,3 +208,6 @@ button.bc-card:hover, button.bc-card:focus-visible { border-color: var(--accent)
 .bc-held .bc-verdict { color: var(--good); font-weight: 800; }
 .bc-collapsed .bc-verdict { color: var(--bad); font-weight: 800; }
 @media (max-width: 640px) { .bc-pair { grid-template-columns: 1fr; } .bc-vs { text-align: center; } }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.sim-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--card2); }
+.sim-card h3 { margin: 0 0 6px; font-size: 15px; }

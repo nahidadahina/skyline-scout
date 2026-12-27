@@ -45,7 +45,7 @@
   136,546 holdout casts — an adopted external experiment, caveats attached
   (<a href="docs/feature-model.md">docs/feature-model.md</a>).
   Built with PyCharm, six scoped Junie CLI tasks and two JetBrains Air cloud tasks merged as PR #1 and PR #2;
-  zero dependencies, 239 unit tests.</p>
+  zero dependencies, 249 unit tests.</p>
 
   <ul class="big-numbers" aria-label="Headline numbers">
     <li class="big"><span class="num">66.9% vs 40.0%</span>
@@ -66,7 +66,8 @@
     <a href="#prep-planner">1b · Plan the map pool</a>
     <a href="#act-cases">2 · Deviations + do-not-act</a>
     <a href="#replay">3 · Aggregate explorer</a>
-    <a href="#honesty">4 · Honesty box</a>
+    <a href="#simulated-coach">4 · Simulated coach panel</a>
+    <a href="#honesty">5 · Honesty box</a>
   </nav>
   <p class="evidence" id="evidenceLine"><strong>Full corpus: 817 of 817 valid GRID series parsed · 1,342,453 utility casts ·
   17,044 Operator engagements · 160 teams · 13 maps</strong>, with chronological holdout validation on every
@@ -134,6 +135,37 @@
     <div id="bcBoard" aria-live="polite"></div>
     <noscript><p class="meta">JavaScript is off: the 12 pairs and their holdout outcomes are in
     <code>docs/blind-challenge.json</code>.</p></noscript>
+  </section>
+
+
+  <section class="card" id="simulated-coach" aria-labelledby="simulated-coach-h">
+    <h2 id="simulated-coach-h">AI-simulated coach review panel <span class="hint">structured self-critique — not real coach feedback</span></h2>
+    <p class="meta"><strong>AI-simulated, not real coach feedback.</strong> Four AI models role-played
+    coach/analyst/IGL personas from a product summary only. No real coach, team or player was consulted;
+    these are not testimonials or user validation. Consensus trust 5.5–6/10: use Skyline Scout to decide
+    <em>what to watch first</em>, not what counter to call. Unanimous top fix: official minimap callouts +
+    timestamped VOD evidence links per watchcard. Full panel: <a href="docs/simulated-coach-review.md">docs/simulated-coach-review.md</a>.</p>
+    <div class="sim-grid"><article class="sim-card"><h3>AI-simulated VALORANT opponent preparation analyst <span class="hint">gpt-6.3-astra · AI-simulated</span></h3>
+<p class="meta"><strong>Trust 6/10</strong> — &ldquo;I would use Skyline Scout to decide what to watch first, but the 61.8% hold rate against a 61.1% league baseline gives me little reason to trust an individual read without checking the footage.&rdquo;</p>
+<p class="meta"><strong>Use for:</strong> Shortlisting opponent tendencies for VOD review, prioritizing limited analyst time across candidate maps, and documenting which reads warrant discussion with the IGL.</p>
+<p class="meta"><strong>Not for:</strong> Calling anti-strats directly from cast origins, predicting utility landing locations, making veto decisions, or treating historical tendencies as confirmed next-match behavior.</p>
+<p class="meta"><strong>Top fix:</strong> Add round-level evidence links with match identifiers, timestamps, side, round context, and recognizable map callouts so an analyst can quickly verify representative casts and counterexamples in VOD before promoting a watchcard to Discuss.</p></article>
+<article class="sim-card"><h3>simulated head coach <span class="hint">gpt-6.2-sol · AI-simulated</span></h3>
+<p class="meta"><strong>Trust 6/10</strong> — &ldquo;I&#x27;d use Skyline Scout to decide which clips to pull, not what counter to call.&rdquo;</p>
+<p class="meta"><strong>Use for:</strong> Prioritizing opponent VOD review and giving the team a short list of utility tendencies to verify before a match.</p>
+<p class="meta"><strong>Not for:</strong> Calling a veto, scripting a counter off a cast-origin sector alone, or assuming an untested tendency will hold.</p>
+<p class="meta"><strong>Top fix:</strong> Put a timestamped VOD link to a representative cast on each watchcard, when footage is available, so staff can verify the landing, timing, and follow-up before briefing players.</p></article>
+<article class="sim-card"><h3>Simulated IGL <span class="hint">gemini-4-hydrogen · AI-simulated</span></h3>
+<p class="meta"><strong>Trust 5.5/10</strong> — &ldquo;As an AI-simulated IGL, I would treat Skyline Scout as a disciplined filter for what to verify in VODs rather than a standalone source for match-day calls.&rdquo;</p>
+<p class="meta"><strong>Use for:</strong> Quick pre-match tendency triage to separate statistically backed opponent habits (Wilson CI low&gt;=50%, n&gt;=12) from noise, and organizing Observe/Verify/Discuss/Abandon checkpoints before VOD review.</p>
+<p class="meta"><strong>Not for:</strong> Building exact mid-round counter-strats or anti-executes, because cast-origin-only data without landing spots, frame replay, or official minimap callouts cannot show what the utility actually hit or denied.</p>
+<p class="meta"><strong>Top fix:</strong> Replace 3x3 sectors in the main view with official minimap callouts and link each watchcard to utility landing positions or timestamped VOD frames.</p></article>
+<article class="sim-card"><h3>simulated performance analyst <span class="hint">gemini-4-neon · AI-simulated</span></h3>
+<p class="meta"><strong>Trust 6/10</strong> — &ldquo;AI-simulated review: Skyline Scout shows solid statistical restraint and useful triage mechanics, but cast-origin-only data, a 3x3 grid, and a narrow 61.8% vs 61.1% overall hold rate over league baseline keep it firmly in pre-VOD screening territory.&rdquo;</p>
+<p class="meta"><strong>Use for:</strong> Quick first-pass triage on tight turnarounds to surface high-frequency utility cast origins worth flagging for manual VOD verification, and to communicate prep opportunity costs via displaced tasks.</p>
+<p class="meta"><strong>Not for:</strong> Finalizing anti-strat gameplans, diagnosing site hits or lineups (since landing positions are missing), or briefing players directly from the 3x3 sector view without translating into official callouts and verified replay clips.</p>
+<p class="meta"><strong>Top fix:</strong> Replace the 3x3 sector grid in the main view with official minimap callouts and pair each watchcard with direct round/timestamp VOD links (and utility landing locations if available) so analysts can verify impact instead of guessing from cast origin alone.</p></article>
+</div>
   </section>
 
   <section class="card" id="prep-planner" aria-labelledby="prep-planner-h">
