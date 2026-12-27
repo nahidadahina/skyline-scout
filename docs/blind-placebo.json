@@ -1,0 +1,29 @@
+{
+ "source": "docs/grid-corpus-summary.json aggregates only; no raw GRID data",
+ "method": "Placebo permutation: shuffle holdout verdicts within each opponent x map slice, rerun K=3 evidence-vs-naive ranking unchanged. Predeclared pass: observed gain above 99th percentile of permutations.",
+ "design_credit": "Blind opponent-swap falsification proposed by external GPT reviewer (round 15); strict swap is not identifiable from published aggregates (control rows exist only when train-modal zone matches), so placebo permutation is the honest implementable version.",
+ "slices": 126,
+ "k": 3,
+ "reps": 10000,
+ "seed": 15017,
+ "observed_held_gain": 102,
+ "placebo_mean_gain": 0.065,
+ "placebo_p95_gain": 15,
+ "placebo_p99_gain": 21,
+ "placebo_max_gain": 32,
+ "permutation_p_value": 0.0001,
+ "verdict": "PASS",
+ "opponent_swap_attempt": {
+  "matched_cards": 187,
+  "of_cards": 378,
+  "teams": 46,
+  "true_yield": 0.9358,
+  "wrong_yield": 0.931,
+  "status": "INCONCLUSIVE by construction: control row exists only if control train-modal zone equals card zone, biasing wrong-opponent yield upward. Not used as evidence either way."
+ },
+ "caveats": [
+  "Placebo tests ranking-vs-labels association, not coach feedback or match outcomes.",
+  "Within-slice permutation preserves slice difficulty; it does not test opponent specificity directly.",
+  "Cast origin only, not landing spot; 3x3 sectors."
+ ]
+}

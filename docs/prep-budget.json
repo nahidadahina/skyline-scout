@@ -1,0 +1,128 @@
+{
+  "source": "docs/grid-corpus-summary.json aggregates only; no raw GRID data",
+  "method": "Equal prep budget per opponent x map slice; naive ranks by train share, evidence-aware by train Wilson CI low; train fields only for ranking, holdout verdicts score. Abstain variant reported separately. Retrospective audit, not coach feedback, not match-outcome evidence.",
+  "slices": 126,
+  "candidates_per_slice": 10,
+  "budgets": {
+    "3": {
+      "naive": {
+        "allocated_slots": 378,
+        "filled_slots": 378,
+        "held": 151,
+        "collapsed": 66,
+        "untested": 161,
+        "validated_yield": 0.3995,
+        "waste_rate": 0.1746,
+        "tested_coverage": 0.5741
+      },
+      "evidence": {
+        "allocated_slots": 378,
+        "filled_slots": 378,
+        "held": 253,
+        "collapsed": 39,
+        "untested": 86,
+        "validated_yield": 0.6693,
+        "waste_rate": 0.1032,
+        "tested_coverage": 0.7725
+      },
+      "evidence_abstain": {
+        "allocated_slots": 378,
+        "filled_slots": 311,
+        "held": 236,
+        "collapsed": 21,
+        "untested": 54,
+        "validated_yield": 0.6243,
+        "waste_rate": 0.0556,
+        "tested_coverage": 0.6799
+      },
+      "yield_gain_pp": 26.98,
+      "yield_gain_relative_pct": 67.5,
+      "yield_diff_bootstrap_ci95": [
+        0.2196,
+        0.3201
+      ]
+    },
+    "5": {
+      "naive": {
+        "allocated_slots": 630,
+        "filled_slots": 630,
+        "held": 243,
+        "collapsed": 114,
+        "untested": 273,
+        "validated_yield": 0.3857,
+        "waste_rate": 0.181,
+        "tested_coverage": 0.5667
+      },
+      "evidence": {
+        "allocated_slots": 630,
+        "filled_slots": 630,
+        "held": 350,
+        "collapsed": 89,
+        "untested": 191,
+        "validated_yield": 0.5556,
+        "waste_rate": 0.1413,
+        "tested_coverage": 0.6968
+      },
+      "evidence_abstain": {
+        "allocated_slots": 630,
+        "filled_slots": 396,
+        "held": 285,
+        "collapsed": 38,
+        "untested": 73,
+        "validated_yield": 0.4524,
+        "waste_rate": 0.0603,
+        "tested_coverage": 0.5127
+      },
+      "yield_gain_pp": 16.99,
+      "yield_gain_relative_pct": 44.0,
+      "yield_diff_bootstrap_ci95": [
+        0.1349,
+        0.2063
+      ]
+    },
+    "10": {
+      "naive": {
+        "allocated_slots": 1260,
+        "filled_slots": 1260,
+        "held": 457,
+        "collapsed": 282,
+        "untested": 521,
+        "validated_yield": 0.3627,
+        "waste_rate": 0.2238,
+        "tested_coverage": 0.5865
+      },
+      "evidence": {
+        "allocated_slots": 1260,
+        "filled_slots": 1260,
+        "held": 457,
+        "collapsed": 282,
+        "untested": 521,
+        "validated_yield": 0.3627,
+        "waste_rate": 0.2238,
+        "tested_coverage": 0.5865
+      },
+      "evidence_abstain": {
+        "allocated_slots": 1260,
+        "filled_slots": 420,
+        "held": 297,
+        "collapsed": 42,
+        "untested": 81,
+        "validated_yield": 0.2357,
+        "waste_rate": 0.0333,
+        "tested_coverage": 0.269
+      },
+      "yield_gain_pp": 0.0,
+      "yield_gain_relative_pct": 0.0,
+      "yield_diff_bootstrap_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "caveats": [
+    "Validated yield counts untested selections in the denominator; untested is unknown, not failure.",
+    "K=10 selects every candidate, so both policies coincide by construction -- included as a sanity bound.",
+    "Tendency persistence is not match wins or measured coaching benefit.",
+    "Cast positions, not landing spots; 3x3 sectors."
+  ]
+}

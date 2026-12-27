@@ -1,0 +1,55 @@
+{
+  "source": "docs/grid-corpus-summary.json aggregates only; no raw GRID data",
+  "method": "Round-14 adversarial audit of the fixed-budget headline: matched-slot replacements at K=3 scored on holdout verdicts, plus a stress test of different-zone-first (opponent fingerprint) ranking. Train fields only for selection.",
+  "replacement_audit": {
+    "budget_k": 3,
+    "slices": 126,
+    "replacements": 195,
+    "replacement_wins": 107,
+    "replacement_losses": 5,
+    "replacement_ties": 83,
+    "slices_improved": 78,
+    "slices_worse": 4,
+    "slices_same": 44,
+    "gross_positive_gain": 107,
+    "top10_slices_gain": 23,
+    "top10_share_of_gross_gain": 0.215
+  },
+  "fingerprint_stress_test": {
+    "evidence_bar": "train Wilson CI low >= 50% and train sample >= 12",
+    "qualified_different_zone": {
+      "reads": 26,
+      "held": 13,
+      "collapsed": 13,
+      "untested": 0,
+      "held_of_tested": 0.5
+    },
+    "qualified_league_default": {
+      "reads": 293,
+      "held": 266,
+      "collapsed": 27,
+      "untested": 0,
+      "held_of_tested": 0.9078
+    },
+    "fingerprint_first_top3": {
+      "reads": 311,
+      "held": 231,
+      "collapsed": 26,
+      "untested": 54,
+      "held_of_tested": 0.8988
+    },
+    "evidence_first_top3": {
+      "reads": 311,
+      "held": 236,
+      "collapsed": 21,
+      "untested": 54,
+      "held_of_tested": 0.9183
+    }
+  },
+  "caveats": [
+    "Replacement pairing within a slice is by rank order; win/loss counts are descriptive, not a significance test.",
+    "Different-zone qualified reads are few (small sample); the stress test warns against specificity-first ranking, it does not prove different-zone habits are worthless.",
+    "Tendency persistence is not match wins or measured coaching benefit.",
+    "Cast origin only, not landing spot; 3x3 sectors."
+  ]
+}

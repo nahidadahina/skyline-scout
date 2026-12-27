@@ -66,7 +66,7 @@ submission under their own accounts. AI output was accepted only
 after tests and numeric checks passed.
 
 ## Verified Result
-- Unit tests: 144 tests, all passing (76 after Junie round 6, 81 after the Air task, +16 conditional-deviation, +39 feature-model/replay/decision-sim tests)
+- Unit tests: 184 tests, all passing (76 after Junie round 6, 81 after the Air task, +16 conditional-deviation, +53 feature-model/replay/decision-sim/prep/placebo tests)
   (52 after rounds 3-5, 23 after round 2)
   (`python3 -m unittest discover -s tests`); the inspection report in
   `docs/inspection/inspection-report.md` predates that round.

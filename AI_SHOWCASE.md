@@ -65,7 +65,7 @@ principle — **no tactical claim without visible evidence**.
 6. **Video as a decision chain.** The entrant rejected the first
    demo cut ("too slow, too stiff"); narration was re-recorded at a
    natural 142 WPM and the cut rebuilt around one scouting decision
-   on real GRID data (v3 public on YouTube; v5 do-not-act-first cut
+   on real GRID data (v3 public on YouTube; v6 decision-simulation cut
    rendered, ready to upload).
 7. **How AI review challenged our most flattering metric.** The pipeline then parsed
    the full starter corpus (817/817 series, 1,342,453 casts, 160
@@ -76,7 +76,7 @@ principle — **no tactical claim without visible evidence**.
    did an "act" grade identify something distinctive about an
    opponent, or merely confirm a league-wide habit? The baseline
    decomposition answered it — 173 of 190 act habits are
-   league-generic (now labelled default confirmations), only 4 are
+   league-generic (now labelled default confirmations), only 3 are
    different-zone signals (team zone 93.1% vs league zone 0.0% of
    101 holdout casts, docs/act-cases.md), and 282 tendencies
    collapsed into do-not-act. Instead of burying that, we rebuilt
@@ -110,7 +110,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (144 tests) runnable from the IDE.
+  unit-test suite (184 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and
