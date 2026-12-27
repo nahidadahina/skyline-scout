@@ -39,11 +39,11 @@ what holds on unseen series.
 | Junie CLI task 2 | Junie, scoped files | Cross-team same-ability comparison shipped end-to-end, 16 → 23 tests |
 | Junie CLI tasks 3–5 | Junie, scoped per task | Corpus-tool review, expansion-tools review, docs-consistency checker; suite 36 → 43 → 52, each re-verified |
 | Junie CLI task 6 | Junie, scoped files | Aggregate-replay scrubbing core with explicit not-a-real-round labelling, 52 → 61 tests |
-| JetBrains Air | Entrant-run cloud task, only this repo authorized | Operator-profiling review, PR #1 merged, 76 → 81 tests, no production bug claimed |
+| JetBrains Air | Entrant-run cloud tasks, only this repo authorized | PR #1 Operator-profiling review (76 → 81 tests); PR #2 empirical-Bayes shrinkage ranking production feature (230 → 239 tests) |
 | Human oversight | Entrant + directing agent | AI claims accepted only after tests and numeric checks; collapsed habits and baseline caveats kept in-product |
 
 Full ledger with per-task scope and test deltas: `JETBRAINS_AI.md` in
-the repository. Current suite: **230 unit tests, all passing**
+the repository. Current suite: **239 unit tests, all passing**
 (`python3 -m unittest discover -s tests`).
 
 ## The loop: propose → review → verify → ship (or don't)
@@ -63,9 +63,9 @@ the repository. Current suite: **230 unit tests, all passing**
    authorized only the `skyline-scout` repository, ran a Junie cloud
    task reviewing the Operator profiler, reviewed the diff, and merged
    PR #1 (76 → 81 tests). Reviewers later judged a test-only PR as
-   token effort, so a second, substantive Air task — empirical-Bayes
-   shrinkage ranking, a production feature — is prepared and pending
-   (`docs/air-checklist.md`); it is not claimed as done.
+   token effort, so the entrant ran a second, substantive Air task —
+   empirical-Bayes shrinkage ranking, a production feature — reviewed
+   the diff and merged PR #2 (230 → 239 tests, all passing).
 4. **The panel attacks the headline.** External GPT/Gemini reviewers
    scored the product as judges. Their harshest finding: of 190
    act-grade tendencies, 173 merely confirm league-wide habits

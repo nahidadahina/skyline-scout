@@ -14,7 +14,7 @@ verified; pending items are labelled pending.
 | Files changed | `analysis.py`, `tools/validate.py`, `tests/test_analysis.py` |
 | Tests | 12 → **16, all passing** (`python3 -m unittest discover -s tests`), re-verified after the run |
 | Headline numbers | Unchanged: poison-cloud 84% → 95% holdout, boom-bot 76% → 25% |
-| JetBrains Air | One real cloud task run by the entrant (2026-12-27): Operator profiling review, PR #1 merged, 76 → 81 tests (see Air section below) |
+| JetBrains Air | Two real cloud tasks run by the entrant (2026-12-27): Operator profiling review PR #1 (76 → 81 tests) and empirical-Bayes shrinkage ranking PR #2 (230 → 239 tests) |
 
 ## Problem
 Coaches need opponent utility/Operator tendencies as evidence, not
@@ -222,3 +222,16 @@ Air followed later; see below.
   checkout so later pushes do not conflict.
 - **Honest scope:** one small, real cloud task. It complements the
   six Junie CLI tasks; it is not claimed as more than it was.
+
+
+## JetBrains Air cloud task 2 — empirical-Bayes shrinkage ranking (2026-12-27)
+
+- **Task given:** substantive production feature, not test-only:
+  implement `shrunk_share` / `rank_tendencies_shrunk` in
+  `analysis.py`, wire `tendencies_shrunk` into `analyze()` additively
+  (raw shares unchanged), with unit tests.
+- **Result:** PR #2 merged by the entrant into `main` (merge commit
+  `1f45385`); only `analysis.py` + `tests/test_analysis.py` changed.
+  Worked example: 3/3 shrinks 1.000 → 0.565 while 119/136 shrinks
+  0.875 → 0.827, reversing their ranking. Suite **230 → 239 tests,
+  all passing**, verified locally after syncing the merged files.

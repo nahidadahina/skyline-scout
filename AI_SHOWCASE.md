@@ -11,7 +11,7 @@
 | IDE development | PyCharm Community 2025.2.3, committed `.idea/` + inspection report | Reproducible IDE workflow; formatter output logged, not dressed up as AI |
 | Junie CLI task 1 | Junie 26.12.2, AI Ultimate | Holdout review: split/count/CI bugs fixed, 12 -> 16 tests |
 | Junie CLI tasks 2-6 | Junie, scoped per task | Cross-team comparison, corpus/expansion reviews, docs checker, replay core; suite to 76, each re-verified |
-| JetBrains Air | Entrant-run cloud task, only this repo authorized | Operator-profiling review, PR #1 merged, 76 -> 81 tests, no production bug claimed |
+| JetBrains Air | Entrant-run cloud tasks, only this repo authorized | PR #1 Operator-profiling review (76 -> 81); PR #2 shrinkage ranking production feature (230 -> 239 tests) |
 | Human oversight | Entrant + agent review | AI claims accepted only after tests/numeric checks; collapsed habits and baseline caveats kept in-product |
 | External reviewers | GPT/Gemini panel (relay-claimed identities) | Reviewers, not the workflow engine: GPT proposed the multi-feature experiment, the opening-handoff test, the utility-clock test and the opening-sector-recency test; implementation, evaluation and caveats were done and documented here |
 
@@ -169,7 +169,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (230 tests) runnable from the IDE.
+  unit-test suite (239 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and

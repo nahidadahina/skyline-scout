@@ -6,8 +6,8 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > ranking validated **66.9%** of reads versus **40.0%** for naive frequency
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
-> Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
-> cloud task merged as PR #1; zero dependencies, 230 unit tests.
+> Built with PyCharm, six scoped Junie CLI tasks and two JetBrains Air
+> cloud tasks merged as PR #1 and PR #2; zero dependencies, 239 unit tests.
 
 **30-second judge path:** live demo <https://nahidadahina.github.io/skyline-scout/> — or `python3 app.py`, open <http://127.0.0.1:8765>, read the tactical brief card, flip to self-scout, export the coach brief.
 
@@ -376,7 +376,7 @@ tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
 tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
-tests/                    230 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
+tests/                    239 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record
