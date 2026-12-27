@@ -1,0 +1,2652 @@
+{
+ "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+ "design_credit": "External GPT reviewer (relay-claimed gpt-6.3-astra) proposed the lever, thresholds and ship gates; implemented and verified here. Forecast: 35-100 evaluated clocks, lift +7 to +13pp, ~55-65% pass chance.",
+ "method": "First cast per team/round/ability within 30s of freezetime end, grouped team x map x side x ability x cast-origin sector; 6s windows [s,s+6) s=0..24; personalized vs league (other teams) best train window; freeze >=20 train obs/>=3 series, >=50 league obs, train coverage >=50%, advantage >=15pp; holdout clocks >=5 obs; macro-averaged paired lift; 5,000 series-cluster bootstrap.",
+ "clocks_frozen": 119,
+ "evaluated_clocks": 83,
+ "distinct_opponents": 37,
+ "holdout_obs": 1025,
+ "personalized_coverage_macro": 0.7576,
+ "league_coverage_macro": 0.7515,
+ "lift_pp": 0.61,
+ "ci95_pp": [
+  -0.92,
+  2.36
+ ],
+ "clocks_beating_league_fraction": 0.0723,
+ "ship_gates": {
+  "evaluated_clocks>=25": true,
+  "distinct_opponents>=8": true,
+  "holdout_obs>=250": true,
+  "lift>=8pp": false,
+  "ci_lower>0": false,
+  "clocks_beating_league>=55%": false
+ },
+ "verdict": "NO-SHIP",
+ "clocks": [
+  {
+   "team": "VISA KR\u00dc Blaze",
+   "map": "Split",
+   "side": "attack",
+   "ability": "shrouded-step",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 24,
+   "train_coverage": 1.0,
+   "league_train_n": 143,
+   "league_train_coverage": 0.8182,
+   "holdout_n": 35,
+   "holdout_coverage": 0.9429,
+   "league_holdout_coverage": 0.9429
+  },
+  {
+   "team": "Leviatan",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 63,
+   "train_coverage": 0.9683,
+   "league_train_n": 711,
+   "league_train_coverage": 0.8143,
+   "holdout_n": 28,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "GIANTX (2)",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "nanoswarm",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 37,
+   "train_coverage": 0.9459,
+   "league_train_n": 97,
+   "league_train_coverage": 0.6804,
+   "holdout_n": 26,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "SK Nebula",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "haunt",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 64,
+   "train_coverage": 0.9844,
+   "league_train_n": 525,
+   "league_train_coverage": 0.8152,
+   "holdout_n": 26,
+   "holdout_coverage": 0.9231,
+   "league_holdout_coverage": 0.9231
+  },
+  {
+   "team": "SK Nebula",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 41,
+   "train_coverage": 0.878,
+   "league_train_n": 950,
+   "league_train_coverage": 0.7032,
+   "holdout_n": 25,
+   "holdout_coverage": 0.88,
+   "league_holdout_coverage": 0.88
+  },
+  {
+   "team": "Akave Esports",
+   "map": "Split",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 27,
+   "train_coverage": 0.963,
+   "league_train_n": 334,
+   "league_train_coverage": 0.7844,
+   "holdout_n": 24,
+   "holdout_coverage": 0.9583,
+   "league_holdout_coverage": 0.9583
+  },
+  {
+   "team": "Wadadaa",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "shrouded-step",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 50,
+   "train_coverage": 0.92,
+   "league_train_n": 189,
+   "league_train_coverage": 0.6931,
+   "holdout_n": 23,
+   "holdout_coverage": 0.9565,
+   "league_holdout_coverage": 0.9565
+  },
+  {
+   "team": ":3",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "recon-bolt",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 42,
+   "train_coverage": 0.881,
+   "league_train_n": 198,
+   "league_train_coverage": 0.7121,
+   "holdout_n": 23,
+   "holdout_coverage": 0.8261,
+   "league_holdout_coverage": 0.8261
+  },
+  {
+   "team": "Wadadaa",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "arc-rose",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 55,
+   "train_coverage": 0.8545,
+   "league_train_n": 147,
+   "league_train_coverage": 0.5782,
+   "holdout_n": 22,
+   "holdout_coverage": 0.8182,
+   "league_holdout_coverage": 0.6818
+  },
+  {
+   "team": "Kiri Magenta",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "trapwire",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.8095,
+   "league_train_n": 716,
+   "league_train_coverage": 0.6257,
+   "holdout_n": 20,
+   "holdout_coverage": 0.85,
+   "league_holdout_coverage": 0.85
+  },
+  {
+   "team": "Fusion",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "owl-drone",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    19,
+    25
+   ],
+   "train_n": 25,
+   "train_coverage": 0.64,
+   "league_train_n": 258,
+   "league_train_coverage": 0.3217,
+   "holdout_n": 19,
+   "holdout_coverage": 0.2105,
+   "league_holdout_coverage": 0.2632
+  },
+  {
+   "team": "100 Thieves GC",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "cyber-cage",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 25,
+   "train_coverage": 0.96,
+   "league_train_n": 73,
+   "league_train_coverage": 0.726,
+   "holdout_n": 19,
+   "holdout_coverage": 0.9474,
+   "league_holdout_coverage": 0.9474
+  },
+  {
+   "team": ":3",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 24,
+   "train_coverage": 0.8333,
+   "league_train_n": 185,
+   "league_train_coverage": 0.6757,
+   "holdout_n": 19,
+   "holdout_coverage": 0.7368,
+   "league_holdout_coverage": 0.7368
+  },
+  {
+   "team": "VISA KR\u00dc Blaze",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "stealth-drone",
+   "sector": "Sector B2",
+   "window_s": [
+    7,
+    13
+   ],
+   "league_window_s": [
+    5,
+    11
+   ],
+   "train_n": 20,
+   "train_coverage": 0.5,
+   "league_train_n": 197,
+   "league_train_coverage": 0.2944,
+   "holdout_n": 17,
+   "holdout_coverage": 0.2941,
+   "league_holdout_coverage": 0.2353
+  },
+  {
+   "team": "University War",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "shock-bolt",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 24,
+   "train_coverage": 0.9583,
+   "league_train_n": 691,
+   "league_train_coverage": 0.6874,
+   "holdout_n": 17,
+   "holdout_coverage": 0.9412,
+   "league_holdout_coverage": 0.9412
+  },
+  {
+   "team": "Nos Sweat Blossom",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "haunt",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 40,
+   "train_coverage": 0.975,
+   "league_train_n": 549,
+   "league_train_coverage": 0.8233,
+   "holdout_n": 17,
+   "holdout_coverage": 0.6471,
+   "league_holdout_coverage": 0.6471
+  },
+  {
+   "team": "Cloud9",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.9091,
+   "league_train_n": 827,
+   "league_train_coverage": 0.6578,
+   "holdout_n": 17,
+   "holdout_coverage": 0.7647,
+   "league_holdout_coverage": 0.7647
+  },
+  {
+   "team": "Leviatan",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "shrouded-step",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 43,
+   "train_coverage": 0.8837,
+   "league_train_n": 272,
+   "league_train_coverage": 0.7243,
+   "holdout_n": 16,
+   "holdout_coverage": 0.6875,
+   "league_holdout_coverage": 0.6875
+  },
+  {
+   "team": "University War",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 61,
+   "train_coverage": 0.9672,
+   "league_train_n": 930,
+   "league_train_coverage": 0.6935,
+   "holdout_n": 16,
+   "holdout_coverage": 0.75,
+   "league_holdout_coverage": 0.75
+  },
+  {
+   "team": "Team Liquid Visa",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 42,
+   "train_coverage": 0.8571,
+   "league_train_n": 807,
+   "league_train_coverage": 0.6543,
+   "holdout_n": 15,
+   "holdout_coverage": 0.3333,
+   "league_holdout_coverage": 0.3333
+  },
+  {
+   "team": "Made In Brazil",
+   "map": "Split",
+   "side": "defense",
+   "ability": "prowler",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.6818,
+   "league_train_n": 162,
+   "league_train_coverage": 0.4198,
+   "holdout_n": 15,
+   "holdout_coverage": 0.6667,
+   "league_holdout_coverage": 0.6667
+  },
+  {
+   "team": "HellGuardians Esports",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 39,
+   "train_coverage": 0.9487,
+   "league_train_n": 603,
+   "league_train_coverage": 0.5788,
+   "holdout_n": 15,
+   "holdout_coverage": 0.7333,
+   "league_holdout_coverage": 0.7333
+  },
+  {
+   "team": "Wadadaa",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "owl-drone",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 40,
+   "train_coverage": 0.55,
+   "league_train_n": 94,
+   "league_train_coverage": 0.3085,
+   "holdout_n": 15,
+   "holdout_coverage": 0.0667,
+   "league_holdout_coverage": 0.0667
+  },
+  {
+   "team": "Ninetails",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.8636,
+   "league_train_n": 827,
+   "league_train_coverage": 0.659,
+   "holdout_n": 15,
+   "holdout_coverage": 0.8,
+   "league_holdout_coverage": 0.8
+  },
+  {
+   "team": "University War",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 34,
+   "train_coverage": 0.9706,
+   "league_train_n": 582,
+   "league_train_coverage": 0.8127,
+   "holdout_n": 14,
+   "holdout_coverage": 0.9286,
+   "league_holdout_coverage": 0.9286
+  },
+  {
+   "team": "Wadadaa",
+   "map": "Sunset",
+   "side": "defense",
+   "ability": "prowler",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 29,
+   "train_coverage": 0.8966,
+   "league_train_n": 61,
+   "league_train_coverage": 0.5738,
+   "holdout_n": 14,
+   "holdout_coverage": 0.9286,
+   "league_holdout_coverage": 0.9286
+  },
+  {
+   "team": "Polar Squad Esports",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 30,
+   "train_coverage": 0.8667,
+   "league_train_n": 819,
+   "league_train_coverage": 0.6569,
+   "holdout_n": 14,
+   "holdout_coverage": 0.8571,
+   "league_holdout_coverage": 0.8571
+  },
+  {
+   "team": "Gentle Mates (2)",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "shock-bolt",
+   "sector": "Sector C2",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 33,
+   "train_coverage": 0.8788,
+   "league_train_n": 682,
+   "league_train_coverage": 0.6877,
+   "holdout_n": 14,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "VISA KR\u00dc Blaze",
+   "map": "Icebox",
+   "side": "defense",
+   "ability": "alarmbot",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.9048,
+   "league_train_n": 68,
+   "league_train_coverage": 0.75,
+   "holdout_n": 13,
+   "holdout_coverage": 0.9231,
+   "league_holdout_coverage": 0.9231
+  },
+  {
+   "team": "KR\u00dc Esports",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 23,
+   "train_coverage": 0.8696,
+   "league_train_n": 968,
+   "league_train_coverage": 0.7066,
+   "holdout_n": 13,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Team Liquid Visa",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "recon-bolt",
+   "sector": "Sector A3",
+   "window_s": [
+    2,
+    8
+   ],
+   "league_window_s": [
+    2,
+    8
+   ],
+   "train_n": 32,
+   "train_coverage": 0.7812,
+   "league_train_n": 447,
+   "league_train_coverage": 0.5884,
+   "holdout_n": 13,
+   "holdout_coverage": 0.7692,
+   "league_holdout_coverage": 0.7692
+  },
+  {
+   "team": "University War",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector A3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 24,
+   "train_coverage": 1.0,
+   "league_train_n": 776,
+   "league_train_coverage": 0.799,
+   "holdout_n": 13,
+   "holdout_coverage": 0.7692,
+   "league_holdout_coverage": 0.7692
+  },
+  {
+   "team": "Polar Squad Esports",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "recon-bolt",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 26,
+   "train_coverage": 0.9231,
+   "league_train_n": 214,
+   "league_train_coverage": 0.7196,
+   "holdout_n": 13,
+   "holdout_coverage": 0.7692,
+   "league_holdout_coverage": 0.7692
+  },
+  {
+   "team": "Bar\u00e7a eSports",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "shock-bolt",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 32,
+   "train_coverage": 0.9688,
+   "league_train_n": 683,
+   "league_train_coverage": 0.6837,
+   "holdout_n": 13,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "100 Thieves",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "relay-bolt",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 38,
+   "train_coverage": 0.9737,
+   "league_train_n": 193,
+   "league_train_coverage": 0.658,
+   "holdout_n": 12,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Ghost Gaming",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "prowler",
+   "sector": "Sector B2",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    2,
+    8
+   ],
+   "train_n": 24,
+   "train_coverage": 0.875,
+   "league_train_n": 414,
+   "league_train_coverage": 0.3889,
+   "holdout_n": 12,
+   "holdout_coverage": 0.75,
+   "league_holdout_coverage": 0.8333
+  },
+  {
+   "team": "Wadadaa",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "prowler",
+   "sector": "Sector A1",
+   "window_s": [
+    3,
+    9
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 22,
+   "train_coverage": 0.8182,
+   "league_train_n": 310,
+   "league_train_coverage": 0.6645,
+   "holdout_n": 12,
+   "holdout_coverage": 0.3333,
+   "league_holdout_coverage": 0.75
+  },
+  {
+   "team": "100 Thieves GC",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 27,
+   "train_coverage": 0.8519,
+   "league_train_n": 324,
+   "league_train_coverage": 0.6821,
+   "holdout_n": 12,
+   "holdout_coverage": 0.5,
+   "league_holdout_coverage": 0.5
+  },
+  {
+   "team": ":3",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 48,
+   "train_coverage": 0.8542,
+   "league_train_n": 303,
+   "league_train_coverage": 0.67,
+   "holdout_n": 12,
+   "holdout_coverage": 0.6667,
+   "league_holdout_coverage": 0.6667
+  },
+  {
+   "team": "Stray Cats (2)",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "trapwire",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 34,
+   "train_coverage": 0.8529,
+   "league_train_n": 703,
+   "league_train_coverage": 0.6202,
+   "holdout_n": 12,
+   "holdout_coverage": 0.5,
+   "league_holdout_coverage": 0.5
+  },
+  {
+   "team": "NRG",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 30,
+   "train_coverage": 1.0,
+   "league_train_n": 744,
+   "league_train_coverage": 0.8199,
+   "holdout_n": 12,
+   "holdout_coverage": 0.8333,
+   "league_holdout_coverage": 0.8333
+  },
+  {
+   "team": "FENNEL HOTELAVA",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 20,
+   "train_coverage": 1.0,
+   "league_train_n": 971,
+   "league_train_coverage": 0.7044,
+   "holdout_n": 11,
+   "holdout_coverage": 0.9091,
+   "league_holdout_coverage": 0.9091
+  },
+  {
+   "team": "MYVRA",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "trapwire",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 23,
+   "train_coverage": 0.7826,
+   "league_train_n": 714,
+   "league_train_coverage": 0.6261,
+   "holdout_n": 11,
+   "holdout_coverage": 0.8182,
+   "league_holdout_coverage": 0.8182
+  },
+  {
+   "team": "Zen Esports (2)",
+   "map": "Sunset",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 29,
+   "train_coverage": 0.8621,
+   "league_train_n": 83,
+   "league_train_coverage": 0.6024,
+   "holdout_n": 11,
+   "holdout_coverage": 0.9091,
+   "league_holdout_coverage": 0.9091
+  },
+  {
+   "team": ":3",
+   "map": "Ascent",
+   "side": "defense",
+   "ability": "recon-bolt",
+   "sector": "Sector A1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 20,
+   "train_coverage": 0.7,
+   "league_train_n": 188,
+   "league_train_coverage": 0.4096,
+   "holdout_n": 11,
+   "holdout_coverage": 0.3636,
+   "league_holdout_coverage": 0.1818
+  },
+  {
+   "team": "Bar\u00e7a eSports",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "recon-bolt",
+   "sector": "Sector A3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    2,
+    8
+   ],
+   "train_n": 22,
+   "train_coverage": 0.8636,
+   "league_train_n": 457,
+   "league_train_coverage": 0.5952,
+   "holdout_n": 11,
+   "holdout_coverage": 0.9091,
+   "league_holdout_coverage": 0.7273
+  },
+  {
+   "team": "VISA KR\u00dc Blaze",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.8636,
+   "league_train_n": 827,
+   "league_train_coverage": 0.659,
+   "holdout_n": 10,
+   "holdout_coverage": 0.4,
+   "league_holdout_coverage": 0.4
+  },
+  {
+   "team": "G2 Gozen",
+   "map": "Split",
+   "side": "attack",
+   "ability": "haunt",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    3,
+    9
+   ],
+   "train_n": 24,
+   "train_coverage": 0.7083,
+   "league_train_n": 95,
+   "league_train_coverage": 0.3053,
+   "holdout_n": 10,
+   "holdout_coverage": 0.8,
+   "league_holdout_coverage": 0.3
+  },
+  {
+   "team": "Ghost Gaming",
+   "map": "Split",
+   "side": "defense",
+   "ability": "haunt",
+   "sector": "Sector C1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 25,
+   "train_coverage": 0.88,
+   "league_train_n": 125,
+   "league_train_coverage": 0.544,
+   "holdout_n": 10,
+   "holdout_coverage": 0.9,
+   "league_holdout_coverage": 0.9
+  },
+  {
+   "team": "Ghost Gaming",
+   "map": "Sunset",
+   "side": "attack",
+   "ability": "paranoia",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.7273,
+   "league_train_n": 56,
+   "league_train_coverage": 0.4821,
+   "holdout_n": 10,
+   "holdout_coverage": 0.4,
+   "league_holdout_coverage": 0.4
+  },
+  {
+   "team": "Team Liquid Visa",
+   "map": "Split",
+   "side": "attack",
+   "ability": "boom-bot",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 38,
+   "train_coverage": 0.8421,
+   "league_train_n": 114,
+   "league_train_coverage": 0.6842,
+   "holdout_n": 10,
+   "holdout_coverage": 0.9,
+   "league_holdout_coverage": 0.9
+  },
+  {
+   "team": "YFP X",
+   "map": "Sunset",
+   "side": "defense",
+   "ability": "haunt",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 37,
+   "train_coverage": 0.973,
+   "league_train_n": 50,
+   "league_train_coverage": 0.46,
+   "holdout_n": 10,
+   "holdout_coverage": 0.9,
+   "league_holdout_coverage": 0.9
+  },
+  {
+   "team": "Sentinels",
+   "map": "Pearl",
+   "side": "defense",
+   "ability": "stars",
+   "sector": "Sector C3",
+   "window_s": [
+    12,
+    18
+   ],
+   "league_window_s": [
+    7,
+    13
+   ],
+   "train_n": 29,
+   "train_coverage": 0.6207,
+   "league_train_n": 130,
+   "league_train_coverage": 0.3692,
+   "holdout_n": 9,
+   "holdout_coverage": 0.3333,
+   "league_holdout_coverage": 0.3333
+  },
+  {
+   "team": ":3",
+   "map": "Icebox",
+   "side": "attack",
+   "ability": "owl-drone",
+   "sector": "Sector A2",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    5,
+    11
+   ],
+   "train_n": 25,
+   "train_coverage": 0.84,
+   "league_train_n": 63,
+   "league_train_coverage": 0.3968,
+   "holdout_n": 9,
+   "holdout_coverage": 0.5556,
+   "league_holdout_coverage": 0.4444
+  },
+  {
+   "team": "Teevee",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "guided-salvo",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 27,
+   "train_coverage": 0.8889,
+   "league_train_n": 166,
+   "league_train_coverage": 0.5904,
+   "holdout_n": 9,
+   "holdout_coverage": 0.7778,
+   "league_holdout_coverage": 0.7778
+  },
+  {
+   "team": "Twisted Minds Orchid",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "shock-bolt",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 23,
+   "train_coverage": 0.8696,
+   "league_train_n": 692,
+   "league_train_coverage": 0.6922,
+   "holdout_n": 9,
+   "holdout_coverage": 0.7778,
+   "league_holdout_coverage": 0.7778
+  },
+  {
+   "team": "Polar Squad Esports",
+   "map": "Ascent",
+   "side": "defense",
+   "ability": "recon-bolt",
+   "sector": "Sector B1",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    8,
+    14
+   ],
+   "train_n": 23,
+   "train_coverage": 0.6957,
+   "league_train_n": 89,
+   "league_train_coverage": 0.3483,
+   "holdout_n": 9,
+   "holdout_coverage": 0.3333,
+   "league_holdout_coverage": 0.4444
+  },
+  {
+   "team": "Evil Geniuses (2)",
+   "map": "Split",
+   "side": "attack",
+   "ability": "boom-bot",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.8636,
+   "league_train_n": 130,
+   "league_train_coverage": 0.7,
+   "holdout_n": 9,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Akave Esports",
+   "map": "Split",
+   "side": "attack",
+   "ability": "snake-bite",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 27,
+   "train_coverage": 0.7778,
+   "league_train_n": 135,
+   "league_train_coverage": 0.363,
+   "holdout_n": 8,
+   "holdout_coverage": 0.375,
+   "league_holdout_coverage": 0.375
+  },
+  {
+   "team": "Leviatan",
+   "map": "Ascent",
+   "side": "defense",
+   "ability": "shock-bolt",
+   "sector": "Sector A1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.9524,
+   "league_train_n": 98,
+   "league_train_coverage": 0.7245,
+   "holdout_n": 8,
+   "holdout_coverage": 0.875,
+   "league_holdout_coverage": 0.875
+  },
+  {
+   "team": "Corinthians Esports (2)",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "shock-bolt",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 23,
+   "train_coverage": 0.9565,
+   "league_train_n": 692,
+   "league_train_coverage": 0.6879,
+   "holdout_n": 8,
+   "holdout_coverage": 0.875,
+   "league_holdout_coverage": 0.875
+  },
+  {
+   "team": "100 Thieves GC",
+   "map": "Ascent",
+   "side": "defense",
+   "ability": "recon-bolt",
+   "sector": "Sector A1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 26,
+   "train_coverage": 0.7692,
+   "league_train_n": 182,
+   "league_train_coverage": 0.3956,
+   "holdout_n": 8,
+   "holdout_coverage": 0.5,
+   "league_holdout_coverage": 0.5
+  },
+  {
+   "team": "100 Thieves",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 33,
+   "train_coverage": 0.9091,
+   "league_train_n": 958,
+   "league_train_coverage": 0.7035,
+   "holdout_n": 7,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "MYVRA",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 30,
+   "train_coverage": 1.0,
+   "league_train_n": 961,
+   "league_train_coverage": 0.7014,
+   "holdout_n": 7,
+   "holdout_coverage": 0.7143,
+   "league_holdout_coverage": 0.7143
+  },
+  {
+   "team": "Made In Brazil",
+   "map": "Split",
+   "side": "attack",
+   "ability": "gatecrash",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.5455,
+   "league_train_n": 72,
+   "league_train_coverage": 0.3333,
+   "holdout_n": 7,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Teevee",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "shrouded-step",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 25,
+   "train_coverage": 0.96,
+   "league_train_n": 214,
+   "league_train_coverage": 0.715,
+   "holdout_n": 7,
+   "holdout_coverage": 0.8571,
+   "league_holdout_coverage": 0.8571
+  },
+  {
+   "team": "G2 Gozen",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "shock-bolt",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 31,
+   "train_coverage": 0.9032,
+   "league_train_n": 684,
+   "league_train_coverage": 0.6886,
+   "holdout_n": 6,
+   "holdout_coverage": 0.8333,
+   "league_holdout_coverage": 0.8333
+  },
+  {
+   "team": "Ghost Gaming",
+   "map": "Split",
+   "side": "attack",
+   "ability": "poison-cloud",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 33,
+   "train_coverage": 0.9697,
+   "league_train_n": 83,
+   "league_train_coverage": 0.6386,
+   "holdout_n": 6,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Team Liquid Visa",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "flashpoint",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 44,
+   "train_coverage": 0.9318,
+   "league_train_n": 514,
+   "league_train_coverage": 0.6673,
+   "holdout_n": 6,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Team Liquid Visa",
+   "map": "Split",
+   "side": "attack",
+   "ability": "snake-bite",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 23,
+   "train_coverage": 0.6087,
+   "league_train_n": 139,
+   "league_train_coverage": 0.4029,
+   "holdout_n": 6,
+   "holdout_coverage": 0.8333,
+   "league_holdout_coverage": 0.8333
+  },
+  {
+   "team": "SK Nebula",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "recon-bolt",
+   "sector": "Sector A3",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    2,
+    8
+   ],
+   "train_n": 25,
+   "train_coverage": 0.76,
+   "league_train_n": 454,
+   "league_train_coverage": 0.5925,
+   "holdout_n": 6,
+   "holdout_coverage": 0.6667,
+   "league_holdout_coverage": 0.6667
+  },
+  {
+   "team": "Nos Sweat Blossom",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "trapwire",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 35,
+   "train_coverage": 0.8286,
+   "league_train_n": 702,
+   "league_train_coverage": 0.6211,
+   "holdout_n": 6,
+   "holdout_coverage": 0.8333,
+   "league_holdout_coverage": 0.8333
+  },
+  {
+   "team": "Nos Sweat Blossom",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "prowler",
+   "sector": "Sector A1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 27,
+   "train_coverage": 0.8889,
+   "league_train_n": 305,
+   "league_train_coverage": 0.6393,
+   "holdout_n": 6,
+   "holdout_coverage": 0.6667,
+   "league_holdout_coverage": 0.6667
+  },
+  {
+   "team": ":3",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 34,
+   "train_coverage": 0.8235,
+   "league_train_n": 608,
+   "league_train_coverage": 0.5888,
+   "holdout_n": 6,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "MIBR (1)",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "flashpoint",
+   "sector": "Sector A3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 1.0,
+   "league_train_n": 232,
+   "league_train_coverage": 0.806,
+   "holdout_n": 6,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Sentinels",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "paranoia",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 24,
+   "train_coverage": 0.8333,
+   "league_train_n": 239,
+   "league_train_coverage": 0.3808,
+   "holdout_n": 5,
+   "holdout_coverage": 0.4,
+   "league_holdout_coverage": 0.4
+  },
+  {
+   "team": "VISA KR\u00dc Blaze",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "prowler",
+   "sector": "Sector B3",
+   "window_s": [
+    5,
+    11
+   ],
+   "league_window_s": [
+    4,
+    10
+   ],
+   "train_n": 31,
+   "train_coverage": 0.6129,
+   "league_train_n": 332,
+   "league_train_coverage": 0.4066,
+   "holdout_n": 5,
+   "holdout_coverage": 0.6,
+   "league_holdout_coverage": 0.6
+  },
+  {
+   "team": "VISA KR\u00dc Blaze",
+   "map": "Split",
+   "side": "attack",
+   "ability": "blast-pack",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.7273,
+   "league_train_n": 106,
+   "league_train_coverage": 0.4811,
+   "holdout_n": 5,
+   "holdout_coverage": 0.4,
+   "league_holdout_coverage": 0.4
+  },
+  {
+   "team": "Ghost Gaming",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "shock-bolt",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 42,
+   "train_coverage": 0.9048,
+   "league_train_n": 541,
+   "league_train_coverage": 0.7542,
+   "holdout_n": 5,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "University War",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 27,
+   "train_coverage": 0.963,
+   "league_train_n": 822,
+   "league_train_coverage": 0.6545,
+   "holdout_n": 5,
+   "holdout_coverage": 0.8,
+   "league_holdout_coverage": 0.8
+  },
+  {
+   "team": ":3",
+   "map": "Ascent",
+   "side": "defense",
+   "ability": "zero-point",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 43,
+   "train_coverage": 0.907,
+   "league_train_n": 98,
+   "league_train_coverage": 0.6429,
+   "holdout_n": 5,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Gentle Mates (2)",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "prowler",
+   "sector": "Sector B2",
+   "window_s": [
+    2,
+    8
+   ],
+   "league_window_s": [
+    2,
+    8
+   ],
+   "train_n": 26,
+   "train_coverage": 0.5769,
+   "league_train_n": 412,
+   "league_train_coverage": 0.4053,
+   "holdout_n": 5,
+   "holdout_coverage": 0.4,
+   "league_holdout_coverage": 0.4
+  },
+  {
+   "team": "P\u00e3o com Rato",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector A3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 27,
+   "train_coverage": 0.963,
+   "league_train_n": 773,
+   "league_train_coverage": 0.7995,
+   "holdout_n": 5,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "FENNEL HOTELAVA",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 22,
+   "train_coverage": 0.9545,
+   "league_train_n": 827,
+   "league_train_coverage": 0.6566,
+   "holdout_n": 4,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Akave Esports",
+   "map": "Split",
+   "side": "attack",
+   "ability": "dark-cover",
+   "sector": "Sector A3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 28,
+   "train_coverage": 0.8929,
+   "league_train_n": 158,
+   "league_train_coverage": 0.6519,
+   "holdout_n": 4,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "GIANTX (2)",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "prowler",
+   "sector": "Sector B3",
+   "window_s": [
+    5,
+    11
+   ],
+   "league_window_s": [
+    6,
+    12
+   ],
+   "train_n": 29,
+   "train_coverage": 0.7241,
+   "league_train_n": 260,
+   "league_train_coverage": 0.4154,
+   "holdout_n": 4,
+   "holdout_coverage": 0.75,
+   "league_holdout_coverage": 0.25
+  },
+  {
+   "team": "Zen Esports (2)",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "flashpoint",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 39,
+   "train_coverage": 0.8974,
+   "league_train_n": 519,
+   "league_train_coverage": 0.6724,
+   "holdout_n": 4,
+   "holdout_coverage": 0.5,
+   "league_holdout_coverage": 0.5
+  },
+  {
+   "team": "Zen Esports (2)",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "shock-bolt",
+   "sector": "Sector B3",
+   "window_s": [
+    2,
+    8
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 20,
+   "train_coverage": 0.95,
+   "league_train_n": 563,
+   "league_train_coverage": 0.7602,
+   "holdout_n": 4,
+   "holdout_coverage": 0.75,
+   "league_holdout_coverage": 0.75
+  },
+  {
+   "team": "SK Nebula",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "prowler",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    2,
+    8
+   ],
+   "train_n": 20,
+   "train_coverage": 0.7,
+   "league_train_n": 129,
+   "league_train_coverage": 0.5349,
+   "holdout_n": 4,
+   "holdout_coverage": 0.5,
+   "league_holdout_coverage": 0.5
+  },
+  {
+   "team": "Gentle Mates (2)",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.9048,
+   "league_train_n": 970,
+   "league_train_coverage": 0.7062,
+   "holdout_n": 4,
+   "holdout_coverage": 1.0,
+   "league_holdout_coverage": 1.0
+  },
+  {
+   "team": "Akave Esports",
+   "map": "Pearl",
+   "side": "defense",
+   "ability": "nebula-dissipate",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 42,
+   "train_coverage": 0.9524,
+   "league_train_n": 182,
+   "league_train_coverage": 0.7473,
+   "holdout_n": 3,
+   "holdout_coverage": 0.6667,
+   "league_holdout_coverage": 0.6667
+  },
+  {
+   "team": "Teevee",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector B2",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 29,
+   "train_coverage": 0.6552,
+   "league_train_n": 187,
+   "league_train_coverage": 0.3904,
+   "holdout_n": 3,
+   "holdout_coverage": 0.6667,
+   "league_holdout_coverage": 0.6667
+  },
+  {
+   "team": "NRG",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "arc-rose",
+   "sector": "Sector B1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    5,
+    11
+   ],
+   "train_n": 28,
+   "train_coverage": 0.6786,
+   "league_train_n": 219,
+   "league_train_coverage": 0.3151,
+   "holdout_n": 3,
+   "holdout_coverage": 0.3333,
+   "league_holdout_coverage": 0.6667
+  },
+  {
+   "team": "Sentinels",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "razorvine",
+   "sector": "Sector B1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.8571,
+   "league_train_n": 76,
+   "league_train_coverage": 0.4079,
+   "holdout_n": 2,
+   "holdout_coverage": 0.0,
+   "league_holdout_coverage": 0.0
+  },
+  {
+   "team": "Evil Geniuses",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "prowler",
+   "sector": "Sector A1",
+   "window_s": [
+    2,
+    8
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 23,
+   "train_coverage": 0.8261,
+   "league_train_n": 309,
+   "league_train_coverage": 0.6634,
+   "holdout_n": 2,
+   "holdout_coverage": 0.0,
+   "league_holdout_coverage": 0.0
+  },
+  {
+   "team": "Fusion",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 38,
+   "train_coverage": 0.8421,
+   "league_train_n": 316,
+   "league_train_coverage": 0.6582,
+   "holdout_n": 2,
+   "holdout_coverage": 0.0,
+   "league_holdout_coverage": 0.0
+  },
+  {
+   "team": "MYVRA",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 24,
+   "train_coverage": 0.9583,
+   "league_train_n": 258,
+   "league_train_coverage": 0.7674,
+   "holdout_n": 2,
+   "holdout_coverage": 0.5,
+   "league_holdout_coverage": 0.5
+  },
+  {
+   "team": "Wadadaa",
+   "map": "Ascent",
+   "side": "defense",
+   "ability": "dark-cover",
+   "sector": "Sector C1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 20,
+   "train_coverage": 0.95,
+   "league_train_n": 104,
+   "league_train_coverage": 0.7692,
+   "holdout_n": 2,
+   "holdout_coverage": 0.0,
+   "league_holdout_coverage": 0.0
+  },
+  {
+   "team": "Teevee",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "shrouded-step",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 20,
+   "train_coverage": 1.0,
+   "league_train_n": 295,
+   "league_train_coverage": 0.7288,
+   "holdout_n": 2,
+   "holdout_coverage": 0.5,
+   "league_holdout_coverage": 0.5
+  },
+  {
+   "team": "Akave Esports",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "relay-bolt",
+   "sector": "Sector A2",
+   "window_s": [
+    3,
+    9
+   ],
+   "league_window_s": [
+    5,
+    11
+   ],
+   "train_n": 20,
+   "train_coverage": 0.65,
+   "league_train_n": 184,
+   "league_train_coverage": 0.3859,
+   "holdout_n": 1,
+   "holdout_coverage": 0.0,
+   "league_holdout_coverage": 0.0
+  },
+  {
+   "team": "Bon Bon Bum",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "trapwire",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 24,
+   "train_coverage": 0.9167,
+   "league_train_n": 713,
+   "league_train_coverage": 0.6213,
+   "holdout_n": 1,
+   "holdout_coverage": 0.0,
+   "league_holdout_coverage": 0.0
+  },
+  {
+   "team": "Akave Esports",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "fault-line",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.8571,
+   "league_train_n": 268,
+   "league_train_coverage": 0.6493,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Akave Esports",
+   "map": "Pearl",
+   "side": "attack",
+   "ability": "stealth-drone",
+   "sector": "Sector A1",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    1,
+    7
+   ],
+   "train_n": 31,
+   "train_coverage": 1.0,
+   "league_train_n": 74,
+   "league_train_coverage": 0.6892,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Leviatan",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "stealth-drone",
+   "sector": "Sector C2",
+   "window_s": [
+    4,
+    10
+   ],
+   "league_window_s": [
+    5,
+    11
+   ],
+   "train_n": 23,
+   "train_coverage": 0.5217,
+   "league_train_n": 128,
+   "league_train_coverage": 0.2891,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Fusion",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "stealth-drone",
+   "sector": "Sector B3",
+   "window_s": [
+    5,
+    11
+   ],
+   "league_window_s": [
+    11,
+    17
+   ],
+   "train_n": 21,
+   "train_coverage": 0.5714,
+   "league_train_n": 51,
+   "league_train_coverage": 0.3529,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Fusion",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "barrier-mesh",
+   "sector": "Sector B1",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    6,
+    12
+   ],
+   "train_n": 20,
+   "train_coverage": 0.95,
+   "league_train_n": 57,
+   "league_train_coverage": 0.2632,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Fusion",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "stealth-drone",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    7,
+    13
+   ],
+   "train_n": 20,
+   "train_coverage": 0.5,
+   "league_train_n": 197,
+   "league_train_coverage": 0.3198,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "FlyQuest Red",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "fault-line",
+   "sector": "Sector B3",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.9048,
+   "league_train_n": 268,
+   "league_train_coverage": 0.653,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "FlyQuest Red",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "fault-line",
+   "sector": "Sector A2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.8571,
+   "league_train_n": 255,
+   "league_train_coverage": 0.7059,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "FlyQuest Red",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.5714,
+   "league_train_n": 195,
+   "league_train_coverage": 0.4,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Zen Esports (2)",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 26,
+   "train_coverage": 0.9615,
+   "league_train_n": 283,
+   "league_train_coverage": 0.7244,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Bon Bon Bum",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 44,
+   "train_coverage": 0.8182,
+   "league_train_n": 598,
+   "league_train_coverage": 0.5853,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Teevee",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "guided-salvo",
+   "sector": "Sector A3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 20,
+   "train_coverage": 0.9,
+   "league_train_n": 63,
+   "league_train_coverage": 0.5238,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Stray Cats (2)",
+   "map": "Haven",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector B2",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.8571,
+   "league_train_n": 621,
+   "league_train_coverage": 0.599,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Cloud9",
+   "map": "Lotus",
+   "side": "attack",
+   "ability": "fault-line",
+   "sector": "Sector A3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.8571,
+   "league_train_n": 168,
+   "league_train_coverage": 0.6488,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "Cloud9",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "guided-salvo",
+   "sector": "Sector B2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 21,
+   "train_coverage": 0.8095,
+   "league_train_n": 172,
+   "league_train_coverage": 0.6105,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "G2 Esports",
+   "map": "Ascent",
+   "side": "attack",
+   "ability": "flash-drive",
+   "sector": "Sector C2",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 20,
+   "train_coverage": 0.85,
+   "league_train_n": 54,
+   "league_train_coverage": 0.537,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "G2 Esports",
+   "map": "Haven",
+   "side": "attack",
+   "ability": "nebula-dissipate",
+   "sector": "Sector B3",
+   "window_s": [
+    1,
+    7
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 26,
+   "train_coverage": 0.8846,
+   "league_train_n": 56,
+   "league_train_coverage": 0.7321,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  },
+  {
+   "team": "G2 Esports",
+   "map": "Lotus",
+   "side": "defense",
+   "ability": "fault-line",
+   "sector": "Sector B3",
+   "window_s": [
+    0,
+    6
+   ],
+   "league_window_s": [
+    0,
+    6
+   ],
+   "train_n": 33,
+   "train_coverage": 0.8788,
+   "league_train_n": 276,
+   "league_train_coverage": 0.7283,
+   "holdout_n": 0,
+   "holdout_coverage": null,
+   "league_holdout_coverage": null
+  }
+ ],
+ "caveats": [
+  "Timing conditional on the opening cast occurring from that sector; not occurrence probability, landing spot, visibility or safe entry.",
+  "Cast-origin sectors, not landing spots; setup casts before freezetime end excluded.",
+  "Best-window selection inflates train coverage; only frozen holdout lift is evidence.",
+  "League pool is other eligible teams' train-period casts on the same map; chronological splits differ per slice."
+ ]
+}

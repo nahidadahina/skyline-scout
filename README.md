@@ -7,7 +7,7 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
 > Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
-> cloud task merged as PR #1; zero dependencies, 191 unit tests.
+> cloud task merged as PR #1; zero dependencies, 196 unit tests.
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
 mistake: **prepping for a habit that already moved.** Across the full
@@ -70,6 +70,18 @@ the estimate (+5.8/100, 95% CI [-7.8, 20.6], placebo p=0.27,
 leave-one-series-out min -1.0) failed five of six ship gates. Verdict
 NO-SHIP: the cards are not recommended and the design was not retuned
 on this holdout: [docs/handoff-cards.md](docs/handoff-cards.md).
+**Opponent Utility Clock (GPT-proposed, tested, NO-SHIP):** when an
+opponent elects to use opening utility, do team-specific 6-second
+cast-initiation windows beat league-standard timings out of sample?
+119 clocks froze, 83 evaluated across 37 opponents (1,025 holdout
+observations): personalized coverage 75.8% vs league 75.2%, lift
+only +0.61pp (95% CI [-0.92, 2.36]pp) — opening casts overwhelmingly
+land in the first six seconds, so 61/83 personalized windows coincide
+with the league window. Failed the predeclared gates (lift >=8pp,
+CI lower >0, >=55% clocks beating league), suppressed rather than
+feeding coaches false precision, not retuned:
+[docs/utility-clock.md](docs/utility-clock.md). Timing conditional
+on the cast occurring from that sector; cast origin, not landing.
 **JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + one
 JetBrains Air cloud task (PR #1 merged); the external GPT reviewer is
 credited for proposing the multi-feature experiment, implemented and
@@ -385,7 +397,7 @@ tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
-tests/                    191 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards)
+tests/                    196 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

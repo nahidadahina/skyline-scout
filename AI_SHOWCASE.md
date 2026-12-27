@@ -13,7 +13,7 @@
 | Junie CLI tasks 2-6 | Junie, scoped per task | Cross-team comparison, corpus/expansion reviews, docs checker, replay core; suite to 76, each re-verified |
 | JetBrains Air | Entrant-run cloud task, only this repo authorized | Operator-profiling review, PR #1 merged, 76 -> 81 tests, no production bug claimed |
 | Human oversight | Entrant + agent review | AI claims accepted only after tests/numeric checks; collapsed habits and baseline caveats kept in-product |
-| External reviewers | GPT/Gemini panel (relay-claimed identities) | Reviewers, not the workflow engine: GPT proposed the multi-feature experiment and the opening-handoff test; implementation, evaluation and caveats were done and documented here |
+| External reviewers | GPT/Gemini panel (relay-claimed identities) | Reviewers, not the workflow engine: GPT proposed the multi-feature experiment, the opening-handoff test and the utility-clock test; implementation, evaluation and caveats were done and documented here |
 
 Full ledger with per-task scope and test deltas: JETBRAINS_AI.md.
 
@@ -115,6 +115,16 @@ principle — **no tactical claim without visible evidence**.
    ([docs/handoff-cards.md](docs/handoff-cards.md)). A workflow that
    only ships wins is marketing; this one publishes its rejections.
 
+10. **Round 20, same discipline on timing.** GPT proposed Opponent
+    Utility Clock (team-specific 6-second opening-cast windows vs
+    league-standard windows, six predeclared gates, forecast +7..+13pp
+    lift). Implemented verbatim: 83 clocks evaluated over 37 opponents,
+    1,025 holdout observations, coverage 75.8% vs 75.2% (+0.61pp, CI
+    [-0.92, 2.36]pp) because opening casts cluster in the first six
+    seconds and 61/83 windows coincide with league. NO-SHIP, signal
+    suppressed, Gemini narrative review framed it inside the do-not-act
+    restraint story ([docs/utility-clock.md](docs/utility-clock.md)).
+
 ## Where JetBrains tooling fit
 
 - PyCharm's formatter (`bin/format.sh` with the committed
@@ -124,7 +134,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (191 tests) runnable from the IDE.
+  unit-test suite (196 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and
