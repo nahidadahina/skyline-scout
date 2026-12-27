@@ -22,11 +22,13 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > itself a reason to spend a prep slot
 > ([docs/distinctiveness-audit.md](docs/distinctiveness-audit.md)).
 >
-> See one sheet actually change:
-> [three-slot prep-sheet case](docs/prep-sheet-case.md) - naive vs
-> Skyline slots for the first slice meeting a predeclared selection
-> rule, with the highlighted swap, its evidence references, and the
-> next check before spending the slot.
+> Audit one decision end to end:
+> [prep-sheet case](docs/prep-sheet-case.md) - first slice meeting a
+> predeclared selection rule; one slot changed, both picks held
+> (OUT 59%, IN 53%, −6pp, no demonstrated uplift in this case). The
+> flagship proof is the aggregate above plus the full-sample paired
+> ledger: evidence ranking won 78 slices, tied 44, lost 4, median
+> +1 held slot per slice ([docs/paired-ledger.md](docs/paired-ledger.md)).
 
 **30-second judge path:** [two-tier prep board](docs/two-tier-prep-board.md) · [prep-sheet case](docs/prep-sheet-case.md) ·
 [live demo](https://nahidadahina.github.io/skyline-scout/) (Prep Desk →

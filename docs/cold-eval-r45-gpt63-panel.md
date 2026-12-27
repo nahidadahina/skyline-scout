@@ -1,0 +1,2 @@
+# Cold evaluation r45 — GPT-6.3 panel (2026-12-27)
+Fixed rubric, landed assumption (paste v2 pasted, gallery uploaded incl. 00 first), P1/P2/B1 included. GPT evaluator gpt-6.3-astra only (per entrant); panel: gpt-6.3-astra 9.2/8.4/9.1, gemini-4-hydrogen 8.8/8.1/8.9, gemini-4-carbon 8.8/8.2/8.8, gemini-4-neon 8.8/8.0/8.8, gemini-helium 8.8/7.8/8.8. Mean 8.88/8.10/8.88. Vs r44 8.76/8.00/8.88 noise band. Note: a concurrent run wrote docs/cold-eval-r45.md with a different panel (incl. gpt-6.2-sol) mean 8.96/8.10/8.96, 341 tests; competitiveness identical.

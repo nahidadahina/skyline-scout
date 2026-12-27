@@ -1,4 +1,6 @@
-# Three-slot prep sheet, changed - one predeclared-rule case
+# One slot changed. Both picks held. — an auditable decision, not an uplift claim
+
+**OUT spycam — 59% held. IN cyber-cage — 53% held. Observed difference: −6pp. No demonstrated uplift in this case.** This predeclared-rule case is a decision audit: it shows exactly what the ranking changed and what the frozen holdout then said. The flagship proof is the aggregate fixed-budget result (66.9% vs 40.0%, docs/prep-budget.md) and its full-sample paired ledger (docs/paired-ledger.md), not this single swap.
 
 **100 Thieves on Haven** (slice ID `337|Haven`), selected by the rule frozen in `tools/prep_sheet_case.py` before selection: slices sorted by stable opponent x map ID, first slice with a reconstructible K=3 comparison, at least one replacement, holdout sample >= 12 on both sides, and checkable representative/counterexample references. It was slice #14 of 126 in ID order. Held/collapsed outcomes did not filter the choice. The per-slice scan audit up to the selected slice is in the JSON. For this slice the Skyline sheet is also exactly the evidence-ranking K=3 top three (True), so the qualified sheet and the equal-budget policy coincide here.
 

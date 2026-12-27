@@ -1,0 +1,13 @@
+{
+  "slices": 126,
+  "k": 3,
+  "wins": 78,
+  "ties": 44,
+  "losses": 4,
+  "median_diff_slots": 1.0,
+  "mean_diff_slots": 0.8095,
+  "median_diff_pp": 33.33,
+  "total_diff_slots": 102,
+  "missing": 0,
+  "gate_pass": true
+}

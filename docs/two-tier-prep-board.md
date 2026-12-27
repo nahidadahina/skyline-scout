@@ -22,6 +22,8 @@ check_docs pass. Any failure = NO-SHIP.
   cast from Sector B3, train 238/341 (70%), different from league
   modal zone (docs/watchcards.json).
 
+Decision exit: Prepare = build the base prep list from the meta default. Verify = opponent-specific signal goes to human VOD review only; it never auto-replaces the base list (Prep Desk watchcards are evidence-qualified reads for discussion, Counterplay decisions are manual Monitor/Prepare/Pass).
+
 Held-rates are descriptive holdout results from the R43 distinctiveness
 audit (docs/distinctiveness-audit.md), not prediction accuracy or win
 probability. Cast origin, not landing spot; aggregates only. No new
