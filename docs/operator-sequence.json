@@ -1,0 +1,181 @@
+{
+  "source": "GRID starter aggregates only",
+  "design": "GPT-set frozen gates; B economy-known>=90% and holdout log-loss >=0.5% vs side-only; C Brier >=5% vs plant baseline, max error<=10pp, support train>=100/holdout>=30 per path. Operator=damage/kill engagements only, not buy/carry. Sequence descriptive, not causal.",
+  "population": {
+    "series": 590,
+    "train_series": 394,
+    "holdout_series": 196,
+    "rounds": 21194,
+    "team_rounds": 42388
+  },
+  "operator_economy": {
+    "verdict": "SHIP",
+    "economy_known_share": 1.0,
+    "holdout_team_rounds": 14086,
+    "baseline_log_loss": 0.264105,
+    "economy_log_loss": 0.254832,
+    "relative_improvement": 0.035112,
+    "buckets": [
+      {
+        "side": "attack",
+        "economy_diff_bucket": "advantage",
+        "team_rounds": 3815,
+        "operator_engagement_rounds": 108,
+        "engagement_rate": 0.0283
+      },
+      {
+        "side": "attack",
+        "economy_diff_bucket": "big_advantage",
+        "team_rounds": 4918,
+        "operator_engagement_rounds": 318,
+        "engagement_rate": 0.0647
+      },
+      {
+        "side": "attack",
+        "economy_diff_bucket": "big_deficit",
+        "team_rounds": 3287,
+        "operator_engagement_rounds": 74,
+        "engagement_rate": 0.0225
+      },
+      {
+        "side": "attack",
+        "economy_diff_bucket": "deficit",
+        "team_rounds": 3120,
+        "operator_engagement_rounds": 46,
+        "engagement_rate": 0.0147
+      },
+      {
+        "side": "attack",
+        "economy_diff_bucket": "even",
+        "team_rounds": 4624,
+        "operator_engagement_rounds": 92,
+        "engagement_rate": 0.0199
+      },
+      {
+        "side": "defense",
+        "economy_diff_bucket": "advantage",
+        "team_rounds": 3448,
+        "operator_engagement_rounds": 362,
+        "engagement_rate": 0.105
+      },
+      {
+        "side": "defense",
+        "economy_diff_bucket": "big_advantage",
+        "team_rounds": 3638,
+        "operator_engagement_rounds": 855,
+        "engagement_rate": 0.235
+      },
+      {
+        "side": "defense",
+        "economy_diff_bucket": "big_deficit",
+        "team_rounds": 4635,
+        "operator_engagement_rounds": 397,
+        "engagement_rate": 0.0857
+      },
+      {
+        "side": "defense",
+        "economy_diff_bucket": "deficit",
+        "team_rounds": 3634,
+        "operator_engagement_rounds": 259,
+        "engagement_rate": 0.0713
+      },
+      {
+        "side": "defense",
+        "economy_diff_bucket": "even",
+        "team_rounds": 4732,
+        "operator_engagement_rounds": 391,
+        "engagement_rate": 0.0826
+      },
+      {
+        "side": "unknown",
+        "economy_diff_bucket": "advantage",
+        "team_rounds": 245,
+        "operator_engagement_rounds": 0,
+        "engagement_rate": 0.0
+      },
+      {
+        "side": "unknown",
+        "economy_diff_bucket": "big_advantage",
+        "team_rounds": 197,
+        "operator_engagement_rounds": 0,
+        "engagement_rate": 0.0
+      },
+      {
+        "side": "unknown",
+        "economy_diff_bucket": "big_deficit",
+        "team_rounds": 831,
+        "operator_engagement_rounds": 0,
+        "engagement_rate": 0.0
+      },
+      {
+        "side": "unknown",
+        "economy_diff_bucket": "deficit",
+        "team_rounds": 754,
+        "operator_engagement_rounds": 0,
+        "engagement_rate": 0.0
+      },
+      {
+        "side": "unknown",
+        "economy_diff_bucket": "even",
+        "team_rounds": 510,
+        "operator_engagement_rounds": 0,
+        "engagement_rate": 0.0
+      }
+    ]
+  },
+  "sequence": {
+    "verdict": "NO-SHIP",
+    "holdout_rounds": 6543,
+    "baseline_brier": 0.033869,
+    "sequence_brier": 0.031677,
+    "relative_brier_improvement": 0.064715,
+    "max_prob_error_pp": 5.73,
+    "paths": [
+      {
+        "path": [
+          "attack",
+          "no_plant"
+        ],
+        "train_rounds": 1434,
+        "train_attack_win_rate": 0.2748,
+        "holdout_rounds": 662,
+        "holdout_attack_win_rate": 0.2205,
+        "prob_error_pp": 5.73
+      },
+      {
+        "path": [
+          "attack",
+          "plant"
+        ],
+        "train_rounds": 5160,
+        "train_attack_win_rate": 0.9975,
+        "holdout_rounds": 2597,
+        "holdout_attack_win_rate": 0.9973,
+        "prob_error_pp": 0.17
+      },
+      {
+        "path": [
+          "defense",
+          "no_plant"
+        ],
+        "train_rounds": 3852,
+        "train_attack_win_rate": 0.0498,
+        "holdout_rounds": 1862,
+        "holdout_attack_win_rate": 0.0419,
+        "prob_error_pp": 1.03
+      },
+      {
+        "path": [
+          "defense",
+          "plant"
+        ],
+        "train_rounds": 2775,
+        "train_attack_win_rate": 0.9798,
+        "holdout_rounds": 1422,
+        "holdout_attack_win_rate": 0.9937,
+        "prob_error_pp": 1.73
+      }
+    ],
+    "validity_audit": "Plant rounds show ~99% attack wins, implausible vs defuse events present in feed; plant-event capture is inconsistent (missing on many defuse rounds in later series), so apparent Brier gain is a data-capture artifact, not a valid sequence tendency. NO-SHIP despite numeric gate."
+  }
+}
