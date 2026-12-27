@@ -45,7 +45,7 @@
   136,546 holdout casts — an adopted external experiment, caveats attached
   (<a href="docs/feature-model.md">docs/feature-model.md</a>).
   Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air cloud task merged as PR #1;
-  zero dependencies, 222 unit tests.</p>
+  zero dependencies, 230 unit tests.</p>
 
   <ul class="big-numbers" aria-label="Headline numbers">
     <li class="big"><span class="num">66.9% vs 40.0%</span>
@@ -62,6 +62,7 @@
   <nav class="judge-nav" aria-label="30-second tour">
     <span class="judge-nav-label">30-second tour:</span>
     <a href="#prep-desk">1 · Build a prep sheet</a>
+    <a href="#prep-planner">1b · Plan the map pool</a>
     <a href="#act-cases">2 · Deviations + do-not-act</a>
     <a href="#replay">3 · Aggregate explorer</a>
     <a href="#honesty">4 · Honesty box</a>
@@ -113,6 +114,30 @@
     (Monitor, Prepare contingency, or Pass; default Undecided) that export to a clean team
     brief with Passed cards excluded. Decisions are 100% manual and coach-owned, not
     algorithmic recommendations; cast origin only — verify in VOD first.</p>
+  </section>
+
+  <section class="card" id="prep-planner" aria-labelledby="prep-planner-h">
+    <h2 id="prep-planner-h">Opponent Map-Pool Prep Planner <span class="hint">45 minutes before the match — which maps deserve analyst time, and where to stop digging?</span></h2>
+    <p class="meta">Allocates a fixed analyst-time budget across an opponent's candidate maps from the
+    same 311 train-side watchcards: differs-from-league reads first, then strong prepare tasks
+    (train Wilson CI low &ge; 70%), then verify-before-committing reads, spread across maps before
+    doubling up. Five-minute blocks are a <strong>planning assumption</strong>, not measured prep time.
+    This is a planning aid — <strong>not optimal, not a map-veto recommendation and not a
+    map-strength claim</strong> (evidence density is not map strength); holdout outcomes never select
+    tasks, unused minutes stay unused, and displaced tasks are listed, not hidden.
+    Census: 19 opponents have eligible tasks on 2+ maps and all 19 face a real trade-off at
+    15 minutes. Method and gate revision: <a href="docs/prep-planner.md">docs/prep-planner.md</a>.</p>
+    <div class="prep-controls">
+      <label>Opponent <select id="ppTeam" aria-label="Planner opponent"></select></label>
+      <label>Budget <select id="ppMinutes" aria-label="Prep budget minutes">
+        <option>15</option><option selected>30</option><option>45</option><option>60</option>
+      </select></label>
+      <label>Pinned map <select id="ppPin" aria-label="Pinned priority map"></select></label>
+      <button type="button" id="ppCopy" class="retry-btn">Copy agenda</button>
+    </div>
+    <p class="meta">Candidate maps: <span id="ppMaps"></span></p>
+    <p class="meta" id="ppStatus" role="status">Loading planner…</p>
+    <div id="ppBoard" aria-live="polite"></div>
   </section>
 
   <section class="card" id="tendencies" aria-labelledby="tendencies-h">
@@ -377,5 +402,6 @@ still stand; tendency cards and the validation table need JS to render from the 
 <script src="demo/demo.js"></script>
 <script src="demo/replay.js"></script>
 <script src="demo/prep-desk.js"></script>
+<script src="demo/prep-planner.js"></script>
 </body>
 </html>

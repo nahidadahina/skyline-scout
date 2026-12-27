@@ -72,6 +72,6 @@ first-tier rivals, headline held-rate close to league baseline
   (CI [1.984, 2.535]); ablations negative, disclosed.
 - Watchcards 311; prep briefs 10 maps; coach-decision sim waste 158->31.
 - NO-SHIP results disclosed: handoff cards, utility clock, opening sector recency, early utility load (round 22, delta BA -0.71pp).
-- Tests: 222 passing (round 24). Zero dependencies.
-- Product surface (round 24): interactive Opponent Prep Desk (126 matchups, up to 3 watchcards, 311 total, 5 honest blanks, copy/print/deep-link) plus Counterplay Board — Observe/Verify/Discuss/Abandon-the-read prompts with manual coach decisions (Monitor/Prepare contingency/Pass, default Undecided, deep-linkable, team-brief export excluding Passed).
+- Tests: 230 passing (round 25). Zero dependencies.
+- Product surface (round 25): interactive Opponent Prep Desk (126 matchups, up to 3 watchcards, 311 total, 5 honest blanks, copy/print/deep-link), Counterplay Board (Observe/Verify/Discuss/Abandon prompts, manual coach decisions, team-brief export excluding Passed), plus Opponent Map-Pool Prep Planner — allocates 15/30/45/60 analyst minutes across an opponent's candidate maps from train watchcards (19 opponents covered on 2+ maps, all trade off at 15 min; non-optimal heuristic, not a veto/map-strength claim, unused minutes left unused, displaced tasks listed; GPT gate revised 20->15 at census, disclosed).
 - JetBrains: PyCharm formatting, six Junie tasks, Air PR #1 merged.

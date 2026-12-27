@@ -1,0 +1,66 @@
+{
+  "source": "docs/watchcards.json aggregates only; no raw GRID data",
+  "method": "5-minute blocks (planning assumption); tiers: differs-from-league > CI-low>=70% prepare > verify; map-diversity rounds; holdout outcomes never select tasks; unused capacity left unused. Not optimal, not a veto or map-strength claim.",
+  "census": {
+    "teams_total": 48,
+    "teams_3plus_maps": 19,
+    "teams_covered_2plus_maps": 19,
+    "teams_tradeoff_at_15min": 19
+  },
+  "invariant_violations": [],
+  "example_30min": {
+    "team": "Made In Brazil",
+    "scheduled": [
+      {
+        "map": "Lotus",
+        "side": "defense",
+        "ability": "toxic-screen",
+        "zone": "Sector B2",
+        "tier": 1,
+        "task": "Prepare contingency"
+      },
+      {
+        "map": "Haven",
+        "side": "attack",
+        "ability": "toxic-screen",
+        "zone": "Sector C3",
+        "tier": 1,
+        "task": "Prepare contingency"
+      },
+      {
+        "map": "Fracture",
+        "side": "attack",
+        "ability": "shear",
+        "zone": "Sector A2",
+        "tier": 1,
+        "task": "Prepare contingency"
+      },
+      {
+        "map": "Bind",
+        "side": "attack",
+        "ability": "toxic-screen",
+        "zone": "Sector A2",
+        "tier": 1,
+        "task": "Prepare contingency"
+      },
+      {
+        "map": "Pearl",
+        "side": "attack",
+        "ability": "shear",
+        "zone": "Sector A2",
+        "tier": 1,
+        "task": "Prepare contingency"
+      },
+      {
+        "map": "Split",
+        "side": "defense",
+        "ability": "poison-cloud",
+        "zone": "Sector B2",
+        "tier": 2,
+        "task": "Verify before committing"
+      }
+    ],
+    "displaced_count": 16,
+    "unused_blocks": 0
+  }
+}

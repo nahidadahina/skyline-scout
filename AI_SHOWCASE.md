@@ -149,6 +149,17 @@ principle — **no tactical claim without visible evidence**.
     Gemini narrative review compressed the four NO-SHIPs in the
     README and moved the judge path above the evidence wall.
 
+13. **Round 25, stop testing, start allocating.** After four NO-SHIPs
+    GPT judged another statistical experiment negative expected value
+    and proposed the Opponent Map-Pool Prep Planner instead: allocate
+    15-60 analyst minutes across candidate maps from the 311 train
+    watchcards. Its >=20-opponent gate proved unreachable at census
+    (only 19 teams have 3+ maps); revised to >=15 before any UI was
+    built and disclosed, not hidden. Shipped with exhaustive invariant
+    checks (0 violations) and Python/JS parity tests; Gemini placed it
+    after the headline, not in the hero, to avoid wrapper skepticism
+    ([docs/prep-planner.md](docs/prep-planner.md)).
+
 ## Where JetBrains tooling fit
 
 - PyCharm's formatter (`bin/format.sh` with the committed
@@ -158,7 +169,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (222 tests) runnable from the IDE.
+  unit-test suite (230 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and

@@ -7,7 +7,7 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
 > Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
-> cloud task merged as PR #1; zero dependencies, 222 unit tests.
+> cloud task merged as PR #1; zero dependencies, 230 unit tests.
 
 **30-second judge path:** live demo <https://nahidadahina.github.io/skyline-scout/> — or `python3 app.py`, open <http://127.0.0.1:8765>, read the tactical brief card, flip to self-scout, export the coach brief.
 
@@ -60,6 +60,7 @@ evidence, no recommendation invented), 311 cards:
 **Interactive Opponent Prep Desk (live demo, first section):** select any of 126 opponent × map matchups to view up to 3 evidence-qualified watchcards (311 total, 5 honest blanks), copy/print the prep sheet, or deep-link directly to a matchup — the headline workflow, usable in the browser, not just documented: [docs/prep-desk.md](docs/prep-desk.md).
 
 **Counterplay Board:** each watchcard becomes Observe / Verify / Discuss / Abandon-the-read prompts with manual, deep-linkable coach decisions (Monitor / Prepare contingency / Pass, default Undecided) exporting to a team brief with Passed cards excluded — evidence-backed observations, coach-selected responses, no auto-strategy: [docs/counterplay-board.md](docs/counterplay-board.md).
+**Opponent Map-Pool Prep Planner:** built on the 311 train-side watchcards, allocates 15-60 analyst minutes across an opponent's candidate maps — league-divergent and high-confidence (CI low >= 70%) prep before verify tasks, spread across maps, displaced tasks listed and unfillable minutes left unused, using a transparent, non-optimal time-budgeting heuristic — never a veto or map-strength claim — where holdout never selects tasks: [docs/prep-planner.md](docs/prep-planner.md).
 **Replacement audit:** over naive frequency, evidence ranking swaps 195/378 prep slots (107 wins, 5 losses on unseen series; 78/126 matchups improve, 4 worsen) and rejects specificity-first after opponent-specific reads held 50% vs 90.8% league-default: [docs/replacement-audit.md](docs/replacement-audit.md).
 
 **Blind placebo falsification:** shuffling holdout verdicts within each matchup 10,000 times, the evidence-ranking gain is +102 held vs placebo mean +0.07 (p99 +21, max +32, p=0.0001); a stricter opponent-swap test was inconclusive by construction and is disclosed: [docs/blind-placebo.md](docs/blind-placebo.md).
@@ -375,7 +376,7 @@ tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
 tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
-tests/                    222 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load)
+tests/                    230 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record
