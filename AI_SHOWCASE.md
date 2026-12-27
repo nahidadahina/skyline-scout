@@ -136,6 +136,19 @@ principle — **no tactical claim without visible evidence**.
     Three GPT-designed levers, three published rejections: the gate,
     not the proposer, decides what ships.
 
+12. **Round 22, cross-map habit vs same-map history.** GPT's first
+    choice (defense formation atlas, 15% self-estimated pass) was
+    rejected for sparsity; its fallback, Early Utility Load, asked
+    whether cross-map opening-spend habit predicts heavy opening
+    spend (>=6 attacking casts in 25s) beyond map norms and
+    same-map history, forecast +1.3pp / 18% pass. Implemented
+    verbatim: 3,444 holdout attack rounds, delta balanced accuracy
+    -0.71pp (CI [-1.72, 0.23]pp, placebo p=0.43) — the cross-map
+    term actively hurt. NO-SHIP, not retuned
+    ([docs/early-utility-load.md](docs/early-utility-load.md)).
+    Gemini narrative review compressed the four NO-SHIPs in the
+    README and moved the judge path above the evidence wall.
+
 ## Where JetBrains tooling fit
 
 - PyCharm's formatter (`bin/format.sh` with the committed
@@ -145,7 +158,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (208 tests) runnable from the IDE.
+  unit-test suite (213 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and

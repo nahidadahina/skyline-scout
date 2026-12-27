@@ -44,11 +44,8 @@
   <strong>2.251% lower relative log-loss</strong> (95% CI [1.984%, 2.535%]) on
   136,546 holdout casts — an adopted external experiment, caveats attached
   (<a href="docs/feature-model.md">docs/feature-model.md</a>).
-  The filter pays: same 3 prep slots per matchup, evidence-aware ranking validated
-  <strong>66.9%</strong> of reads vs <strong>40.0%</strong> naive, and 195 slot swaps produced
-  <strong>107 wins against 5 losses</strong> (blind placebo p=0.0001).
   Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air cloud task merged as PR #1;
-  zero dependencies, 208 unit tests.</p>
+  zero dependencies, 213 unit tests.</p>
 
   <ul class="big-numbers" aria-label="Headline numbers">
     <li class="big"><span class="num">66.9% vs 40.0%</span>
@@ -324,13 +321,16 @@
       (+5.8/100 matched cue rounds, only 30 rounds, 95% CI [-7.8, 20.6], placebo p=0.27):
       <strong>NO-SHIP</strong>, not recommended and not retuned
       (<a href="docs/handoff-cards.md">docs/handoff-cards.md</a>).</li>
-      <li><strong>Two more candidates were gated out.</strong> Opponent Utility Clock
+      <li><strong>Three more candidates were gated out.</strong> Opponent Utility Clock
       (team-specific 6-second opening windows vs league timing: +0.61pp, 95% CI
       [-0.92, 2.36]pp) and Opening Sector Recency (recency-weighted vs equal-weight
       sector prediction: +0.14pp, 95% CI [-0.75, 1.03]pp) both failed their
       predeclared ship gates: <strong>NO-SHIP</strong>, disclosed, not retuned
       (<a href="docs/utility-clock.md">docs/utility-clock.md</a> ·
-      <a href="docs/opening-sector-recency.md">docs/opening-sector-recency.md</a>).</li>
+      <a href="docs/opening-sector-recency.md">docs/opening-sector-recency.md</a>).
+      Early Utility Load (cross-map opening-spend habit) also failed,
+      delta balanced accuracy -0.71pp on 3,444 holdout attack rounds
+      (<a href="docs/early-utility-load.md">docs/early-utility-load.md</a>).</li>
       <li><strong>Synthetic sample is separate.</strong> The full local app
       (<code>python3 app.py</code>) preloads a clearly labelled synthetic dataset with fictional
       teams/maps so the pipeline runs offline; import a real telemetry CSV to scout for real.

@@ -7,7 +7,9 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
 > Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
-> cloud task merged as PR #1; zero dependencies, 208 unit tests.
+> cloud task merged as PR #1; zero dependencies, 213 unit tests.
+
+**30-second judge path:** live demo <https://nahidadahina.github.io/skyline-scout/> — or `python3 app.py`, open <http://127.0.0.1:8765>, read the tactical brief card, flip to self-scout, export the coach brief.
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
 mistake: **prepping for a habit that already moved.** Across the full
@@ -54,55 +56,20 @@ not win by recommending less: [docs/prep-budget.md](docs/prep-budget.md).
 Opponent watchcards turn that into a worksheet: 84/126 matchups get
 three evidence-qualified reads, 5 get an honest blank (insufficient
 evidence, no recommendation invented), 311 cards:
-[docs/watchcards.md](docs/watchcards.md).
+[docs/watchcards.md](docs/watchcards.md). Before a match, a coach opens one opponent-by-map worksheet — at most three evidence-ranked reads, each naming the ability and cast sector with its train n/N, Wilson CI low and league-default flag, plus an early-round/VOD check to run before prepping any counter; where evidence is thin, the sheet stays honestly blank.
 **Replacement audit:** over naive frequency, evidence ranking swaps 195/378 prep slots (107 wins, 5 losses on unseen series; 78/126 matchups improve, 4 worsen) and rejects specificity-first after opponent-specific reads held 50% vs 90.8% league-default: [docs/replacement-audit.md](docs/replacement-audit.md).
 
 **Blind placebo falsification:** shuffling holdout verdicts within each matchup 10,000 times, the evidence-ranking gain is +102 held vs placebo mean +0.07 (p99 +21, max +32, p=0.0001); a stricter opponent-swap test was inconclusive by construction and is disclosed: [docs/blind-placebo.md](docs/blind-placebo.md).
-**Opening Handoff Cards (GPT-proposed, tested, NO-SHIP):** an external
-GPT reviewer proposed a new decision — what two-step sequence to
-rehearse ("if they open with X, expect teammate Y from sector Z within
-5s") — with predeclared thresholds and ship gates, forecasting +2 to
-+7 extra hits per 100 matched cue rounds. Implemented exactly as
-specified (same player/game/3s clock-band baseline, one card max per
-team x map x side, train-frozen): only 7 cards froze across 252
-groups, holdout matched cue rounds were just 30 across 8 series, and
-the estimate (+5.8/100, 95% CI [-7.8, 20.6], placebo p=0.27,
-leave-one-series-out min -1.0) failed five of six ship gates. Verdict
-NO-SHIP: the cards are not recommended and the design was not retuned
-on this holdout: [docs/handoff-cards.md](docs/handoff-cards.md).
-**Opponent Utility Clock (GPT-proposed, tested, NO-SHIP):** when an
-opponent elects to use opening utility, do team-specific 6-second
-cast-initiation windows beat league-standard timings out of sample?
-119 clocks froze, 83 evaluated across 37 opponents (1,025 holdout
-observations): personalized coverage 75.8% vs league 75.2%, lift
-only +0.61pp (95% CI [-0.92, 2.36]pp) — opening casts overwhelmingly
-land in the first six seconds, so 61/83 personalized windows coincide
-with the league window. Failed the predeclared gates (lift >=8pp,
-CI lower >0, >=55% clocks beating league), suppressed rather than
-feeding coaches false precision, not retuned:
-[docs/utility-clock.md](docs/utility-clock.md). Timing conditional
-on the cast occurring from that sector; cast origin, not landing.
-**Opening Sector Recency (GPT-proposed, tested, NO-SHIP):** does the
-order of an opponent's last four opening utility origins (recency
-votes 4,3,2,1) predict the next opening sector better than
-equal-weighted frequency of the same four rounds? GPT forecast
-3,800–6,500 targets, lift −1.0 to +2.5pp, 12% pass chance. Pooled
-holdout: 4,969 eligible targets across 227 series, 708 prediction
-disagreements, recency accuracy 50.13% vs frequency 49.99% — lift
-only +0.14pp (95% whole-series cluster bootstrap CI
-[−0.75, 1.03]pp; within-half permutation placebo p=0.0005 against a
-structurally negative null, median −2.14pp, so order carries a
-trace of signal far below the predeclared ≥3pp usefulness bar).
-Failed the lift and CI gates, NO-SHIP, not retuned:
-[docs/opening-sector-recency.md](docs/opening-sector-recency.md).
+**Tested and held back — four NO-SHIPs.** Four GPT-proposed extensions were implemented as specified against predeclared ship gates, failed, and were not retuned or shipped:
+- **Opening Handoff Cards:** 7 cards, 30 matched cue rounds, +5.8/100 (95% CI [-7.8, 20.6], placebo p=0.27), failed 5 of 6 gates ([docs/handoff-cards.md](docs/handoff-cards.md)).
+- **Opponent Utility Clock:** personalized windows 75.8% vs league 75.2%, +0.61pp (CI [-0.92, 2.36]pp) against a >=8pp gate ([docs/utility-clock.md](docs/utility-clock.md)).
+- **Opening Sector Recency:** 50.13% vs 49.99%, +0.14pp (CI [-0.75, 1.03]pp) against a >=3pp usefulness bar ([docs/opening-sector-recency.md](docs/opening-sector-recency.md)).
+- **Early Utility Load:** cross-map opening-spend habit hurt out of sample, delta balanced accuracy -0.71pp (CI [-1.72, 0.23]pp, placebo p=0.43) on 3,444 holdout attack rounds ([docs/early-utility-load.md](docs/early-utility-load.md)).
 **JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + one
 JetBrains Air cloud task (PR #1 merged); the external GPT reviewer is
 credited for proposing the multi-feature experiment, implemented and
 verified here — evidence ledger in [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
-**30-second judge path:** `python3 app.py`, open
-<http://127.0.0.1:8765>, Team Nova on Harbor is preloaded — read the
-tactical brief card, flip to self-scout, export the coach brief.
 
 ## Live demo (static, real GRID aggregates)
 
@@ -114,12 +81,6 @@ round-replay scrubbing prototype (below), and a one-page
 (`index.html` + `demo/`) reading the committed aggregate JSON in `docs/`;
 no backend, no raw data.
 
-> **Enabling GitHub Pages (one-time, repo owner):** GitHub repo →
-> **Settings → Pages → Build and deployment → Source: Deploy from a
-> branch → Branch: `main`, folder: `/ (root)` → Save.** The demo then
-> serves at the URL above within a minute or two. (Root is used instead
-> of `/docs` so the existing `docs/` evidence files stay where they are;
-> `.nojekyll` keeps Pages from running Jekyll over the repo.)
 
 Local preview of the same page (needs HTTP so the browser can fetch the
 aggregate JSON — `file://` will not work):
@@ -411,7 +372,7 @@ tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
 tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
-tests/                    208 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency)
+tests/                    213 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

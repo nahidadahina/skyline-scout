@@ -1,0 +1,44 @@
+{
+ "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+ "design_credit": "External GPT reviewer (relay-claimed gpt-6.3-astra) proposed Early Utility Load, thresholds and ship gates after its first choice was rejected; implemented and verified here. Forecast: delta BA +1.3pp, 18% pass.",
+ "train_attack_rounds": 9552,
+ "holdout_attack_rounds": 4105,
+ "train_high_rate": 0.6559,
+ "mean_casts25_train": 7.531,
+ "method": "High = attacking casts in [0,25)s >=6; baseline map x segment + shrunk same-map deviation; challenger adds half cross-map deviation; threshold = train High rate; 10,000 series-cluster bootstrap; 2,000 cross-map identity permutations.",
+ "scored_holdout_rounds": 3444,
+ "distinct_holdout_series": 194,
+ "coverage": 0.839,
+ "ba_baseline": 0.5637,
+ "ba_challenger": 0.5566,
+ "delta_ba_pp": -0.713,
+ "ci95_pp": [
+  -1.715,
+  0.225
+ ],
+ "logloss_improvement_pct": -0.771,
+ "switch_coverage": 0.0889,
+ "switch_net_pp": -9.8,
+ "eligible_slices": 59,
+ "slice_positive_share": 0.0847,
+ "placebo_p": 0.4298,
+ "ship_gates": {
+  "holdout_rounds>=1000": true,
+  "delta_ba>=2.0pp": false,
+  "ci_lower>0.5pp": false,
+  "logloss_improvement>=2.5%": false,
+  "switch_coverage>=12%": false,
+  "switch_net>=12pp": false,
+  "slices>=40": true,
+  "slice_positive>=60%": false,
+  "placebo_p<=0.01": false,
+  "coverage>=65%": true
+ },
+ "verdict": "NO-SHIP",
+ "caveats": [
+  "Cast count is expenditure intensity, not landing spots, direction, or remaining utility; no win-rate claim.",
+  "Attacking team read from cast side within the half; halves with no casts contribute no rounds, so coverage is of observable attack rounds in eligible slices.",
+  "Challenger differs from baseline only by the cross-map habit term; a pass would show identity carries signal, not that absorb/contest posture wins rounds.",
+  "Bootstrap cohort is series with >=1 scored round; CI covers holdout sampling variation for this frozen rule."
+ ]
+}
