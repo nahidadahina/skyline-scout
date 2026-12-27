@@ -7,7 +7,7 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
 > Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
-> cloud task merged as PR #1; zero dependencies, 184 unit tests.
+> cloud task merged as PR #1; zero dependencies, 191 unit tests.
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
 mistake: **prepping for a habit that already moved.** Across the full
@@ -58,6 +58,18 @@ evidence, no recommendation invented), 311 cards:
 **Replacement audit:** over naive frequency, evidence ranking swaps 195/378 prep slots (107 wins, 5 losses on unseen series; 78/126 matchups improve, 4 worsen) and rejects specificity-first after opponent-specific reads held 50% vs 90.8% league-default: [docs/replacement-audit.md](docs/replacement-audit.md).
 
 **Blind placebo falsification:** shuffling holdout verdicts within each matchup 10,000 times, the evidence-ranking gain is +102 held vs placebo mean +0.07 (p99 +21, max +32, p=0.0001); a stricter opponent-swap test was inconclusive by construction and is disclosed: [docs/blind-placebo.md](docs/blind-placebo.md).
+**Opening Handoff Cards (GPT-proposed, tested, NO-SHIP):** an external
+GPT reviewer proposed a new decision — what two-step sequence to
+rehearse ("if they open with X, expect teammate Y from sector Z within
+5s") — with predeclared thresholds and ship gates, forecasting +2 to
++7 extra hits per 100 matched cue rounds. Implemented exactly as
+specified (same player/game/3s clock-band baseline, one card max per
+team x map x side, train-frozen): only 7 cards froze across 252
+groups, holdout matched cue rounds were just 30 across 8 series, and
+the estimate (+5.8/100, 95% CI [-7.8, 20.6], placebo p=0.27,
+leave-one-series-out min -1.0) failed five of six ship gates. Verdict
+NO-SHIP: the cards are not recommended and the design was not retuned
+on this holdout: [docs/handoff-cards.md](docs/handoff-cards.md).
 **JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + one
 JetBrains Air cloud task (PR #1 merged); the external GPT reviewer is
 credited for proposing the multi-feature experiment, implemented and
@@ -372,7 +384,8 @@ tools/expand_slices.py    26-slice expansion pipeline
 tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
-tests/                    184 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim)
+tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
+tests/                    191 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

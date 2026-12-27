@@ -1,0 +1,272 @@
+{
+ "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+ "design_credit": "External GPT reviewer (relay-claimed gpt-6.2-sol) proposed the lever, thresholds and ship gates; implemented and verified here. Pre-implementation forecast: +2 to +7 extra hits per 100 matched cue rounds, zero plausible.",
+ "method": "One card max per team x map x side over the 126 eligible slices, chronological split as corpus.py. Opportunity: first cast at/after freezetime end, unique timestamp, <30s. Hit: teammate casts Y (!= cue X) from sector Z within 5s. Baseline: other openings by same player, same game, same 3s clock band, reweighted to cue budget. Train gates: >=16 matched cue, >=20 matched other, >=4 overlap series, >=35% matched, P>=25%, delta>=8pp; freeze max N*delta. Holdout pooled once; series-block bootstrap 10,000; stratified placebo 9,999.",
+ "groups_considered": 252,
+ "cards_frozen": 7,
+ "cards": [
+  {
+   "team": "VISA KR\u00dc Blaze",
+   "map": "Haven",
+   "side": "attack",
+   "cue": "spycam",
+   "target_ability": "fault-line",
+   "target_zone": "Sector C3",
+   "train": {
+    "matched_cue": 20,
+    "matched_other": 31,
+    "cue_hits": 6,
+    "baseline_expected_hits": 0.375,
+    "all_cue": 20,
+    "matched_fraction": 1.0,
+    "overlap_series": 8,
+    "p": 0.3,
+    "baseline": 0.0187,
+    "delta": 0.2812
+   },
+   "holdout": {
+    "matched_cue": 7,
+    "matched_other": 1,
+    "cue_hits": 0,
+    "baseline_expected_hits": 0.0,
+    "all_cue": 7,
+    "matched_fraction": 1.0,
+    "overlap_series": 1,
+    "p": 0.0,
+    "baseline": 0.0,
+    "delta": 0.0
+   }
+  },
+  {
+   "team": "Akave Esports",
+   "map": "Haven",
+   "side": "attack",
+   "cue": "cyber-cage",
+   "target_ability": "flashpoint",
+   "target_zone": "Sector B3",
+   "train": {
+    "matched_cue": 18,
+    "matched_other": 28,
+    "cue_hits": 8,
+    "baseline_expected_hits": 0.0,
+    "all_cue": 18,
+    "matched_fraction": 1.0,
+    "overlap_series": 9,
+    "p": 0.4444,
+    "baseline": 0.0,
+    "delta": 0.4444
+   },
+   "holdout": {
+    "matched_cue": 4,
+    "matched_other": 3,
+    "cue_hits": 0,
+    "baseline_expected_hits": 0.0,
+    "all_cue": 5,
+    "matched_fraction": 0.8,
+    "overlap_series": 1,
+    "p": 0.0,
+    "baseline": 0.0,
+    "delta": 0.0
+   }
+  },
+  {
+   "team": "Leviatan",
+   "map": "Haven",
+   "side": "attack",
+   "cue": "spycam",
+   "target_ability": "shrouded-step",
+   "target_zone": "Sector B3",
+   "train": {
+    "matched_cue": 29,
+    "matched_other": 21,
+    "cue_hits": 8,
+    "baseline_expected_hits": 0.25,
+    "all_cue": 33,
+    "matched_fraction": 0.8788,
+    "overlap_series": 9,
+    "p": 0.2759,
+    "baseline": 0.0086,
+    "delta": 0.2672
+   },
+   "holdout": {
+    "matched_cue": 0,
+    "matched_other": 0,
+    "cue_hits": 0,
+    "baseline_expected_hits": 0,
+    "all_cue": 0,
+    "matched_fraction": 0.0,
+    "overlap_series": 0,
+    "p": 0.0,
+    "baseline": 0.0,
+    "delta": 0.0
+   }
+  },
+  {
+   "team": "Fusion",
+   "map": "Haven",
+   "side": "attack",
+   "cue": "cyber-cage",
+   "target_ability": "recon-bolt",
+   "target_zone": "Sector B3",
+   "train": {
+    "matched_cue": 20,
+    "matched_other": 62,
+    "cue_hits": 8,
+    "baseline_expected_hits": 4.5333,
+    "all_cue": 20,
+    "matched_fraction": 1.0,
+    "overlap_series": 11,
+    "p": 0.4,
+    "baseline": 0.2267,
+    "delta": 0.1733
+   },
+   "holdout": {
+    "matched_cue": 0,
+    "matched_other": 0,
+    "cue_hits": 0,
+    "baseline_expected_hits": 0,
+    "all_cue": 0,
+    "matched_fraction": 0.0,
+    "overlap_series": 0,
+    "p": 0.0,
+    "baseline": 0.0,
+    "delta": 0.0
+   }
+  },
+  {
+   "team": "SK Nebula",
+   "map": "Haven",
+   "side": "attack",
+   "cue": "spycam",
+   "target_ability": "curveball",
+   "target_zone": "Sector C3",
+   "train": {
+    "matched_cue": 23,
+    "matched_other": 20,
+    "cue_hits": 7,
+    "baseline_expected_hits": 0.0,
+    "all_cue": 23,
+    "matched_fraction": 1.0,
+    "overlap_series": 7,
+    "p": 0.3043,
+    "baseline": 0.0,
+    "delta": 0.3043
+   },
+   "holdout": {
+    "matched_cue": 5,
+    "matched_other": 8,
+    "cue_hits": 0,
+    "baseline_expected_hits": 0.25,
+    "all_cue": 5,
+    "matched_fraction": 1.0,
+    "overlap_series": 3,
+    "p": 0.0,
+    "baseline": 0.05,
+    "delta": -0.05
+   }
+  },
+  {
+   "team": "Wadadaa",
+   "map": "Ascent",
+   "side": "attack",
+   "cue": "shrouded-step",
+   "target_ability": "arc-rose",
+   "target_zone": "Sector A2",
+   "train": {
+    "matched_cue": 28,
+    "matched_other": 21,
+    "cue_hits": 20,
+    "baseline_expected_hits": 12.1667,
+    "all_cue": 28,
+    "matched_fraction": 1.0,
+    "overlap_series": 7,
+    "p": 0.7143,
+    "baseline": 0.4345,
+    "delta": 0.2798
+   },
+   "holdout": {
+    "matched_cue": 14,
+    "matched_other": 9,
+    "cue_hits": 8,
+    "baseline_expected_hits": 6.0,
+    "all_cue": 14,
+    "matched_fraction": 1.0,
+    "overlap_series": 3,
+    "p": 0.5714,
+    "baseline": 0.4286,
+    "delta": 0.1429
+   }
+  },
+  {
+   "team": "Teevee",
+   "map": "Haven",
+   "side": "attack",
+   "cue": "cyber-cage",
+   "target_ability": "dark-cover",
+   "target_zone": "Sector B3",
+   "train": {
+    "matched_cue": 20,
+    "matched_other": 21,
+    "cue_hits": 6,
+    "baseline_expected_hits": 1.9167,
+    "all_cue": 21,
+    "matched_fraction": 0.9524,
+    "overlap_series": 7,
+    "p": 0.3,
+    "baseline": 0.0958,
+    "delta": 0.2042
+   },
+   "holdout": {
+    "matched_cue": 0,
+    "matched_other": 0,
+    "cue_hits": 0,
+    "baseline_expected_hits": 0,
+    "all_cue": 0,
+    "matched_fraction": 0.0,
+    "overlap_series": 0,
+    "p": 0.0,
+    "baseline": 0.0,
+    "delta": 0.0
+   }
+  }
+ ],
+ "holdout_pooled": {
+  "matched_cue_rounds": 30,
+  "all_cue_rounds": 31,
+  "coverage": 0.9677,
+  "cue_hits": 8,
+  "baseline_expected_hits": 6.25,
+  "cue_precision": 0.2667,
+  "baseline_precision": 0.2083,
+  "extra_hits_per100": 5.833,
+  "ci95_per100": [
+   -7.843,
+   20.635
+  ],
+  "bootstrap_skipped_zero_denominator": 0,
+  "contributing_series": 8,
+  "cohort_series": 31,
+  "placebo": {
+   "p_value": 0.2687,
+   "median_per100": -1.944,
+   "p95_per100": 14.722
+  },
+  "leave_one_series_out_min_per100": -1.0
+ },
+ "ship_gates": {
+  "matched_cue_rounds>=100": false,
+  "contributing_series>=12": false,
+  "estimate>=5_per100": true,
+  "ci_lower>0": false,
+  "placebo_p<=0.05": false,
+  "leave_one_series_out>0": false
+ },
+ "verdict": "NO-SHIP",
+ "caveats": [
+  "Association, not causation: a card may capture a rehearsed team plan rather than a response to the opening cast.",
+  "Cast-origin sectors, not landing spots; setup casts before freezetime end are outside the opportunity definition.",
+  "Best-card selection inflates train estimates; only the frozen holdout estimate is reported as evidence.",
+  "CI describes holdout sampling variation for this fixed card portfolio, not retraining or unseen-team variation.",
+  "Comparison windows anchor at each round's own opener (symmetric 5s window, 3s band matched); GPT's suggested exact-time pseudo-cue variant was not used."
+ ]
+}

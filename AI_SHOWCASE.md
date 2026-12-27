@@ -13,7 +13,7 @@
 | Junie CLI tasks 2-6 | Junie, scoped per task | Cross-team comparison, corpus/expansion reviews, docs checker, replay core; suite to 76, each re-verified |
 | JetBrains Air | Entrant-run cloud task, only this repo authorized | Operator-profiling review, PR #1 merged, 76 -> 81 tests, no production bug claimed |
 | Human oversight | Entrant + agent review | AI claims accepted only after tests/numeric checks; collapsed habits and baseline caveats kept in-product |
-| External reviewers | GPT/Gemini panel (relay-claimed identities) | Reviewers, not the workflow engine: GPT proposed the multi-feature experiment; implementation, evaluation and caveats were done and documented here |
+| External reviewers | GPT/Gemini panel (relay-claimed identities) | Reviewers, not the workflow engine: GPT proposed the multi-feature experiment and the opening-handoff test; implementation, evaluation and caveats were done and documented here |
 
 Full ledger with per-task scope and test deltas: JETBRAINS_AI.md.
 
@@ -101,6 +101,20 @@ principle — **no tactical claim without visible evidence**.
    source is part of the workflow story: the panel's job was to find
    what we were missing, including a better experiment.
 
+9. **Letting the reviewer set the ship gate — and honouring NO-SHIP.**
+   Round 19, GPT led: it proposed Opening Handoff Cards (rehearse a
+   two-step sequence: opening cast X -> teammate Y from sector Z
+   within 5s, vs same-player/game/clock-band baseline), froze the
+   thresholds and six ship gates, and forecast +2..+7 extra hits per
+   100 matched cue rounds. We implemented it verbatim (catching and
+   fixing a baseline-bias bug in our own code before reporting):
+   7 cards froze over 252 groups, holdout estimate +5.8/100 — inside
+   the forecast — but on only 30 matched rounds / 8 series, 95% CI
+   [-7.8, 20.6], placebo p=0.27. Five of six gates failed, verdict
+   NO-SHIP, cards not recommended, no retuning on the holdout
+   ([docs/handoff-cards.md](docs/handoff-cards.md)). A workflow that
+   only ships wins is marketing; this one publishes its rejections.
+
 ## Where JetBrains tooling fit
 
 - PyCharm's formatter (`bin/format.sh` with the committed
@@ -110,7 +124,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (184 tests) runnable from the IDE.
+  unit-test suite (191 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and

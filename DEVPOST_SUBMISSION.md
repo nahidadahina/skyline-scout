@@ -18,7 +18,7 @@
 > signals, stability trade-off stated); adopted GPT-proposed multi-feature
 > model (docs/feature-model.md: hierarchical team-conditional vs
 > league-conditional +2.251% relative log-loss, 95% CI [1.984%, 2.535%],
-> 136,546 holdout casts, caveats stated); coach decision simulation (docs/coach-decision-sim.md: naive prep wastes 158 slots at 66.2% precision, evidence bar 31 at 88.1%, retrospective audit not coach feedback); JetBrains evidence chain front-loaded in AI_SHOWCASE/JETBRAINS_AI; fixed-budget prep backtest (docs/prep-budget.md: same 3 slots/matchup, evidence-aware validated yield 66.9% vs naive 40.0%, +27.0pp bootstrap CI [22.0,32.0]pp) + opponent watchcards (docs/watchcards.md: 84/126 three-read, 5 honest blank, 311 cards); replacement audit (docs/replacement-audit.md: 195 swaps, 107 wins vs 5 losses, specificity-first tested and rejected); blind placebo falsification (docs/blind-placebo.md: 10,000 within-matchup verdict shuffles, gain +102 held vs placebo mean +0.07, p=0.0001; stricter opponent-swap inconclusive by construction, disclosed); 184 tests; video v8 rendered (payoff-first cut, script in VIDEO_SCRIPT.md). Upload v8 (preferred over v7/v6; do not upload v4/v5) and swap the Devpost demo-video URL. The bullets below are the paste-ready
+> 136,546 holdout casts, caveats stated); coach decision simulation (docs/coach-decision-sim.md: naive prep wastes 158 slots at 66.2% precision, evidence bar 31 at 88.1%, retrospective audit not coach feedback); JetBrains evidence chain front-loaded in AI_SHOWCASE/JETBRAINS_AI; fixed-budget prep backtest (docs/prep-budget.md: same 3 slots/matchup, evidence-aware validated yield 66.9% vs naive 40.0%, +27.0pp bootstrap CI [22.0,32.0]pp) + opponent watchcards (docs/watchcards.md: 84/126 three-read, 5 honest blank, 311 cards); replacement audit (docs/replacement-audit.md: 195 swaps, 107 wins vs 5 losses, specificity-first tested and rejected); blind placebo falsification (docs/blind-placebo.md: 10,000 within-matchup verdict shuffles, gain +102 held vs placebo mean +0.07, p=0.0001; stricter opponent-swap inconclusive by construction, disclosed); 191 tests; opening handoff cards (docs/handoff-cards.md: GPT-proposed two-step sequence test, 7 cards frozen/252 groups, holdout +5.8/100 matched cue rounds but only 30 rounds, CI [-7.8,20.6], placebo p=0.27, NO-SHIP under predeclared gates, not retuned); video v8 rendered (payoff-first cut, script in VIDEO_SCRIPT.md). Upload v8 (preferred over v7/v6; do not upload v4/v5) and swap the Devpost demo-video URL. The bullets below are the paste-ready
 > text.
 > Category: **Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility
 > Placement & Operator Profiler**
@@ -45,7 +45,7 @@ impressions.
   (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
   **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
   Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
-  cloud task merged as PR #1; zero dependencies, 184 unit tests.
+  cloud task merged as PR #1; zero dependencies, 191 unit tests.
 - **Do-not-act audit (the headline):** the expensive scouting mistake
   is prepping for a habit that already moved. We froze 1,260 tendencies
   across 126 team×map slices and measured them unchanged on unseen
@@ -92,6 +92,14 @@ impressions.
   to prep, not less. Watchcards: 84/126 matchups get three
   evidence-qualified reads, 5 an honest blank (insufficient evidence),
   311 cards (docs/prep-budget.md, docs/watchcards.md). Replacement audit: 195 swapped slots, 107 wins vs 5 losses on unseen series, 78/126 matchups improve; specificity-first (opponent-fingerprint) ranking tested and rejected — different-zone qualified reads held 50% vs 90.8% league-default (docs/replacement-audit.md). Blind placebo: 10,000 verdict shuffles, +102 held vs placebo mean +0.07 (p=0.0001); opponent-swap inconclusive by construction, disclosed (docs/blind-placebo.md).
+- **Opening Handoff Cards (GPT-proposed, NO-SHIP):** what two-step
+  sequence to rehearse — after opening cast X, does a teammate cast Y
+  from sector Z within 5s more often than after other openings by the
+  same player/game/clock band? Predeclared gates, forecast +2..+7/100:
+  7 cards froze over 252 groups, holdout estimate +5.8 extra hits per
+  100 matched cue rounds but on only 30 rounds / 8 series (95% CI
+  [-7.8, 20.6], placebo p=0.27), failing five of six ship gates.
+  Reported as tested-and-rejected, not retuned (docs/handoff-cards.md).
 - Operator profiler: timing buckets, favourite angles, primary holder,
   aggression style (aggressive forward angles vs patient pixel angles).
   Optional `player`/`player_id` CSV data enables per-player profiles,
@@ -105,7 +113,7 @@ impressions.
 - Filters by opponent/map/side/player; strict CSV import for real
   telemetry (validation errors name line and field); JSON report,
   heatmap PNG with provenance footer, and printable coach-brief
-  exports. 184 unit tests.
+  exports. 191 unit tests.
 - **Real GRID validation:** our adapter maps the official GRID
   starter data onto the schema, validated on Sentinels / Lotus
   (14 series, 292 rounds, 5,182 events, incl. two series vs
