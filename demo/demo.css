@@ -189,3 +189,5 @@ code { overflow-wrap: anywhere; }
   #prep-desk { position: absolute; inset: 0; border: none; }
   .prep-controls, #prepStatus { display: none !important; }
 }
+.pd-decision { min-height: 36px; margin: 2px 2px 2px 8px; }
+.pd-chosen { outline: 2px solid var(--accent); font-weight: 800; }

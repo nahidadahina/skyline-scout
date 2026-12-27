@@ -45,7 +45,7 @@
   136,546 holdout casts — an adopted external experiment, caveats attached
   (<a href="docs/feature-model.md">docs/feature-model.md</a>).
   Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air cloud task merged as PR #1;
-  zero dependencies, 219 unit tests.</p>
+  zero dependencies, 222 unit tests.</p>
 
   <ul class="big-numbers" aria-label="Headline numbers">
     <li class="big"><span class="num">66.9% vs 40.0%</span>
@@ -103,9 +103,16 @@
       <button type="button" id="prepPrint" class="retry-btn">Print</button>
       <button type="button" id="prepShare" class="retry-btn">Copy deep link</button>
       <button type="button" id="prepBlankExample" class="retry-btn">See an abstention example</button>
+      <button type="button" id="prepBrief" class="retry-btn">Copy team brief</button>
     </div>
     <p class="meta" id="prepStatus" role="status">Loading prep desk…</p>
     <div id="prepSheet" aria-live="polite"></div>
+    <div id="prepBoard" aria-live="polite"></div>
+    <p class="meta"><strong>Counterplay Board:</strong> each watchcard becomes Observe / Verify /
+    Discuss / Abandon-the-read prompts with manual, deep-linkable coach decisions
+    (Monitor, Prepare contingency, or Pass; default Undecided) that export to a clean team
+    brief with Passed cards excluded. Decisions are 100% manual and coach-owned, not
+    algorithmic recommendations; cast origin only — verify in VOD first.</p>
   </section>
 
   <section class="card" id="tendencies" aria-labelledby="tendencies-h">

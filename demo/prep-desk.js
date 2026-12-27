@@ -80,11 +80,77 @@ function pdRender(ws) {
   return html;
 }
 
+/* Counterplay Board (round 24, GPT-designed, Gemini narrative placement).
+   Coach-owned decision layer over the same watchcards: Observe / Verify /
+   Discuss / Abandon-the-read, manual Monitor / Prepare contingency / Pass
+   (default Undecided — never an algorithmic recommendation). */
+const PD_DECISIONS = { u: "Undecided", m: "Monitor", p: "Prepare contingency", x: "Pass" };
+
+function pdBoardBlocks(c) {
+  const discuss = c.distinctiveness === "different from league modal zone"
+    ? "Opponent-specific signal: discuss a conditional response for this cast origin, rehearsed only if the VOD check confirms recurrence."
+    : c.distinctiveness === "no league baseline"
+    ? "Distinctiveness unknown: discuss information gathering first; do not build a counter on this read alone."
+    : "League-default zone: generic prep covers it — discuss only whether your default already answers it before spending a slot.";
+  return {
+    observe: `${c.watch} (${c.evidence}).`,
+    verify: c.check,
+    discuss,
+    abandon: "Abandon the read if the cast origin does not recur in VOD, or current-round information contradicts it. Cast origin only — not the landing spot, not intent.",
+  };
+}
+
+function pdBoardHtml(ws, decisions) {
+  if (!ws.cards.length)
+    return `<h3>Counterplay Board</h3><p class="prep-withheld">No board to build: this matchup ships an honest blank, so there is nothing to decide on.</p>`;
+  const active = decisions.filter((d) => d !== "x").length;
+  let html = `<h3>Counterplay Board <span class="hint">${active} of ${ws.cards.length} priorities active — evidence-backed observations, coach-selected responses</span></h3>`;
+  html += ws.cards.map((c, i) => {
+    const b = pdBoardBlocks(c);
+    const btns = ["m", "p", "x"].map((k) =>
+      `<button type="button" class="retry-btn pd-decision${decisions[i] === k ? " pd-chosen" : ""}" data-slot="${i}" data-decision="${k}" aria-pressed="${decisions[i] === k}">${PD_DECISIONS[k]}</button>`).join(" ");
+    return `<article class="prep-card pd-board-card">
+      <div class="prep-card-head"><span class="prep-slot">Priority ${i + 1}</span>
+        <strong>${pdEsc(c.side)} ${pdEsc(c.ability)}</strong>
+        <span class="prep-zone">cast from ${pdEsc(c.zone)}</span>
+        <span class="prep-share">${pdPct(c.train_share)}</span></div>
+      <dl class="prep-fields">
+        <dt>Observe</dt><dd>${pdEsc(b.observe)}</dd>
+        <dt>Verify</dt><dd>${pdEsc(b.verify)}</dd>
+        <dt>Discuss</dt><dd>${pdEsc(b.discuss)}</dd>
+        <dt>Abandon the read if</dt><dd>${pdEsc(b.abandon)}</dd>
+        <dt>Decision</dt><dd><strong>${PD_DECISIONS[decisions[i]]}</strong> (manual, coach-owned) ${btns}</dd>
+      </dl></article>`;
+  }).join("");
+  return html;
+}
+
+function pdBriefText(ws, decisions, url) {
+  const lines = [`SKYLINE SCOUT TEAM BRIEF | ${ws.team} — ${ws.map}`, ""];
+  if (!ws.cards.length) {
+    lines.push("Honest blank: no qualified watchcards for this matchup (0 of 3). Nothing to prep; do not pad.");
+  }
+  ws.cards.forEach((c, i) => {
+    if (decisions[i] === "x") return; /* Passed cards are excluded */
+    const b = pdBoardBlocks(c);
+    lines.push(`#${i + 1} [${PD_DECISIONS[decisions[i]]}] ${c.side} ${c.ability} — cast from ${c.zone}`);
+    lines.push(`OBSERVE: ${b.observe}`);
+    lines.push(`VERIFY: ${b.verify}`);
+    lines.push(`DISCUSS: ${b.discuss}`);
+    lines.push(`ABANDON IF: ${b.abandon}`);
+    lines.push("");
+  });
+  lines.push("Decisions are manual and coach-owned, not algorithmic recommendations. Cast origin only; verify in VOD first.");
+  if (url) lines.push(url);
+  return lines.join("\n");
+}
+
 async function pdInit() {
   const teamSel = document.getElementById("prepTeam");
   const mapSel = document.getElementById("prepMap");
   const out = document.getElementById("prepSheet");
   const status = document.getElementById("prepStatus");
+  const board = document.getElementById("prepBoard");
   if (!teamSel || !mapSel || !out) return;
   let data;
   try {
@@ -112,22 +178,42 @@ async function pdInit() {
   function current() {
     return sheets.find((w) => w.team === teamSel.value && w.map === mapSel.value);
   }
+  let decisions = ["u", "u", "u"];
+  const dParam = params.get("d") || "";
+  if (/^[mpxu]{1,3}$/.test(dParam)) decisions = dParam.padEnd(3, "u").split("");
   function deepLink() {
-    return location.origin + location.pathname +
+    let u = location.origin + location.pathname +
       "?team=" + encodeURIComponent(teamSel.value) +
-      "&map=" + encodeURIComponent(mapSel.value) + "#prep-desk";
+      "&map=" + encodeURIComponent(mapSel.value);
+    if (decisions.some((d) => d !== "u")) u += "&d=" + decisions.join("");
+    return u + "#prep-desk";
   }
   function show(push) {
     const ws = current();
     if (!ws) return;
     map = ws.map;
     out.innerHTML = pdRender(ws);
+    if (board) board.innerHTML = pdBoardHtml(ws, decisions);
     if (push) history.replaceState(null, "", deepLink());
     status.textContent = `${ws.team} on ${ws.map}: ${ws.cards.length} of 3 prep slots filled.`;
   }
   fillMaps(); show(false);
-  teamSel.addEventListener("change", () => { fillMaps(); show(true); });
-  mapSel.addEventListener("change", () => show(true));
+  teamSel.addEventListener("change", () => { decisions = ["u", "u", "u"]; fillMaps(); show(true); });
+  mapSel.addEventListener("change", () => { decisions = ["u", "u", "u"]; show(true); });
+  if (board) board.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".pd-decision");
+    if (!btn) return;
+    const slot = Number(btn.dataset.slot);
+    decisions[slot] = decisions[slot] === btn.dataset.decision ? "u" : btn.dataset.decision;
+    show(true);
+    status.textContent = `Priority ${slot + 1}: ${PD_DECISIONS[decisions[slot]]} (manual decision, saved in the deep link).`;
+  });
+  const briefBtn = document.getElementById("prepBrief");
+  if (briefBtn) briefBtn.addEventListener("click", async () => {
+    const text = pdBriefText(current(), decisions, deepLink());
+    try { await navigator.clipboard.writeText(text); status.textContent = "Team brief copied (Passed cards excluded) ✓"; }
+    catch { status.textContent = text; }
+  });
 
   document.getElementById("prepBlankExample").addEventListener("click", () => {
     const blank = sheets.find((w) => !w.cards.length);
@@ -152,4 +238,4 @@ async function pdInit() {
 }
 
 if (typeof document !== "undefined") pdInit();
-if (typeof module !== "undefined") module.exports = { pdSheetText, pdRender, pdDistinctLabel };
+if (typeof module !== "undefined") module.exports = { pdSheetText, pdRender, pdDistinctLabel, pdBoardHtml, pdBriefText, pdBoardBlocks, PD_DECISIONS };
