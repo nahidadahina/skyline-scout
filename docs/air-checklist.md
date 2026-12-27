@@ -322,6 +322,17 @@ any bug found and fixed, and the exact test command output.
 
 ## Task 2 — substantive production feature (next Air run)
 
+> **Final prompt confirmed 2026-12-27:** the prompt below is the final
+> version — copy the whole `text` block and paste it into the Air task
+> as-is, no edits needed. Verified against the current repo:
+> `analysis.zone_tendencies` and `analysis.analyze` exist with the
+> signatures the prompt assumes, `shrunk_share` /
+> `rank_tendencies_shrunk` / `tendencies_shrunk` do not exist yet (the
+> task adds them), and the suite is currently **230 tests** (the prompt
+> asks the agent to record the count itself, so no number is stale).
+> Repository `nahidadahina/skyline-scout`, branch `main`, agent Junie,
+> GitHub access already restricted to this repo from task 1.
+
 Why this one: the first Air PR only added tests. This task ships a
 real, user-visible production improvement that the corpus analysis
 motivated: raw tendency shares over-rank thin samples (a 3/3 habit
