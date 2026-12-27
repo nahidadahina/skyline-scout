@@ -1,4 +1,4 @@
-# Evidence index (round 33)
+# Evidence index (round 35)
 
 One row per headline claim: exact claim, source, locator, verification,
 caveat. Aggregates only — GRID raw data is not in this repo (licence).
@@ -27,8 +27,11 @@ below is coach feedback; the simulated panel is AI-simulated.
 | E18 | Sequence tendencies NO-SHIP validity (plant artifact) | [operator-sequence.md](operator-sequence.md) | `tests/test_operator_sequence.py` | apparent gain invalidated, not cited |
 | E19 | JetBrains: PyCharm, Junie 6 tasks, Air PR #1 + PR #2 | [../JETBRAINS_AI.md](../JETBRAINS_AI.md), [jetbrains-depth.md](jetbrains-depth.md) | `tests/test_jetbrains_depth.py` | config evidence, not claimed GUI execution |
 | E20 | Hero 38 words, Freeze/Test/Spend, 3 numbers | [hero-restructure.md](hero-restructure.md) | `tests/test_hero.py` | presentation only |
-| E21 | Video v9 script 350-390 words, beats E3/E7-E15/E19 | [../VIDEO_SCRIPT.md](../VIDEO_SCRIPT.md) | `tests/test_evidence_index_ci_video.py` | script only; v8-pro2 remains uploaded video |
+| E21 | Video v9 script 350-390 words, beats E3/E7-E15/E19 | [../VIDEO_SCRIPT.md](../VIDEO_SCRIPT.md) | `tests/test_evidence_index_ci_video.py` | v9 rendered and uploaded by entrant |
 | E22 | CI: unittest + check_docs on push/PR, zero deps |  [ci-workflow.yml](ci-workflow.yml) template; live path `.github/workflows/ci.yml` | workflow file + local run | push blocked 403 workflow permission; not live, no green claim |
+| E23 | Frame replay 60fps canvas interpolation of 2s bins, fps/p95 readout | `demo/frame-replay.js`, [replay-aggregate.json](replay-aggregate.json) | `tests/test_tech_levers.py` (Node) | interpolated aggregate, not a real round |
+| E24 | SSE stream seq/cursor/Last-Event-ID resume, 1000 events, 10 reconnects no dup/gap | `app.py` `/api/stream`, `demo/stream-client.js` | `tests/test_tech_levers.py` | local server only; sample/uploaded dataset replay |
+| E25 | Aim distance sweep 0-6000, plateau 1000-3000, 2000 frozen | [aim-sweep.md](aim-sweep.md), `aim-sweep.json` | `tests/test_tech_levers.py` | sensitivity validation, not tuning; not landing spot |
 
 Reproduce locally: `python3 -m unittest discover -s tests` and
 `python3 tools/check_docs.py`.

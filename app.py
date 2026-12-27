@@ -7,6 +7,7 @@ No third-party packages, no API keys, works fully offline at a booth.
 from __future__ import annotations
 
 import json
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -41,8 +42,67 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _stream(self, query: dict) -> None:
+        """SSE realtime event stream: replay dataset events in seq order.
+
+        GET /api/stream?cursor=N&limit=M&interval_ms=K
+        Resumes after cursor (or Last-Event-ID header); each event has
+        a monotonic seq id so reconnects lose/duplicate nothing.
+        """
+        try:
+            cursor = int(query.get("cursor", [self.headers.get(
+                "Last-Event-ID", "0")])[0])
+            limit = int(query.get("limit", ["0"])[0])
+            interval_ms = int(query.get("interval_ms", ["50"])[0])
+        except ValueError:
+            self._json({"error": "cursor/limit/interval_ms must be ints"},
+                       400)
+            return
+        if cursor < 0 or limit < 0 or not 0 <= interval_ms <= 1000:
+            self._json({"error": "cursor>=0, limit>=0, "
+                                  "0<=interval_ms<=1000"}, 400)
+            return
+        events = Handler.events
+        start = min(cursor, len(events))
+        end = len(events) if limit == 0 else min(len(events),
+                                                  start + limit)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("X-Accel-Buffering", "no")
+        self.end_headers()
+        try:
+            self.wfile.write(b"retry: 1000\n\n")
+            for seq in range(start, end):
+                e = events[seq]
+                payload = {"seq": seq + 1, "match_id": e.match_id,
+                           "round_no": e.round_no, "team": e.team,
+                           "map": e.map_name, "side": e.side,
+                           "event_type": e.event_type,
+                           "ability": e.ability, "player": e.player,
+                           "x": e.x, "y": e.y,
+                           "round_time_s": e.round_time_s,
+                           "zone": e.zone,
+                           "dataset": Handler.dataset_label}
+                frame = (f"id: {seq + 1}\nevent: scout\n"
+                         f"data: {json.dumps(payload)}\n\n")
+                self.wfile.write(frame.encode())
+                self.wfile.flush()
+                if interval_ms:
+                    time.sleep(interval_ms / 1000.0)
+            done = {"sent": end - start, "next_cursor": end,
+                    "total": len(events)}
+            self.wfile.write(
+                f"event: done\ndata: {json.dumps(done)}\n\n".encode())
+            self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # client disconnected; resume via cursor/Last-Event-ID
+
     def do_GET(self) -> None:  # noqa: N802 (http.server API)
         parsed = urlparse(self.path)
+        if parsed.path == "/api/stream":
+            self._stream(parse_qs(parsed.query))
+            return
         if parsed.path == "/api/report":
             q = parse_qs(parsed.query)
             try:

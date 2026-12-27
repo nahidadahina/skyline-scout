@@ -409,6 +409,20 @@
     <input type="range" id="replaySlider" min="0" max="100" step="0.1" value="0"
            aria-describedby="replayCount" disabled>
     <p class="meta" id="replayCount" role="status">Aggregate density will appear here once loaded.</p>
+    <h3>Frame replay (60fps canvas, interpolated aggregate)</h3>
+    <p class="meta" id="frameStatus" role="status">Loading frame replay…</p>
+    <button type="button" id="framePlay" class="retry-btn" aria-pressed="false" disabled>Play</button>
+    <canvas id="frameCanvas" width="900" height="560" style="max-width:100%;height:auto;display:block" role="img"
+      aria-label="Canvas frame replay interpolating 2-second aggregate cast-density bins; interpolated aggregate, not a real round"></canvas>
+    <p class="meta">Smoothstep interpolation between 2s bins at display refresh rate, with live fps/p95 frame-time readout.
+    <strong>Interpolated aggregate — not a real round</strong>, no player movement, cast origin only.</p>
+    <h3>Realtime event stream (local server)</h3>
+    <p class="meta">Run <code>python3 app.py</code>, then connect: Server-Sent Events replay the dataset with monotonic
+    sequence ids and cursor resume (<code>GET /api/stream?cursor=N&amp;interval_ms=K</code>, <code>Last-Event-ID</code> honoured) —
+    reconnects lose and duplicate nothing.</p>
+    <button type="button" id="streamBtn" class="retry-btn">Connect stream</button>
+    <p class="meta" id="streamStatus" role="status">Stream idle (needs the local Python server; the static demo has no backend).</p>
+    <ol id="streamEvents" class="replay-events"></ol>
     <div class="replay-layout">
       <div id="replayGrid" class="replay-grid" role="img"
            aria-label="3 by 3 sector grid; aggregate mode shows cumulative cast counts per sector, real-round mode shows cast-position dots"></div>
@@ -484,5 +498,7 @@ still stand; tendency cards and the validation table need JS to render from the 
 <script src="demo/prep-planner.js"></script>
 <script src="demo/blind-challenge.js"></script>
 <script src="demo/aim-operator.js"></script>
+<script src="demo/frame-replay.js"></script>
+<script src="demo/stream-client.js"></script>
 </body>
 </html>

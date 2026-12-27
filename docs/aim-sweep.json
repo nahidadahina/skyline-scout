@@ -1,0 +1,163 @@
+{
+  "design": "Sensitivity validation only; 2000 units frozen before sweep, not retuned. Same 126 slices/holdout/models as aim-spike. Aim target sector, not landing spot.",
+  "distances": [
+    0,
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000
+  ],
+  "curve": [
+    {
+      "distance_units": 0,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 1.634546835818088,
+      "aim_log_loss": 1.634546835818088,
+      "relative_log_loss_improvement": 0.0,
+      "baseline_top1": 0.36708833072071745,
+      "aim_top1": 0.36708833072071745,
+      "target_differs_share": 0.0
+    },
+    {
+      "distance_units": 500,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 1.6517039343307427,
+      "aim_log_loss": 1.621451412106825,
+      "relative_log_loss_improvement": 0.018315947304548677,
+      "baseline_top1": 0.35500710874557984,
+      "aim_top1": 0.36399693777113484,
+      "target_differs_share": 0.12277350442929533
+    },
+    {
+      "distance_units": 1000,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 1.7342923731473887,
+      "aim_log_loss": 1.6121199464872522,
+      "relative_log_loss_improvement": 0.07044511557092208,
+      "baseline_top1": 0.3257190769567278,
+      "aim_top1": 0.36791950712697313,
+      "target_differs_share": 0.2564179213298822
+    },
+    {
+      "distance_units": 1500,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 1.8464947613639937,
+      "aim_log_loss": 1.6294481873806408,
+      "relative_log_loss_improvement": 0.11754518806380042,
+      "baseline_top1": 0.29837045678247237,
+      "aim_top1": 0.36813823776019833,
+      "target_differs_share": 0.3631876344282017
+    },
+    {
+      "distance_units": 2000,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 1.9963106708995781,
+      "aim_log_loss": 1.6679596392670009,
+      "relative_log_loss_improvement": 0.16447892425712257,
+      "baseline_top1": 0.2688782764026102,
+      "aim_top1": 0.3539280376216689,
+      "target_differs_share": 0.46348292078305564
+    },
+    {
+      "distance_units": 2500,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 2.229748445892271,
+      "aim_log_loss": 1.734779293109957,
+      "relative_log_loss_improvement": 0.22198430217281473,
+      "baseline_top1": 0.23232109656957456,
+      "aim_top1": 0.3299259961357588,
+      "target_differs_share": 0.5736867048230104
+    },
+    {
+      "distance_units": 3000,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 2.4999447678639974,
+      "aim_log_loss": 1.7970711780443644,
+      "relative_log_loss_improvement": 0.2811556474586365,
+      "baseline_top1": 0.1983376471874886,
+      "aim_top1": 0.31145054864933835,
+      "target_differs_share": 0.6813459224964457
+    },
+    {
+      "distance_units": 3500,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 2.7893111362894856,
+      "aim_log_loss": 1.836652178269512,
+      "relative_log_loss_improvement": 0.34153915123547657,
+      "baseline_top1": 0.15960045204330867,
+      "aim_top1": 0.2921293427144472,
+      "target_differs_share": 0.7866793044365863
+    },
+    {
+      "distance_units": 4000,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 3.078925937987398,
+      "aim_log_loss": 1.8663216839317924,
+      "relative_log_loss_improvement": 0.3938400203443181,
+      "baseline_top1": 0.129568736101491,
+      "aim_top1": 0.2817031825307134,
+      "target_differs_share": 0.8609966825853961
+    },
+    {
+      "distance_units": 4500,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 3.3167607395838115,
+      "aim_log_loss": 1.8809941685259464,
+      "relative_log_loss_improvement": 0.43288216539792546,
+      "baseline_top1": 0.11206299442236885,
+      "aim_top1": 0.27733586088731726,
+      "target_differs_share": 0.8969997448142613
+    },
+    {
+      "distance_units": 5000,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 3.5558254363211894,
+      "aim_log_loss": 1.8876005559947735,
+      "relative_log_loss_improvement": 0.4691526370463055,
+      "baseline_top1": 0.09837045678247239,
+      "aim_top1": 0.2771098392329846,
+      "target_differs_share": 0.9125587838576793
+    },
+    {
+      "distance_units": 5500,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 3.765331520023198,
+      "aim_log_loss": 1.8779800776202629,
+      "relative_log_loss_improvement": 0.5012444275799937,
+      "baseline_top1": 0.0891983522292297,
+      "aim_top1": 0.2851226714301338,
+      "target_differs_share": 0.9218256716853195
+    },
+    {
+      "distance_units": 6000,
+      "holdout_casts": 137155,
+      "baseline_log_loss": 3.9285978781916837,
+      "aim_log_loss": 1.8558897539689136,
+      "relative_log_loss_improvement": 0.5275948795189058,
+      "baseline_top1": 0.08173963763625096,
+      "aim_top1": 0.29245014764317745,
+      "target_differs_share": 0.9282636433232474
+    }
+  ],
+  "frozen_distance": 2000,
+  "frozen_row": {
+    "distance_units": 2000,
+    "holdout_casts": 137155,
+    "baseline_log_loss": 1.9963106708995781,
+    "aim_log_loss": 1.6679596392670009,
+    "relative_log_loss_improvement": 0.16447892425712257,
+    "baseline_top1": 0.2688782764026102,
+    "aim_top1": 0.3539280376216689,
+    "target_differs_share": 0.46348292078305564
+  },
+  "plateau_1000_3000_min_relative_improvement": 0.07044511557092208,
+  "interpretation": "Relative improvement is NOT comparable across distances: the label itself moves, so the cast-sector baseline degrades mechanically as distance grows (52.76% at 6000 is label drift, not better prediction). Comparable columns are aim log-loss (minimum near 1000 units, 1.6121) and aim top-1 (peak near 1500, 36.81%). Frozen 2000 (1.6680, 35.39%) sits inside the useful plateau; 2000 stays frozen, not retuned to 1000/1500."
+}

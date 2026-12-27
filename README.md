@@ -7,9 +7,11 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
 > Built with PyCharm, six scoped Junie CLI tasks and two JetBrains Air
-> cloud tasks merged as PR #1 and PR #2; zero dependencies, 296 unit tests.
+> cloud tasks merged as PR #1 and PR #2; zero dependencies, 301 unit tests.
 
-**30-second judge path:** live demo <https://nahidadahina.github.io/skyline-scout/> — or `python3 app.py`, open <http://127.0.0.1:8765>, read the tactical brief card, flip to self-scout, export the coach brief.
+**30-second judge path:** [live demo](https://nahidadahina.github.io/skyline-scout/) (Prep Desk → Blind Prep Challenge → frame replay) · [evidence index E1–E25](docs/evidence-index.md) · [gallery pack](docs/gallery/README.md) — or `python3 app.py`, open <http://127.0.0.1:8765>.
+
+![Fixed-budget payoff: 66.9% vs 40.0%](docs/gallery/01-payoff-66-9-vs-40.png)
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
 mistake: **prepping for a habit that already moved.** Across the full
@@ -65,7 +67,8 @@ evidence, no recommendation invented), 311 cards:
 **Aim target-sector + self-scout + JetBrains depth (round 30):** projecting cast position along the horizontal aim vector by a predeclared 2,000 game units predicts the aim target sector on 137,155 holdout casts with 16.45% lower log-loss and +8.50pp top-1 versus the cast-sector baseline (bootstrap CI [15.89%, 17.02%]) — an aim projection, not a landing spot: [docs/aim-spike.md](docs/aim-spike.md). Cloud9/GC self-scout flags 23 held tendencies across 5 squads, 20 of them league-default generic predictability and only 3 team-specific, descriptive not proof of exploitable weakness: [docs/self-scout.md](docs/self-scout.md). Repository-native JetBrains scaffolding (`.junie/guidelines.md`, shared `.run/` configs, HTTP Client requests) with curl-verified valid 200 / invalid 400 `/api/report` responses — configuration evidence, not a claimed PyCharm GUI/Junie execution: [docs/jetbrains-depth.md](docs/jetbrains-depth.md).
 **AI-simulated coach review panel:** four AI models role-played coach/analyst/IGL personas (trust 5.5–6/10, triage not match calls, unanimous top fix: official callouts + VOD links). **AI-simulated, not real coach feedback**, not testimonials: [docs/simulated-coach-review.md](docs/simulated-coach-review.md).
 
-**Evidence index + CI + video v9 script (round 33):** every headline claim mapped to source, verification and caveat in [docs/evidence-index.md](docs/evidence-index.md); CI workflow template in docs/ci-workflow.yml (live push blocked by GitHub App workflow permission, not yet active); v9 narration script (366 words, script only, uploaded video remains v8-pro2) in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md).
+**Tech levers (round 35):** 60fps canvas frame replay smoothstep-interpolating 2s aggregate bins with live fps/p95 readout (interpolated aggregate, not a real round; `demo/frame-replay.js`); realtime SSE event stream (`GET /api/stream?cursor=N&interval_ms=K`, monotonic seq ids, `Last-Event-ID` resume, 1,000-event + 10-reconnect no-dup/no-gap tested); aim projection distance sensitivity sweep 0–6000 units on the same holdout (2000 frozen, plateau validation, not tuning; [docs/aim-sweep.md](docs/aim-sweep.md)).
+**Evidence index + CI + video v9 (round 33):** every headline claim mapped to source, verification and caveat in [docs/evidence-index.md](docs/evidence-index.md); CI workflow template in docs/ci-workflow.yml (live push blocked by GitHub App workflow permission, not yet active); v9 video (366-word script, rendered and uploaded by the entrant) in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md).
 **First-screen narrative (round 32):** hero conclusion cut to 38 words, three-step Freeze → Test unseen → Spend 3 slots workflow, three prominent numbers, and a differentiation table versus a naive frequency report; full audit story one click away in a collapsed section. Gates enforced by tests: [docs/hero-restructure.md](docs/hero-restructure.md).
 **Blind Prep Challenge (live demo):** 3 rounds, two same-ability frozen tendencies matched on train evidence — one held, one collapsed on unseen series; spend the prep slot on train evidence alone, then see the holdout. 12 curated pairs (6 maps, 17 teams), naive heuristics 50% on the manifest; retrospectively curated, honor-system blind, not prevalence or coach validation: [docs/blind-challenge.md](docs/blind-challenge.md).
 **Replacement audit:** over naive frequency, evidence ranking swaps 195/378 prep slots (107 wins, 5 losses on unseen series; 78/126 matchups improve, 4 worsen) and rejects specificity-first after opponent-specific reads held 50% vs 90.8% league-default: [docs/replacement-audit.md](docs/replacement-audit.md).
@@ -76,8 +79,8 @@ evidence, no recommendation invented), 311 cards:
 - **Opponent Utility Clock:** personalized windows 75.8% vs league 75.2%, +0.61pp (CI [-0.92, 2.36]pp) against a >=8pp gate ([docs/utility-clock.md](docs/utility-clock.md)).
 - **Opening Sector Recency:** 50.13% vs 49.99%, +0.14pp (CI [-0.75, 1.03]pp) against a >=3pp usefulness bar ([docs/opening-sector-recency.md](docs/opening-sector-recency.md)).
 - **Early Utility Load:** cross-map opening-spend habit hurt out of sample, delta balanced accuracy -0.71pp (CI [-1.72, 0.23]pp, placebo p=0.43) on 3,444 holdout attack rounds ([docs/early-utility-load.md](docs/early-utility-load.md)).
-**JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + one
-JetBrains Air cloud task (PR #1 merged); the external GPT reviewer is
+**JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + two
+JetBrains Air cloud tasks (PR #1 and PR #2 merged); the external GPT reviewer is
 credited for proposing the multi-feature experiment, implemented and
 verified here — evidence ledger in [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
@@ -136,7 +139,7 @@ python3 -m http.server 8000
 
 ![Utility heatmap evidence](docs/heatmap-evidence.svg)
 
-Demo video v8-pro2 (payoff-first cut, professional narration) is uploaded, public on YouTube (youtu.be/sUrdp_GPAf0) and linked from the submitted Devpost entry; script in VIDEO_SCRIPT.md.
+Demo video v9 (payoff-first cut, professional narration, new-feature beats) is uploaded by the entrant and linked from the Devpost entry; script in VIDEO_SCRIPT.md.
 JetBrains + AI workflow evidence: [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
 ## Run it (zero dependencies)
@@ -383,7 +386,7 @@ tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
 tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
-tests/                    296 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
+tests/                    301 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record
