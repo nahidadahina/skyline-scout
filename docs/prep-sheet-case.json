@@ -1,0 +1,475 @@
+{
+  "source": "committed aggregates only (grid-corpus-summary, prep-budget, watchcards, callout-evidence); no raw GRID data",
+  "mode": "three-slot",
+  "predeclared_rule": {
+    "sort": "stable opponent x map ID: (numeric team_id, map, team)",
+    "k3_reconstructible": "10 candidates; naive top-3 by train share; Skyline sheet = evidence-qualified watchcards (train Wilson CI low >= 50%, train n >= 12, ranked by CI low, non-redundant, max 3, blanks retained) matching docs/watchcards.json; global K=3 totals match docs/prep-budget.json",
+    "replacement": ">=1 swapped-in and >=1 swapped-out slot",
+    "holdout_floor": "every naive slot and filled Skyline slot has holdout_sample >= 12",
+    "references": "highlighted swapped-in card has matching callout entry with representative (modal callout) and counterexample (other callout) references; every filled Skyline card has a representative reference",
+    "highlight_pairing": "first swapped-in in Skyline rank order paired with first swapped-out in naive rank order",
+    "outcome_filter": "none: held/collapsed verdicts never filter case selection; holdout only supplies the sample floor and post-hoc scoring"
+  },
+  "selection": {
+    "team": "100 Thieves",
+    "map": "Haven",
+    "team_id": "337",
+    "slice_id": "337|Haven",
+    "scanned_in_id_order": 14,
+    "slices_total": 126,
+    "checks": {
+      "skyline_equals_evidence_top3": true,
+      "k3_reconstructible": true,
+      "replacement": true,
+      "holdout_floor_both_sides": true,
+      "references_checkable": true
+    },
+    "scan_audit_up_to_selected": [
+      {
+        "slice_id": "79|Haven",
+        "team": "Cloud9",
+        "map": "Haven",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "79|Lotus",
+        "team": "Cloud9",
+        "map": "Lotus",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "81|Icebox",
+        "team": "MIBR (1)",
+        "map": "Icebox",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "81|Lotus",
+        "team": "MIBR (1)",
+        "map": "Lotus",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": false,
+          "holdout_floor_both_sides": true,
+          "references_checkable": false
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "81|Split",
+        "team": "MIBR (1)",
+        "map": "Split",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "96|Ascent",
+        "team": "G2 Esports",
+        "map": "Ascent",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "96|Haven",
+        "team": "G2 Esports",
+        "map": "Haven",
+        "checks": {
+          "skyline_equals_evidence_top3": false,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "96|Lotus",
+        "team": "G2 Esports",
+        "map": "Lotus",
+        "checks": {
+          "skyline_equals_evidence_top3": false,
+          "k3_reconstructible": true,
+          "replacement": false,
+          "holdout_floor_both_sides": false,
+          "references_checkable": false
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "96|Pearl",
+        "team": "G2 Esports",
+        "map": "Pearl",
+        "checks": {
+          "skyline_equals_evidence_top3": false,
+          "k3_reconstructible": true,
+          "replacement": false,
+          "holdout_floor_both_sides": false,
+          "references_checkable": false
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "96|Split",
+        "team": "G2 Esports",
+        "map": "Split",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "97|Lotus",
+        "team": "NRG",
+        "map": "Lotus",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "281|Lotus",
+        "team": "Evil Geniuses",
+        "map": "Lotus",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "337|Bind",
+        "team": "100 Thieves",
+        "map": "Bind",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": false,
+          "references_checkable": true
+        },
+        "qualifies": false
+      },
+      {
+        "slice_id": "337|Haven",
+        "team": "100 Thieves",
+        "map": "Haven",
+        "checks": {
+          "skyline_equals_evidence_top3": true,
+          "k3_reconstructible": true,
+          "replacement": true,
+          "holdout_floor_both_sides": true,
+          "references_checkable": true
+        },
+        "qualifies": true
+      }
+    ],
+    "global_k3_reconstruction_ok": true,
+    "global_k3_totals": {
+      "naive": {
+        "held": 151,
+        "collapsed": 66,
+        "untested": 161
+      },
+      "evidence": {
+        "held": 253,
+        "collapsed": 39,
+        "untested": 86
+      }
+    }
+  },
+  "naive_three_slots": [
+    {
+      "status": "kept",
+      "side": "defense",
+      "ability": "relay-bolt",
+      "zone": "Sector C2",
+      "callout": "A Long",
+      "train_hits": 42,
+      "train_sample": 56,
+      "train_share": 0.75,
+      "train_ci_low": 0.6231,
+      "evidence_qualified": true,
+      "league_same_zone": true,
+      "holdout_hits": 13,
+      "holdout_sample": 21,
+      "holdout_share": 0.619,
+      "holdout_verdict": "held"
+    },
+    {
+      "status": "kept",
+      "side": "attack",
+      "ability": "cyber-cage",
+      "zone": "Sector B3",
+      "callout": "A Garden",
+      "train_hits": 60,
+      "train_sample": 81,
+      "train_share": 0.741,
+      "train_ci_low": 0.636,
+      "evidence_qualified": true,
+      "league_same_zone": true,
+      "holdout_hits": 10,
+      "holdout_sample": 16,
+      "holdout_share": 0.625,
+      "holdout_verdict": "held"
+    },
+    {
+      "status": "swapped-out",
+      "side": "defense",
+      "ability": "spycam",
+      "zone": "Sector A2",
+      "callout": null,
+      "train_hits": 53,
+      "train_sample": 79,
+      "train_share": 0.671,
+      "train_ci_low": 0.5615,
+      "evidence_qualified": true,
+      "league_same_zone": true,
+      "holdout_hits": 17,
+      "holdout_sample": 29,
+      "holdout_share": 0.5862,
+      "holdout_verdict": "held"
+    }
+  ],
+  "skyline_three_slots": [
+    {
+      "status": "kept",
+      "side": "attack",
+      "ability": "cyber-cage",
+      "zone": "Sector B3",
+      "callout": "A Garden",
+      "train_hits": 60,
+      "train_sample": 81,
+      "train_share": 0.741,
+      "train_ci_low": 0.636,
+      "evidence_qualified": true,
+      "league_same_zone": true,
+      "holdout_hits": 10,
+      "holdout_sample": 16,
+      "holdout_share": 0.625,
+      "holdout_verdict": "held"
+    },
+    {
+      "status": "kept",
+      "side": "defense",
+      "ability": "relay-bolt",
+      "zone": "Sector C2",
+      "callout": "A Long",
+      "train_hits": 42,
+      "train_sample": 56,
+      "train_share": 0.75,
+      "train_ci_low": 0.6231,
+      "evidence_qualified": true,
+      "league_same_zone": true,
+      "holdout_hits": 13,
+      "holdout_sample": 21,
+      "holdout_share": 0.619,
+      "holdout_verdict": "held"
+    },
+    {
+      "status": "swapped-in",
+      "side": "defense",
+      "ability": "cyber-cage",
+      "zone": "Sector A2",
+      "callout": "C Site",
+      "train_hits": 98,
+      "train_sample": 149,
+      "train_share": 0.658,
+      "train_ci_low": 0.5784,
+      "evidence_qualified": true,
+      "league_same_zone": true,
+      "holdout_hits": 20,
+      "holdout_sample": 38,
+      "holdout_share": 0.5263,
+      "holdout_verdict": "held"
+    }
+  ],
+  "highlighted_swap": {
+    "swapped_out": {
+      "status": "swapped-out",
+      "side": "defense",
+      "ability": "spycam",
+      "zone": "Sector A2",
+      "callout": null,
+      "train_hits": 53,
+      "train_sample": 79,
+      "train_share": 0.671,
+      "train_ci_low": 0.5615,
+      "evidence_qualified": true,
+      "league_same_zone": true,
+      "holdout_hits": 17,
+      "holdout_sample": 29,
+      "holdout_share": 0.5862,
+      "holdout_verdict": "held"
+    },
+    "swapped_in": {
+      "status": "swapped-in",
+      "side": "defense",
+      "ability": "cyber-cage",
+      "zone": "Sector A2",
+      "callout": "C Site",
+      "train_hits": 98,
+      "train_sample": 149,
+      "train_share": 0.658,
+      "train_ci_low": 0.5784,
+      "evidence_qualified": true,
+      "league_same_zone": true,
+      "holdout_hits": 20,
+      "holdout_sample": 38,
+      "holdout_share": 0.5263,
+      "holdout_verdict": "held"
+    },
+    "callout": "C Site",
+    "representative": {
+      "role": "representative",
+      "series": "2775961",
+      "game": "eee0798e-6267-4a8e-9048-020b357aa789",
+      "round": 2,
+      "round_time_s": 1.4,
+      "event_utc": "2025-03-29T22:07:59.120Z",
+      "callout": "C Site",
+      "sector": "Sector A2"
+    },
+    "counterexample": {
+      "role": "counterexample",
+      "series": "2775958",
+      "game": "0f1ac7d9-934c-4078-84de-200438242be0",
+      "round": 1,
+      "round_time_s": null,
+      "event_utc": "2025-03-24T00:28:02.835Z",
+      "callout": "A Site",
+      "sector": "Sector C2"
+    },
+    "next_check": "Verify in VOD whether 100 Thieves still casts cyber-cage from C Site (Sector A2) in early-round defaults, and where the utility lands; cast origin is not the landing spot. Discuss before committing a prep slot.",
+    "action": "discuss / verify first - not a proven counter"
+  },
+  "skyline_references": [
+    {
+      "card": "attack cyber-cage (Sector B3)",
+      "callout": "A Garden",
+      "representative": {
+        "role": "representative",
+        "series": "2775961",
+        "game": "eee0798e-6267-4a8e-9048-020b357aa789",
+        "round": 17,
+        "round_time_s": 0.5,
+        "event_utc": "2025-03-29T22:40:00.583Z",
+        "callout": "A Garden",
+        "sector": "Sector B3"
+      },
+      "counterexample": {
+        "role": "counterexample",
+        "series": "2775966",
+        "game": "bd2b6157-6770-477b-bf6e-584dea753841",
+        "round": 15,
+        "round_time_s": null,
+        "event_utc": "2025-04-04T23:44:41.866Z",
+        "callout": "Attacker Side Spawn",
+        "sector": "Sector B3"
+      },
+      "counterexample_note": null
+    },
+    {
+      "card": "defense relay-bolt (Sector C2)",
+      "callout": "A Long",
+      "representative": {
+        "role": "representative",
+        "series": "2775958",
+        "game": "0f1ac7d9-934c-4078-84de-200438242be0",
+        "round": 8,
+        "round_time_s": 0.9,
+        "event_utc": "2025-03-24T00:43:19.825Z",
+        "callout": "A Long",
+        "sector": "Sector C2"
+      },
+      "counterexample": {
+        "role": "counterexample",
+        "series": "2775966",
+        "game": "bd2b6157-6770-477b-bf6e-584dea753841",
+        "round": 12,
+        "round_time_s": 28.9,
+        "event_utc": "2025-04-04T23:37:55.273Z",
+        "callout": "A Lobby",
+        "sector": "Sector C2"
+      },
+      "counterexample_note": null
+    },
+    {
+      "card": "defense cyber-cage (Sector A2)",
+      "callout": "C Site",
+      "representative": {
+        "role": "representative",
+        "series": "2775961",
+        "game": "eee0798e-6267-4a8e-9048-020b357aa789",
+        "round": 2,
+        "round_time_s": 1.4,
+        "event_utc": "2025-03-29T22:07:59.120Z",
+        "callout": "C Site",
+        "sector": "Sector A2"
+      },
+      "counterexample": {
+        "role": "counterexample",
+        "series": "2775958",
+        "game": "0f1ac7d9-934c-4078-84de-200438242be0",
+        "round": 1,
+        "round_time_s": null,
+        "event_utc": "2025-03-24T00:28:02.835Z",
+        "callout": "A Site",
+        "sector": "Sector C2"
+      },
+      "counterexample_note": null
+    }
+  ],
+  "figure": "docs/gallery/00-prep-sheet-case.png (local gallery upload asset; binary PNG is not in the GitHub snapshot push)",
+  "caveats": [
+    "Frozen-holdout decision comparison, not match outcomes, VOD review, or coach adoption.",
+    "Selection used train fields only; holdout verdicts score the sheet after the fact and did not choose this case.",
+    "Representative/counterexample are evidence references (series/round metadata), not VOD links.",
+    "Cast origin sector/callout, not landing spot or intent.",
+    "One predeclared-rule case illustrates the mechanism; it is not a prevalence estimate. The aggregate K=3 result is 66.9% vs 40.0% (+27.0pp, 95% CI [22.0, 32.0]pp) in docs/prep-budget.md."
+  ]
+}

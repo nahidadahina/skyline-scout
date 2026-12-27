@@ -1,26 +1,29 @@
 ---
-title: "We let AI set the ship gate — and honoured four NO-SHIPs"
+title: "An AI reviewer proposed the ship gates — we froze them, ran them, and honoured four NO-SHIPs"
 published: false
-description: "How a solo entrant built Skyline Scout with PyCharm, six Junie CLI tasks, one JetBrains Air cloud task, and a multi-model review panel that kept rejecting its own ideas."
+description: "How a solo entrant built Skyline Scout with PyCharm, six scoped Junie CLI tasks, two JetBrains Air cloud tasks, and a review panel whose proposed gates were frozen, run, and honoured."
 tags: hackathon, jetbrains, ai, valorant
 ---
 
-# We let AI set the ship gate — and honoured four NO-SHIPs
+# An AI reviewer proposed the ship gates — we froze them, ran them, and honoured four NO-SHIPs
 
 *Best AI-Powered Workflow Story entry — Cloud9 x JetBrains Hackathon.
 Project: [Skyline Scout](https://github.com/nahidadahina/skyline-scout) ·
 [Live demo](https://nahidadahina.github.io/skyline-scout/) ·
 [Demo video](https://youtu.be/sUrdp_GPAf0).
-Everything below actually happened and is checkable in the repository;
-pending items are labelled pending.*
+Everything below actually happened and is checkable in the repository.*
 
 ## The setup
 
 One human entrant, one directing AI coding agent, **PyCharm Community
 Edition 2025.2.3** as the JetBrains IDE, **Junie CLI 26.12.2** under
-JetBrains AI Ultimate, one **JetBrains Air** cloud task run personally
-by the entrant, and a panel of external GPT/Gemini models (via a relay;
-identities as claimed by the relay) used as independent reviewers.
+JetBrains AI Ultimate, two **JetBrains Air** cloud tasks run
+personally by the entrant, and a panel of external GPT/Gemini models
+(via a relay; identities as claimed by the relay) used as independent
+reviewers. Corrected attribution up front: the reviewer *proposed*
+experiment gates; the entrant and directing agent adopted and froze
+them before scoring, implemented and evaluated here, and honoured
+the verdicts. AI did not decide releases on its own.
 
 The human set constraints that shaped every AI decision: zero cost,
 zero dependencies, no third-party game assets, honest data labelling,
@@ -30,21 +33,32 @@ evidence**. Skyline Scout turns official GRID data (817 series,
 VALORANT coaches: three prep slots per opponent, per map, ranked by
 what holds on unseen series.
 
-## JetBrains evidence chain
+## JetBrains evidence card (one checkable example per tool)
 
-| Step | JetBrains tool | Verified outcome |
-|---|---|---|
-| IDE development | PyCharm Community 2025.2.3, committed `.idea/` + inspection report | Formatter output logged in `docs/verification.log`, not dressed up as AI |
-| Junie CLI task 1 | Junie 26.12.2, AI Ultimate | Holdout review: chronological-split, observed-round and missing-sample CI bugs fixed, 12 → 16 tests |
-| Junie CLI task 2 | Junie, scoped files | Cross-team same-ability comparison shipped end-to-end, 16 → 23 tests |
-| Junie CLI tasks 3–5 | Junie, scoped per task | Corpus-tool review, expansion-tools review, docs-consistency checker; suite 36 → 43 → 52, each re-verified |
-| Junie CLI task 6 | Junie, scoped files | Aggregate-replay scrubbing core with explicit not-a-real-round labelling, 52 → 61 tests |
-| JetBrains Air | Entrant-run cloud tasks, only this repo authorized | PR #1 Operator-profiling review (76 → 81 tests); PR #2 empirical-Bayes shrinkage ranking production feature (230 → 239 tests) |
-| Human oversight | Entrant + directing agent | AI claims accepted only after tests and numeric checks; collapsed habits and baseline caveats kept in-product |
+Full card with task / tool action / artefact / human check / release
+decision: `docs/jetbrains-evidence-card.md` in the repository.
 
-Full ledger with per-task scope and test deltas: `JETBRAINS_AI.md` in
-the repository. Current suite: **239 unit tests, all passing**
-(`python3 -m unittest discover -s tests`).
+- **PyCharm (auxiliary):** the 2025.2.3 formatter ran on four Python
+  sources under the committed code-style scheme ("4 file(s) scanned.
+  4 file(s) formatted.", recorded in `docs/verification.log`).
+  Shared run/HTTP files are reproducible entry points verified by
+  curl and tests - not claimed GUI execution, and `.idea/` alone is
+  not presented as evidence.
+- **Junie (one of six scoped tasks):** holdout review - Junie fixed
+  chronological-split, observed-round and missing-sample CI bugs and
+  added regression tests (12 -> 16 tests, headlines unchanged),
+  independently re-verified before acceptance.
+- **JetBrains Air (main example):**
+  [PR #2](https://github.com/nahidadahina/skyline-scout/pull/2)
+  empirical-Bayes shrinkage ranking, a production feature
+  (230 -> 239 tests), reviewed and merged by the entrant; the
+  earlier [PR #1](https://github.com/nahidadahina/skyline-scout/pull/1)
+  Operator-profiling tests (76 -> 81) are supporting evidence.
+
+Full ledger: `JETBRAINS_AI.md`. Current suite: **335 unit tests, all
+passing** (`python3 -m unittest discover -s tests`) - the project's
+engineering verification result, not attributed to any single AI
+tool.
 
 ## The loop: propose → review → verify → ship (or don't)
 
@@ -80,13 +94,14 @@ the repository. Current suite: **239 unit tests, all passing**
    league-conditional baseline. We implemented and documented it rather
    than claiming the idea: 2.251% lower relative log-loss (95% CI
    [1.984%, 2.535%]) on 136,546 holdout casts, caveats attached.
-6. **Letting the reviewer set the ship gate — four times.** GPT then
-   led four consecutive experiments, each with predeclared gates and
-   a published forecast: Opening Handoff Cards (placebo p=0.27),
+6. **Freezing reviewer-proposed gates — four times.** GPT proposed
+   four consecutive experiments with gates and forecasts; we adopted
+   and froze the gates before scoring: Opening Handoff Cards (placebo p=0.27),
    Opponent Utility Clock (+0.61pp, CI includes 0), Opening Sector
    Recency (+0.14pp vs a ≥3pp gate), Early Utility Load (−0.71pp, the
    cross-map term actively hurt). All four verdicts: **NO-SHIP, not
-   retuned on the holdout.** A workflow that only ships wins is
+   retuned on the holdout** - scoped to these four experiments in
+   this story; later NO-SHIP audits are recorded separately. A workflow that only ships wins is
    marketing; this one publishes its rejections.
 7. **Knowing when to stop.** After four NO-SHIPs, GPT judged another
    statistical experiment negative expected value and proposed product
@@ -97,13 +112,18 @@ the repository. Current suite: **239 unit tests, all passing**
 
 ## What the numbers say
 
-With the same 3 prep slots per matchup, evidence-aware ranking
-validated **66.9%** of reads versus **40.0%** for naive frequency
-(+27.0pp, 95% CI [22.0, 32.0]pp); its 195 slot swaps produced 107
-wins against 5 losses on unseen series, and a blind placebo test
-(10,000 verdict shuffles) gives p=0.0001. These are retrospective
-audits, not coach feedback and not win-rate promises — GRID provides
-cast positions, not landing spots, and the product says so everywhere.
+In a fixed-budget retrospective simulation - same 3 prep slots per
+opponent x map matchup, 378 slots per policy - evidence-aware
+ranking validated **66.9%** of reads on unseen series versus
+**40.0%** for naive frequency (+27.0pp, 95% CI [22.0, 32.0]pp;
+untested reads stay in the denominator). That measures selection
+under a budget, not prediction accuracy or match outcomes. Nearby,
+overall hold rates were close to the league baseline (61.8% vs
+61.1%), and team-specific tendencies held far less often than
+league-default ones (31.6% vs 79.7%), so difference alone never
+earns a prep slot. Retrospective audits, not coach feedback - GRID
+provides cast positions, not landing spots, and the product says so
+everywhere.
 
 ## What we learned
 

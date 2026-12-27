@@ -2,16 +2,40 @@
 
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VAL/GC).
 
-> **The payoff:** with the same 3 prep slots per matchup, evidence-aware
-> ranking validated **66.9%** of reads versus **40.0%** for naive frequency
-> (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
-> **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
-> Built with PyCharm, six scoped Junie CLI tasks and two JetBrains Air
-> cloud tasks merged as PR #1 and PR #2; zero dependencies, 335 unit tests.
+> **The payoff, in a fixed-budget retrospective simulation:** with the
+> same 3 prep slots per opponent x map matchup (126 matchups, 378 slots
+> per policy), evidence-aware ranking validated **66.9%** of reads on
+> unseen series versus **40.0%** for naive frequency ranking
+> (**+27.0pp, 95% CI [22.0, 32.0]pp**). "Validated" means the frozen
+> tendency held on holdout series; untested reads stay in the
+> denominator. This measures selection under a prep budget - not
+> prediction accuracy, match win rate, time saved, or coach adoption
+> ([docs/prep-budget.md](docs/prep-budget.md)).
+>
+> Two nearby numbers answer different questions. Across all tested
+> tendencies, hold rates were close to the league baseline
+> (**61.8% vs 61.1%**): the stronger result above is narrower -
+> choosing which reads fill a fixed budget. And team-specific
+> (different-zone) tendencies were far less stable in the audit
+> (**31.6% held vs 79.7%** for league-default), so "different from
+> the league" is treated as a fragility warning to verify, never by
+> itself a reason to spend a prep slot
+> ([docs/distinctiveness-audit.md](docs/distinctiveness-audit.md)).
+>
+> See one sheet actually change:
+> [three-slot prep-sheet case](docs/prep-sheet-case.md) - naive vs
+> Skyline slots for the first slice meeting a predeclared selection
+> rule, with the highlighted swap, its evidence references, and the
+> next check before spending the slot.
 
-**30-second judge path:** [live demo](https://nahidadahina.github.io/skyline-scout/) (Prep Desk → Blind Prep Challenge → frame replay) · [evidence index E1–E25](docs/evidence-index.md) · [gallery pack](docs/gallery/README.md) — or `python3 app.py`, open <http://127.0.0.1:8765>.
-
-![Fixed-budget payoff: 66.9% vs 40.0%](docs/gallery/01-payoff-66-9-vs-40.png)
+**30-second judge path:** [two-tier prep board](docs/two-tier-prep-board.md) · [prep-sheet case](docs/prep-sheet-case.md) ·
+[live demo](https://nahidadahina.github.io/skyline-scout/) (Prep Desk →
+Blind Prep Challenge → frame replay) ·
+[evidence index](docs/evidence-index.md) ·
+[JetBrains evidence card](docs/jetbrains-evidence-card.md) ·
+[gallery pack](docs/gallery/README.md) — or `python3 app.py`, open
+<http://127.0.0.1:8765>. Zero dependencies; 341 unit tests (engineering
+verification, not attributed to any single AI tool).
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
 mistake: **prepping for a habit that already moved.** Across the full
@@ -64,20 +88,22 @@ evidence, no recommendation invented), 311 cards:
 **Counterplay Board:** each watchcard becomes Observe / Verify / Discuss / Abandon-the-read prompts with manual, deep-linkable coach decisions (Monitor / Prepare contingency / Pass, default Undecided) exporting to a team brief with Passed cards excluded — evidence-backed observations, coach-selected responses, no auto-strategy: [docs/counterplay-board.md](docs/counterplay-board.md).
 **Opponent Map-Pool Prep Planner:** built on the 311 train-side watchcards, allocates 15-60 analyst minutes across an opponent's candidate maps — league-divergent and high-confidence (CI low >= 70%) prep before verify tasks, spread across maps, displaced tasks listed and unfillable minutes left unused, using a transparent, non-optimal time-budgeting heuristic — never a veto or map-strength claim — where holdout never selects tasks: [docs/prep-planner.md](docs/prep-planner.md).
 **Callout naming + round evidence (round 29):** all 311 watchcards lead with their modal nearest-anchor callout (public callout names, sector in parentheses) on an original neutral schematic (not a map image, not to scale), each with representative and counterexample series/round/timestamp references — evidence references, not VOD links (255/311 have a train counterexample; 56 explicitly null): [docs/callout-evidence.md](docs/callout-evidence.md).
-**Aim target-sector + self-scout + JetBrains depth (round 30):** projecting cast position along the horizontal aim vector by a predeclared 2,000 game units predicts the aim target sector on 137,155 holdout casts with 16.45% lower log-loss and +8.50pp top-1 versus the cast-sector baseline (bootstrap CI [15.89%, 17.02%]) — an aim projection, not a landing spot: [docs/aim-spike.md](docs/aim-spike.md). Cloud9/GC self-scout flags 23 held tendencies across 5 squads, 20 of them league-default generic predictability and only 3 team-specific, descriptive not proof of exploitable weakness: [docs/self-scout.md](docs/self-scout.md). Repository-native JetBrains scaffolding (`.junie/guidelines.md`, shared `.run/` configs, HTTP Client requests) with curl-verified valid 200 / invalid 400 `/api/report` responses — configuration evidence, not a claimed PyCharm GUI/Junie execution: [docs/jetbrains-depth.md](docs/jetbrains-depth.md).
+**Aim target-sector + self-scout + JetBrains depth (round 30):** projecting cast position along the horizontal aim vector by a predeclared 2,000 game units predicts the aim target sector on 137,155 holdout casts with 16.45% lower log-loss and +8.50pp top-1 versus the cast-sector baseline (bootstrap CI [15.89%, 17.02%]) — an aim projection, not a landing spot: [docs/aim-spike.md](docs/aim-spike.md). Cloud9/GC self-scout flags 23 held tendencies across 5 squads, 20 of them league-default generic predictability and only 3 team-specific, descriptive not proof of exploitable weakness: [docs/self-scout.md](docs/self-scout.md). JetBrains workflow evidence is the per-tool card in [docs/jetbrains-evidence-card.md](docs/jetbrains-evidence-card.md), not configuration files.
 **AI-simulated coach review panel:** four AI models role-played coach/analyst/IGL personas (trust 5.5–6/10, triage not match calls, unanimous top fix: official callouts + VOD links). **AI-simulated, not real coach feedback**, not testimonials: [docs/simulated-coach-review.md](docs/simulated-coach-review.md).
 
 **Tech levers (round 35):** 60fps canvas frame replay smoothstep-interpolating 2s aggregate bins with live fps/p95 readout (interpolated aggregate, not a real round; `demo/frame-replay.js`); realtime SSE event stream (`GET /api/stream?cursor=N&interval_ms=K`, monotonic seq ids, `Last-Event-ID` resume, 1,000-event + 10-reconnect no-dup/no-gap tested); aim projection distance sensitivity sweep 0–6000 units on the same holdout (2000 frozen, plateau validation, not tuning; [docs/aim-sweep.md](docs/aim-sweep.md)).
-**Evidence index + CI + video v9 (round 33):** every headline claim mapped to source, verification and caveat in [docs/evidence-index.md](docs/evidence-index.md); CI workflow template in docs/ci-workflow.yml (live push blocked by GitHub App workflow permission, not yet active); v9 video (366-word script, rendered and uploaded by the entrant) in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md).
+**Evidence index + video v9:** every headline claim mapped to source, verification and caveat in [docs/evidence-index.md](docs/evidence-index.md); v9 video (366-word script, rendered and uploaded by the entrant) in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md).
 **First-screen narrative (round 32):** hero conclusion cut to 38 words, three-step Freeze → Test unseen → Spend 3 slots workflow, three prominent numbers, and a differentiation table versus a naive frequency report; full audit story one click away in a collapsed section. Gates enforced by tests: [docs/hero-restructure.md](docs/hero-restructure.md).
 **Blind Prep Challenge (live demo):** 3 rounds, two same-ability frozen tendencies matched on train evidence — one held, one collapsed on unseen series; spend the prep slot on train evidence alone, then see the holdout. 12 curated pairs (6 maps, 17 teams), naive heuristics 50% on the manifest; retrospectively curated, honor-system blind, not prevalence or coach validation: [docs/blind-challenge.md](docs/blind-challenge.md).
-**Distinctiveness audit (round 43):** a predeclared GPT gate rejected promoting team-specific departures from league defaults — different-zone tendencies held 31.6% (66/209) on unseen series vs 79.7% (349/438) for league-default, evidence-qualified 50.0% vs 90.8% — so different-zone reads ship strictly as fragility warnings (verify in VOD before any prep slot), not prep-first signals: [docs/distinctiveness-audit.md](docs/distinctiveness-audit.md).
-
-**Default-aware ranking (round 44):** folding the R43 finding into the fixed-budget ranking (train Wilson CI low +0.10 league same-zone / -0.10 different-zone, formula frozen by a GPT predeclared gate) moved K=3 validated yield 66.9% -> 69.0% (+2.12pp, opponent-cluster bootstrap 95% CI [+0.3, +4.0]pp) and K=5 55.6% -> 57.6%, waste 10.3% -> 9.3% — but the gate required K=3 >=72%, CI low >=+2pp and waste down >=2pp, so the verdict is **NO-SHIP** and the ranking is not deployed. Matched stratification by train-sample bins gives an overlap-weighted league-default held-rate advantage of +30.8pp (CI [+22.3, +39.3]pp), so the 79.7% vs 31.6% distinctiveness gap is not a sample-size artifact; exploratory only, it reuses the motivating holdout: [docs/default-aware-ranking.md](docs/default-aware-ranking.md).
+**Audit appendix (not the product pitch):** distinctiveness and
+default-aware ranking audits, including their NO-SHIP verdicts, are
+recorded in [docs/distinctiveness-audit.md](docs/distinctiveness-audit.md)
+and [docs/default-aware-ranking.md](docs/default-aware-ranking.md);
+the one-line limitation is stated next to the headline above.
 **Replacement audit:** over naive frequency, evidence ranking swaps 195/378 prep slots (107 wins, 5 losses on unseen series; 78/126 matchups improve, 4 worsen) and rejects specificity-first after opponent-specific reads held 50% vs 90.8% league-default: [docs/replacement-audit.md](docs/replacement-audit.md).
 
 **Blind placebo falsification:** shuffling holdout verdicts within each matchup 10,000 times, the evidence-ranking gain is +102 held vs placebo mean +0.07 (p99 +21, max +32, p=0.0001); a stricter opponent-swap test was inconclusive by construction and is disclosed: [docs/blind-placebo.md](docs/blind-placebo.md).
-**Tested and held back — four NO-SHIPs.** Four GPT-proposed extensions were implemented as specified against predeclared ship gates, failed, and were not retuned or shipped:
+**Audit appendix — four tested-and-held-back experiments.** Four extensions proposed by an external GPT reviewer, with gates the entrant/agent adopted and froze before scoring, were implemented as specified, failed those gates, and were not retuned or shipped (these four are the ones in the Bonus story; later NO-SHIP audits are recorded separately):
 - **Opening Handoff Cards:** 7 cards, 30 matched cue rounds, +5.8/100 (95% CI [-7.8, 20.6], placebo p=0.27), failed 5 of 6 gates ([docs/handoff-cards.md](docs/handoff-cards.md)).
 - **Opponent Utility Clock:** personalized windows 75.8% vs league 75.2%, +0.61pp (CI [-0.92, 2.36]pp) against a >=8pp gate ([docs/utility-clock.md](docs/utility-clock.md)).
 - **Opening Sector Recency:** 50.13% vs 49.99%, +0.14pp (CI [-0.75, 1.03]pp) against a >=3pp usefulness bar ([docs/opening-sector-recency.md](docs/opening-sector-recency.md)).
@@ -355,21 +381,18 @@ code-style scheme:
 # 4 file(s) scanned. 4 file(s) formatted.
 ```
 
-**Junie CLI 26.12.2 (JetBrains AI Ultimate)** ran six real tasks on this
-repo: holdout-validation bug fixes (12→16 tests), the cross-team
-comparison feature (16→23), corpus-tool review + tests, expansion-tool
-review + tests, the docs consistency checker (→52 tests), and the
-replay-scrubbing pure-logic core (`replay_timeline` / `events_visible_at`
-+ tests). **JetBrains Air** then ran one real cloud task: the entrant
-logged in personally at air.jetbrains.cloud, authorized only this
-repo, and a Junie cloud task reviewed Operator profiling edge cases,
-added 5 tests, found no production bug, and merged as PR #1
-(commit `68ecc16`; suite 76 → 81 at merge). Full record with diffs
-and verification: [JETBRAINS_AI.md](JETBRAINS_AI.md).
-
-Open the folder in PyCharm to get inspections, the unit-test runner, and
-refactoring over the typed, dependency-free codebase; the committed `.idea` folder is supporting evidence, per the hackathon's
-encouragement. See `AI_SHOWCASE.md` for the AI-assisted workflow story.
+**Junie CLI 26.12.2 (JetBrains AI Ultimate)** ran six scoped tasks on
+this repo and **JetBrains Air** ran two entrant-run cloud tasks merged
+as [PR #1](https://github.com/nahidadahina/skyline-scout/pull/1)
+(Operator-profiling tests, 76 → 81) and
+[PR #2](https://github.com/nahidadahina/skyline-scout/pull/2)
+(empirical-Bayes shrinkage ranking, 230 → 239). One checkable example
+per tool - task, tool action, artefact, human check, release
+decision - is in
+[docs/jetbrains-evidence-card.md](docs/jetbrains-evidence-card.md);
+the full ledger is [JETBRAINS_AI.md](JETBRAINS_AI.md). Shared `.run/`
+and HTTP Client files are reproducible entry points, not claimed GUI
+execution, and `.idea/` alone is not presented as evidence.
 
 ## Project layout
 
@@ -389,7 +412,7 @@ tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
 tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
-tests/                    335 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
+tests/                    341 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

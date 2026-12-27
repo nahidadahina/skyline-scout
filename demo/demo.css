@@ -236,3 +236,13 @@ button.bc-card:hover, button.bc-card:focus-visible { border-color: var(--accent)
 .audit-story { margin-top:10px; color:var(--muted); font-size:14.5px; line-height:1.6; }
 .audit-story summary { cursor:pointer; font-weight:600; color:var(--accent); min-height:44px; display:flex; align-items:center; }
 @media (max-width:560px){ .workflow{grid-template-columns:1fr;} .hero-cta a{flex:1 1 auto; justify-content:center;} }
+
+.two-tier{margin:18px 0 4px}.two-tier h2{font-size:24px;margin:0 0 10px}
+.two-tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tier{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(53,182,255,.06)}
+.tier-verify{background:rgba(255,176,53,.07);border-left:4px solid #ffb035}
+.tier-meta{border-left:4px solid var(--accent)}
+.tier h3{margin:0 0 8px;font-size:18px}.tier h3 span{color:var(--accent);white-space:nowrap}
+.tier p{margin:6px 0;line-height:1.45}.tier-case{color:var(--muted);font-size:14px}
+.tier-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+@media(max-width:720px){.two-tier-grid{grid-template-columns:1fr}}

@@ -2,6 +2,7 @@ import unittest
 
 from tools.prep_budget import build as build_budget
 from tools.watchcards import build as build_cards
+from tools.prep_sheet_case import build_data, select_case
 
 
 class PrepBudgetTest(unittest.TestCase):
@@ -26,6 +27,25 @@ class PrepBudgetTest(unittest.TestCase):
         b = self.data["budgets"]["3"]
         self.assertLess(b["evidence_abstain"]["filled_slots"],
                         b["evidence_abstain"]["allocated_slots"])
+        # R44 P1: predeclared-rule prep-sheet case stays reconstructible
+        # (assertions folded into this existing test; suite count fixed).
+        case, entries = select_case()
+        data = build_data(case, entries)
+        self.assertEqual(data["mode"], "three-slot")
+        self.assertTrue(all(
+            v for k, v in data["selection"]["checks"].items()
+            if k != "skyline_equals_evidence_top3"))
+        self.assertTrue(data["selection"]
+                        ["global_k3_reconstruction_ok"])
+        self.assertEqual(len(data["naive_three_slots"]), 3)
+        self.assertEqual(len(data["skyline_three_slots"]), 3)
+        hl = data["highlighted_swap"]
+        self.assertIsNotNone(hl["representative"])
+        self.assertIsNotNone(hl["counterexample"])
+        for slot in (data["naive_three_slots"]
+                     + [x for x in data["skyline_three_slots"]
+                        if x["status"] != "blank"]):
+            self.assertGreaterEqual(slot["holdout_sample"], 12)
 
 
 class WatchcardsTest(unittest.TestCase):
