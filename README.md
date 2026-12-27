@@ -7,7 +7,7 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
 > Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air
-> cloud task merged as PR #1; zero dependencies, 196 unit tests.
+> cloud task merged as PR #1; zero dependencies, 208 unit tests.
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
 mistake: **prepping for a habit that already moved.** Across the full
@@ -82,6 +82,19 @@ CI lower >0, >=55% clocks beating league), suppressed rather than
 feeding coaches false precision, not retuned:
 [docs/utility-clock.md](docs/utility-clock.md). Timing conditional
 on the cast occurring from that sector; cast origin, not landing.
+**Opening Sector Recency (GPT-proposed, tested, NO-SHIP):** does the
+order of an opponent's last four opening utility origins (recency
+votes 4,3,2,1) predict the next opening sector better than
+equal-weighted frequency of the same four rounds? GPT forecast
+3,800–6,500 targets, lift −1.0 to +2.5pp, 12% pass chance. Pooled
+holdout: 4,969 eligible targets across 227 series, 708 prediction
+disagreements, recency accuracy 50.13% vs frequency 49.99% — lift
+only +0.14pp (95% whole-series cluster bootstrap CI
+[−0.75, 1.03]pp; within-half permutation placebo p=0.0005 against a
+structurally negative null, median −2.14pp, so order carries a
+trace of signal far below the predeclared ≥3pp usefulness bar).
+Failed the lift and CI gates, NO-SHIP, not retuned:
+[docs/opening-sector-recency.md](docs/opening-sector-recency.md).
 **JetBrains workflow:** PyCharm + six scoped Junie CLI tasks + one
 JetBrains Air cloud task (PR #1 merged); the external GPT reviewer is
 credited for proposing the multi-feature experiment, implemented and
@@ -151,7 +164,7 @@ python3 -m http.server 8000
 
 ![Utility heatmap evidence](docs/heatmap-evidence.svg)
 
-Demo video v3 is linked from the Devpost submission; v8 (payoff-first cut, docs/skyline-scout-demo-v8.mp4, script in VIDEO_SCRIPT.md) is rendered and ready to upload and swap in — preferred over v7/v6; do not upload v4/v5.
+Demo video v8-pro2 (payoff-first cut, professional narration) is uploaded, public on YouTube (youtu.be/sUrdp_GPAf0) and linked from the submitted Devpost entry; script in VIDEO_SCRIPT.md.
 JetBrains + AI workflow evidence: [JETBRAINS_AI.md](JETBRAINS_AI.md).
 
 ## Run it (zero dependencies)
@@ -397,7 +410,8 @@ tools/check_docs.py       headline-number consistency checker (docs vs JSON)
 tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
-tests/                    196 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock)
+tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
+tests/                    208 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record

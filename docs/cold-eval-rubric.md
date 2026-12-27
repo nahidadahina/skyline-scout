@@ -1,0 +1,76 @@
+# Fixed cold-evaluation rubric (frozen 2026-12-27, round 21)
+
+Purpose: stop score drift between rounds. Every future cold evaluation of
+Skyline Scout MUST use this file verbatim as the scoring instruction, the
+same landed-state assumptions, the same competitor set and the same weights.
+Only the project-evidence block (numbers that actually changed) may be
+updated between rounds; rubric text, anchors and weights may not.
+
+## Landed state (assumed true, do not deduct for these)
+
+- Devpost submission is live and submitted (Category 1), editable until
+  2027-01-13 03:00 Beijing. Junie = Yes, JetBrains Air = Yes, Bonus = Yes.
+- Demo video v8-pro2 is uploaded and public on YouTube
+  (youtu.be/sUrdp_GPAf0, 141.4s, AI disclosure ticked) and linked on Devpost.
+- Public repo github.com/nahidadahina/skyline-scout is pushed and current;
+  GitHub Pages demo is live. No "pending upload / pending push" deductions.
+- GRID data files are not in the repo (licence); aggregates only. Do not
+  deduct for absent raw data; do deduct if claims exceed aggregate evidence.
+
+## Fixed competitor set (same every round)
+
+First tier (~6): Cirrus, First Read, Setpiece, Utility Fingerprint, SHIFT,
+Strata9. Runner-up contention circle: ~10 further entries. Judge
+competitiveness against this field, not against an average hackathon entry
+and not against a hypothetical perfect product.
+
+## Scores (each 0-10, one decimal)
+
+### Completeness (weight in narrative only; report raw)
+- 9+: shipped product, live demo, video, docs, tests, evidence chain closed.
+- 8: all of the above with minor gaps (e.g. static demo, no coach feedback).
+- 7: working product but a major surface missing or stale.
+- <=6: prototype / broken links / missing submission pieces.
+
+### Competitiveness (vs fixed competitor set, Category 1 prize odds)
+- 8.6-8.8 = conservative prize line (Best/Runner-up contention).
+- 8.0: strong entry, just outside prize line.
+- 7.0-7.9: credible mid-pack-to-upper entry; structural gaps remain.
+- <=6.9: unlikely to place.
+Known structural drags to weigh every round (do not double-count):
+no coach/user feedback (cannot be fabricated), cast-origin not landing
+spots, aggregate replay not frame-level, tactical output thinner than
+first-tier rivals, headline held-rate close to league baseline
+(61.8% vs 61.1%).
+
+### Bonus (Best AI-Powered Workflow Story, $1,000)
+- 8.7+ = conservative bonus prize line.
+- Weigh: six scoped Junie CLI tasks, one JetBrains Air cloud task merged
+  as PR #1, external GPT/Gemini reviewer loop with disclosed NO-SHIP
+  results, AI disclosure honesty. Deduct if AI use reads as token or if
+  external-model authorship is undisclosed; do not deduct for disclosed
+  AI assistance itself.
+
+## Evaluation protocol (same every round)
+
+1. Give each evaluator model this rubric + the current evidence block only.
+   No prior-round scores, no leading language, no "we improved X" framing.
+2. Ask for JSON: {"completeness": x, "competitiveness": y, "bonus": z,
+   "top_drags": [...], "one_line_verdict": "..."}.
+3. Report mean and range across models, plus per-model scores. A move of
+   <0.3 in the mean is noise, not progress/regression; say so.
+4. Record round, date, models used and evidence-block version with scores.
+
+## Evidence block (update numbers only; keep structure)
+
+- Corpus: 817/817 GRID series, 1,342,453 utility casts, 160 teams, 13 maps.
+- Frozen tendencies: 1,260 (457 held / 282 collapsed / 521 untested);
+  held 61.8% vs league baseline 61.1%.
+- Fixed-budget prep: evidence ranking 66.9% vs naive frequency 40.0%
+  (+27.0pp, CI [22.0, 32.0]pp); slot swaps 107W-5L; placebo p=0.0001.
+- Feature model: +2.251% lower log-loss vs league-conditional
+  (CI [1.984, 2.535]); ablations negative, disclosed.
+- Watchcards 311; prep briefs 10 maps; coach-decision sim waste 158->31.
+- NO-SHIP results disclosed: handoff cards, utility clock, opening sector recency (round 21).
+- Tests: 208 passing (round 21). Zero dependencies.
+- JetBrains: PyCharm formatting, six Junie tasks, Air PR #1 merged.

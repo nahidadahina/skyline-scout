@@ -13,7 +13,7 @@
 | Junie CLI tasks 2-6 | Junie, scoped per task | Cross-team comparison, corpus/expansion reviews, docs checker, replay core; suite to 76, each re-verified |
 | JetBrains Air | Entrant-run cloud task, only this repo authorized | Operator-profiling review, PR #1 merged, 76 -> 81 tests, no production bug claimed |
 | Human oversight | Entrant + agent review | AI claims accepted only after tests/numeric checks; collapsed habits and baseline caveats kept in-product |
-| External reviewers | GPT/Gemini panel (relay-claimed identities) | Reviewers, not the workflow engine: GPT proposed the multi-feature experiment, the opening-handoff test and the utility-clock test; implementation, evaluation and caveats were done and documented here |
+| External reviewers | GPT/Gemini panel (relay-claimed identities) | Reviewers, not the workflow engine: GPT proposed the multi-feature experiment, the opening-handoff test, the utility-clock test and the opening-sector-recency test; implementation, evaluation and caveats were done and documented here |
 
 Full ledger with per-task scope and test deltas: JETBRAINS_AI.md.
 
@@ -65,8 +65,7 @@ principle — **no tactical claim without visible evidence**.
 6. **Video as a decision chain.** The entrant rejected the first
    demo cut ("too slow, too stiff"); narration was re-recorded at a
    natural 142 WPM and the cut rebuilt around one scouting decision
-   on real GRID data (v3 public on YouTube; v6 decision-simulation cut
-   rendered, ready to upload).
+   on real GRID data (final v8-pro2 cut public on YouTube and linked from the submitted Devpost entry).
 7. **How AI review challenged our most flattering metric.** The pipeline then parsed
    the full starter corpus (817/817 series, 1,342,453 casts, 160
    teams, 13 maps), froze 1,260 tendencies across 126 slices
@@ -125,6 +124,18 @@ principle — **no tactical claim without visible evidence**.
     suppressed, Gemini narrative review framed it inside the do-not-act
     restraint story ([docs/utility-clock.md](docs/utility-clock.md)).
 
+11. **Round 21, recency vs frequency.** GPT proposed Opening Sector
+    Recency: do recency-weighted votes (4,3,2,1) over an opponent's
+    last four opening utility origins predict the next opening sector
+    better than equal-weighted frequency? It forecast lift
+    −1.0..+2.5pp and only a 12% pass chance against a ≥3pp gate.
+    Implemented verbatim: 4,969 holdout targets / 227 series, lift
+    +0.14pp (CI [−0.75, 1.03]pp) — inside the forecast, far below
+    the usefulness bar. NO-SHIP, not retuned
+    ([docs/opening-sector-recency.md](docs/opening-sector-recency.md)).
+    Three GPT-designed levers, three published rejections: the gate,
+    not the proposer, decides what ships.
+
 ## Where JetBrains tooling fit
 
 - PyCharm's formatter (`bin/format.sh` with the committed
@@ -134,7 +145,7 @@ principle — **no tactical claim without visible evidence**.
   AI contribution.
 - The codebase is deliberately PyCharm-friendly: typed, docstringed,
   dependency-free Python the IDE can analyse completely, with the
-  unit-test suite (196 tests) runnable from the IDE.
+  unit-test suite (208 tests) runnable from the IDE.
 - **Junie run (2026-12-26):** after redeeming the hackathon's
   All Products Pack + AI Ultimate codes, Junie CLI 26.12.2 reviewed
   the holdout validation, found and fixed split/count/CI bugs, and

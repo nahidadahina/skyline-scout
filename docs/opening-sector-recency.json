@@ -1,0 +1,36 @@
+{
+ "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw data",
+ "design_credit": "External GPT reviewer (relay-claimed gpt-6.3-astra) proposed the lever, thresholds and ship gates; implemented and verified here. Forecast: 3,800-6,500 targets, 160-220 series, 700-1,500 disagreements, lift -1.0 to +2.5pp, 12% pass chance.",
+ "method": "Label = cast-origin sector of team's earliest cast in [0,20)s after freezetime end (unknown if none, invalid, or simultaneous earliest casts span sectors). Targets: regulation rounds 5-12/17-24 with known label and >=3 known openings in the preceding four same-half rounds. Recency votes 4,3,2,1 newest-to-oldest vs equal votes 1,1,1,1; ties by frozen team-map-side training sector frequency (>=30 labelled train rounds else uniform), then ascending sector name. Pooled paired top-1 lift on chronological holdout of the 126 eligible slices; 10,000 whole-series cluster bootstrap (seed 4107); 2,000 within-half label permutations (seed 4108).",
+ "eligible_targets": 4969,
+ "distinct_holdout_series": 227,
+ "disagreements": 708,
+ "recency_accuracy": 0.5013,
+ "baseline_accuracy": 0.4999,
+ "lift_pp": 0.141,
+ "ci95_pp": [
+  -0.749,
+  1.027
+ ],
+ "placebo": {
+  "reps": 2000,
+  "p_value": 0.0005,
+  "null_median_pp": -2.14,
+  "null_p95_pp": -1.43
+ },
+ "ship_gates": {
+  "eligible_targets>=2000": true,
+  "distinct_holdout_series>=100": true,
+  "disagreements>=500": true,
+  "lift>=3.0pp": false,
+  "bootstrap_lower>0pp": false,
+  "placebo_p<=0.01": true
+ },
+ "verdict": "NO-SHIP",
+ "caveats": [
+  "Cast origin is neither landing location nor proof of player presence next round; live observability of the opening sector must be validated before deployment.",
+  "Half permutations also disrupt economy progression; a positive result establishes predictive order dependence, not deliberate repetition.",
+  "Side for a team-game-half is read from that half's earliest qualifying cast (constant within a half); halves with no qualifying cast contribute no targets.",
+  "Bootstrap cohort is series with >=1 eligible target, resampled jointly across slices; CI covers holdout sampling variation for this frozen rule, not retraining."
+ ]
+}
