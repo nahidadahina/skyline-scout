@@ -235,3 +235,15 @@ Air followed later; see below.
   Worked example: 3/3 shrinks 1.000 → 0.565 while 119/136 shrinks
   0.875 → 0.827, reversing their ranking. Suite **230 → 239 tests,
   all passing**, verified locally after syncing the merged files.
+
+
+## Round 30 JetBrains depth pack (2026-12-27)
+
+Repository-native scaffolding added: `.junie/guidelines.md` (data licence,
+leakage and honesty rules for future Junie tasks), shared `.run/` PyCharm
+run configurations (app, all tests, check_docs; `$PROJECT_DIR$` macros,
+inherited SDK, no machine paths), and `requests/skyline-scout.http`
+HTTP Client requests with assertions. Verified by launching the server
+locally and curl: valid `/api/report` 200, invalid mode 400. This is
+configuration + endpoint evidence, not a claimed PyCharm GUI, HTTP Client
+GUI, or additional Junie execution. See docs/jetbrains-depth.md.

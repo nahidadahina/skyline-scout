@@ -1,0 +1,71 @@
+### Skyline Scout — JetBrains HTTP Client requests
+###
+### Prerequisite: start the server first, either with the shared
+### "Skyline Scout (app.py)" run configuration in .run/ or with
+### `python3 app.py` from the project root. It listens on
+### http://127.0.0.1:8765 and needs no credentials or API keys.
+### Run each request with the gutter icon; the client.test blocks
+### assert the response contract, so a green run is a real check,
+### not just a 200 screenshot.
+
+@host = http://127.0.0.1:8765
+
+### Valid report — bundled synthetic sample, opponent mode
+GET {{host}}/api/report?team=Team%20Nova&map=Harbor&side=defense&mode=opponent
+Accept: application/json
+
+> {%
+client.test("valid report returns 200 with evidence and facets", function () {
+    client.assert(response.status === 200,
+        "expected HTTP 200, got " + response.status);
+    client.assert(response.contentType.mimeType === "application/json",
+        "expected JSON, got " + response.contentType.mimeType);
+    client.assert(response.body.evidence.events > 0,
+        "expected evidence.events > 0 for Team Nova on Harbor/defense");
+    client.assert(response.body.evidence.rounds > 0,
+        "expected evidence.rounds > 0");
+    client.assert(response.body.filters.team === "Team Nova",
+        "filters.team should echo the requested team");
+    client.assert(response.body.filters.mode === "opponent",
+        "filters.mode should echo opponent mode");
+    client.assert(Array.isArray(response.body.tendencies),
+        "tendencies should be an array");
+    client.assert(response.body.facets.teams.indexOf("Team Nova") >= 0,
+        "facets.teams should include the bundled sample team");
+    client.assert(typeof response.body.dataset === "string" &&
+        response.body.dataset.length > 0,
+        "dataset label should be present so synthetic data stays labelled");
+});
+%}
+
+### Valid report — defaults (no filters, mode defaults to opponent)
+GET {{host}}/api/report
+Accept: application/json
+
+> {%
+client.test("default report returns 200 over the whole sample", function () {
+    client.assert(response.status === 200,
+        "expected HTTP 200, got " + response.status);
+    client.assert(response.body.evidence.events > 0,
+        "expected evidence.events > 0 for the unfiltered sample");
+    client.assert(response.body.filters.mode === "opponent",
+        "mode should default to opponent");
+    client.assert(Array.isArray(response.body.anti_strat) &&
+        response.body.anti_strat.length > 0,
+        "anti_strat should contain at least one call or the evidence-bar note");
+});
+%}
+
+### Invalid report — unknown mode must be rejected with 400
+GET {{host}}/api/report?mode=bogus
+Accept: application/json
+
+> {%
+client.test("invalid mode is rejected with 400 and an error field", function () {
+    client.assert(response.status === 400,
+        "expected HTTP 400 for mode=bogus, got " + response.status);
+    client.assert(typeof response.body.error === "string" &&
+        response.body.error.indexOf("mode") >= 0,
+        "error should name the mode field, got: " + response.body.error);
+});
+%}

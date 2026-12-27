@@ -1,0 +1,96 @@
+{
+  "source": "GRID starter data (Sky's The Limit 2026), hackathon use only; aggregates only, no raw/event-level data",
+  "design_predeclared": {
+    "label": "3x3 sector containing cast position + 2000 game units along the horizontal aim direction (interpolated position+view from the ability supplement; pitch ignored; normalised by map bounds and clamped). Aim-projected target sector, not a landing location.",
+    "aim_model": "P(target sector | side, ability) from training casts",
+    "baseline": "P(cast sector | side, ability) from the same training casts, predicting the holdout target sector",
+    "leakage_guard": "holdout view defines the label and is never a feature; identical keys/smoothing for both models",
+    "smoothing": "side level toward uniform strength 9; (side, ability) toward side distribution strength 20; empty cell returns prior",
+    "sample": "team x map slices with >=8 locally present valid VAL series; chronological holdout, train first ceil(2n/3); casts require supplement quality=ok, in_grid, interpolated position+view, named player, attacker/defender side, known bounds, horizontal view norm >= 0.10; all round phases included",
+    "primary_metrics": "cast-weighted holdout log-loss and top-1, pooled over eligible slices, each holdout cast scored once under its own team's slice",
+    "gate": "SHIP iff relative log-loss improvement >= 5% OR top-1 improvement >= 5pp (cast-weighted); else NO-SHIP. Frozen before results; no tuning to rescue the gate."
+  },
+  "population": {
+    "eligible_slices": 126,
+    "slices_with_holdout_casts": 126,
+    "series_parsed": 590,
+    "holdout_series": 227,
+    "ability_events_in_parsed_series": 990258,
+    "casts_included_in_parsed_series": 984020,
+    "excluded_no_ok_supplement": 5513,
+    "excluded_no_map_side_or_name": 0,
+    "excluded_near_vertical_view": 725,
+    "holdout_casts_scored": 137155
+  },
+  "primary_cast_weighted": {
+    "holdout_casts": 137155,
+    "baseline": {
+      "log_loss": 1.9963106708995786,
+      "top1": 0.2688782764026102
+    },
+    "aim": {
+      "log_loss": 1.6679596392670022,
+      "top1": 0.3539280376216689
+    }
+  },
+  "gate": {
+    "relative_log_loss_improvement": 0.1644789242571221,
+    "top1_improvement_pp": 8.504976121905871,
+    "ship": true,
+    "verdict": "SHIP"
+  },
+  "slice_weighted_secondary": {
+    "baseline": {
+      "log_loss": 1.9960526271948698,
+      "top1": 0.27203555462369067
+    },
+    "aim": {
+      "log_loss": 1.6602156526541616,
+      "top1": 0.3581617803973748
+    }
+  },
+  "by_side_secondary": {
+    "attack": {
+      "holdout_casts": 69867,
+      "baseline": {
+        "log_loss": 2.1802127746008098,
+        "top1": 0.1999656490188501
+      },
+      "aim": {
+        "log_loss": 1.747806124028642,
+        "top1": 0.3232999842558003
+      }
+    },
+    "defense": {
+      "holdout_casts": 67288,
+      "baseline": {
+        "log_loss": 1.8053600068986606,
+        "top1": 0.34043217215551064
+      },
+      "aim": {
+        "log_loss": 1.5850528156009485,
+        "top1": 0.3857299964332422
+      }
+    }
+  },
+  "bootstrap_secondary": {
+    "reps": 2000,
+    "seed": 20261227,
+    "relative_log_loss_improvement_ci95": [
+      0.15891168569058914,
+      0.17015498015964697
+    ],
+    "top1_improvement_pp_ci95": [
+      7.92146979667398,
+      9.10499474442325
+    ]
+  },
+  "holdout_target_movement": {
+    "target_differs_from_cast_share": 0.46348292078305564,
+    "sector_chebyshev_distance_shares": {
+      "0": 0.5365170792169444,
+      "1": 0.46348292078305564,
+      "2": 0.0
+    }
+  }
+}
