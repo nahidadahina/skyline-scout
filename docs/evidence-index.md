@@ -4,6 +4,8 @@ One row per headline claim: exact claim, source, locator, verification,
 caveat. Aggregates only — GRID raw data is not in this repo (licence).
 Cast positions are where utility was cast, not landing spots. No claim
 below is coach feedback; the simulated panel is AI-simulated.
+New here? Start with the [90-second Judge Run](judge-run-r46.md), then
+use this index to audit any number it cites.
 
 | ID | Claim | Source | Verification | Caveat |
 |---|---|---|---|---|

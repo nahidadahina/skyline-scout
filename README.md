@@ -30,7 +30,7 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > ledger: evidence ranking won 78 slices, tied 44, lost 4, median
 > +1 held slot per slice ([docs/paired-ledger.md](docs/paired-ledger.md)).
 
-**30-second judge path:** [two-tier prep board](docs/two-tier-prep-board.md) · [prep-sheet case](docs/prep-sheet-case.md) ·
+**Judging in 90 seconds?** [Follow the Judge Run](docs/judge-run-r46.md) — why swap, when not, where the evidence is, with three executable action cards. **30-second judge path:** [two-tier prep board](docs/two-tier-prep-board.md) · [prep-sheet case](docs/prep-sheet-case.md) ·
 [live demo](https://nahidadahina.github.io/skyline-scout/) (Prep Desk →
 Blind Prep Challenge → frame replay) ·
 [evidence index](docs/evidence-index.md) ·

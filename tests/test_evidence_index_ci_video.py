@@ -45,4 +45,14 @@ class EvidenceIndexCiVideoTests(unittest.TestCase):
         paste=(ROOT/"docs/devpost-paste-v2.txt").read_text()
         self.assertIn("09-two-tier-prep-board.png", paste)
         self.assertIn("no demonstrated uplift", paste)
+        # R47: Judge Run unorphaned + executable cards (same test, count unchanged)
+        self.assertIn("docs/judge-run-r46.md", (ROOT/"README.md").read_text())
+        self.assertIn("(judge-run-r46.md)", ev)
+        self.assertIn("docs/judge-run-r46.md", (ROOT/"index.html").read_text())
+        jr=(ROOT/"docs/judge-run-r46.md").read_text()
+        for label in ["Read (fact)","Response (proposed)","Trigger:","Abort:","Confidence: Verify before commit","Why Verify?","No uplift: OUT spycam 59%"]:
+            self.assertIn(label, jr, label)
+        self.assertEqual(jr.count("- Confidence: Verify before commit"),3)
+        for bad in ["landing spot is","will land","guaranteed"]:
+            self.assertNotIn(bad, jr.lower())
 if __name__=="__main__": unittest.main()
