@@ -1,0 +1,182 @@
+{
+  "round": 43,
+  "gate": {
+    "team_specific_held_rate_min": 0.6,
+    "outperform_league_default_pp_min": 10.0,
+    "min_tested_each": 100
+  },
+  "verdict": "NO-SHIP",
+  "league_default": {
+    "n": 438,
+    "held": 349,
+    "collapsed": 89,
+    "untested": 0,
+    "tested": 438,
+    "held_rate": 0.7968,
+    "median_train_share": 0.751,
+    "median_train_sample": 55.0
+  },
+  "team_specific": {
+    "n": 209,
+    "held": 66,
+    "collapsed": 143,
+    "untested": 0,
+    "tested": 209,
+    "held_rate": 0.3158,
+    "median_train_share": 0.75,
+    "median_train_sample": 5
+  },
+  "league_unknown": {
+    "n": 613,
+    "held": 42,
+    "collapsed": 50,
+    "untested": 521,
+    "tested": 92,
+    "held_rate": 0.4565,
+    "median_train_share": 1.0,
+    "median_train_sample": 3
+  },
+  "qualified_league_default": {
+    "n": 293,
+    "held": 266,
+    "collapsed": 27,
+    "untested": 0,
+    "tested": 293,
+    "held_rate": 0.9078,
+    "median_train_share": 0.778,
+    "median_train_sample": 67
+  },
+  "qualified_team_specific": {
+    "n": 26,
+    "held": 13,
+    "collapsed": 13,
+    "untested": 0,
+    "tested": 26,
+    "held_rate": 0.5,
+    "median_train_share": 0.829,
+    "median_train_sample": 56.5
+  },
+  "odds_ratio_default_vs_specific": 8.5,
+  "odds_ratio_ci95": [
+    5.85,
+    12.34
+  ],
+  "train_share_bins": [
+    {
+      "bin": "0.5-0.6",
+      "league_default": {
+        "n": 41,
+        "held": 22,
+        "collapsed": 19,
+        "untested": 0,
+        "tested": 41,
+        "held_rate": 0.5366,
+        "median_train_share": 0.559,
+        "median_train_sample": 77
+      },
+      "team_specific": {
+        "n": 33,
+        "held": 13,
+        "collapsed": 20,
+        "untested": 0,
+        "tested": 33,
+        "held_rate": 0.3939,
+        "median_train_share": 0.512,
+        "median_train_sample": 10
+      }
+    },
+    {
+      "bin": "0.6-0.7",
+      "league_default": {
+        "n": 109,
+        "held": 80,
+        "collapsed": 29,
+        "untested": 0,
+        "tested": 109,
+        "held_rate": 0.7339,
+        "median_train_share": 0.653,
+        "median_train_sample": 68
+      },
+      "team_specific": {
+        "n": 50,
+        "held": 15,
+        "collapsed": 35,
+        "untested": 0,
+        "tested": 50,
+        "held_rate": 0.3,
+        "median_train_share": 0.667,
+        "median_train_sample": 6.0
+      }
+    },
+    {
+      "bin": "0.7-0.8",
+      "league_default": {
+        "n": 105,
+        "held": 85,
+        "collapsed": 20,
+        "untested": 0,
+        "tested": 105,
+        "held_rate": 0.8095,
+        "median_train_share": 0.745,
+        "median_train_sample": 61
+      },
+      "team_specific": {
+        "n": 25,
+        "held": 10,
+        "collapsed": 15,
+        "untested": 0,
+        "tested": 25,
+        "held_rate": 0.4,
+        "median_train_share": 0.75,
+        "median_train_sample": 7
+      }
+    },
+    {
+      "bin": "0.8-0.9",
+      "league_default": {
+        "n": 56,
+        "held": 51,
+        "collapsed": 5,
+        "untested": 0,
+        "tested": 56,
+        "held_rate": 0.9107,
+        "median_train_share": 0.845,
+        "median_train_sample": 54.0
+      },
+      "team_specific": {
+        "n": 15,
+        "held": 4,
+        "collapsed": 11,
+        "untested": 0,
+        "tested": 15,
+        "held_rate": 0.2667,
+        "median_train_share": 0.818,
+        "median_train_sample": 6
+      }
+    },
+    {
+      "bin": "0.9-1.0",
+      "league_default": {
+        "n": 40,
+        "held": 39,
+        "collapsed": 1,
+        "untested": 0,
+        "tested": 40,
+        "held_rate": 0.975,
+        "median_train_share": 0.946,
+        "median_train_sample": 53.0
+      },
+      "team_specific": {
+        "n": 8,
+        "held": 5,
+        "collapsed": 3,
+        "untested": 0,
+        "tested": 8,
+        "held_rate": 0.625,
+        "median_train_share": 0.928,
+        "median_train_sample": 50.0
+      }
+    }
+  ],
+  "caveat": "Retrospective on reused holdout. League modal from other teams over train series only (no holdout leakage). Team-specific cohort has far smaller median train sample, a confounder disclosed above; the evidence-qualified subset (CI low >=50%, n>=12) is the cleaner comparison. Different modal cast-origin zone is not tactical uniqueness, intent, landing spot, or coaching value."
+}

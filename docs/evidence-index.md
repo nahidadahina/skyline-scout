@@ -42,3 +42,4 @@ Reproduce locally: `python3 -m unittest discover -s tests` and
 - E30 Calibrated confidence NO-SHIP: docs/calibrated-confidence.md (GPT predeclared gate; EB prior on modal-selected train shares predicts ~95% held vs 61.9% observed, ECE 33.2pp, Brier skill -46.8%, prep replay 47.1% vs 66.9%; not deployed, selection-bias lesson disclosed)
 - E30 Calibration+abstention: docs/calibration-abstention.md (held 46.3%→92.5% across train-share bins; CI-low frontier)
 - E31 Repro manifest: docs/repro-manifest.md (SHA256 of aggregate JSONs)
+- E32 Distinctiveness audit R43: docs/distinctiveness-audit.md (GPT gate NO-SHIP; league-default held 79.7% 349/438 vs team-specific 31.6% 66/209, qualified 90.8% vs 50.0%, OR 8.5 CI 5.85-12.34; different-zone = fragility warning, not prep-first)

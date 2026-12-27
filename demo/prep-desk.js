@@ -51,7 +51,7 @@ function pdSchematicHtml(ws) {
 
 function pdDistinctLabel(c) {
   if (c.distinctiveness === "different from league modal zone")
-    return "differs from league modal zone — opponent-specific signal";
+    return "differs from league modal zone — fragility warning: different-zone reads held 31.6% vs 79.7% league-default on unseen series; verify in VOD before prepping";
   if (c.distinctiveness === "no league baseline")
     return "no league baseline — distinctiveness unknown";
   return "league-default zone — default confirmation, generic prep covers it";
@@ -129,7 +129,7 @@ const PD_DECISIONS = { u: "Undecided", m: "Monitor", p: "Prepare contingency", x
 
 function pdBoardBlocks(c) {
   const discuss = c.distinctiveness === "different from league modal zone"
-    ? "Opponent-specific signal: discuss a conditional response for this cast origin, rehearsed only if the VOD check confirms recurrence."
+    ? "Fragility warning: different-zone reads held only 31.6% on unseen series (vs 79.7% league-default). Discuss only after the VOD check confirms recurrence; do not spend a prep slot on distinctiveness alone."
     : c.distinctiveness === "no league baseline"
     ? "Distinctiveness unknown: discuss information gathering first; do not build a counter on this read alone."
     : "League-default zone: generic prep covers it — discuss only whether your default already answers it before spending a slot.";
