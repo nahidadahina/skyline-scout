@@ -339,6 +339,87 @@ def zone_tendencies(events: list[Event], top_n: int = 5) -> list[dict]:
     return tendencies[:top_n]
 
 
+def _finite_number(value: object, name: str) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} must be finite and numeric") from exc
+    if not math.isfinite(number):
+        raise ValueError(f"{name} must be finite and numeric")
+    return number
+
+
+def shrunk_share(hits: float, sample: float, prior_share: float,
+                 prior_strength: float = 20.0) -> float:
+    """Return the empirical-Bayes share estimate for one tendency."""
+    hits = _finite_number(hits, "hits")
+    sample = _finite_number(sample, "sample")
+    prior_share = _finite_number(prior_share, "prior_share")
+    prior_strength = _finite_number(prior_strength, "prior_strength")
+    if sample < 0 or hits < 0 or hits > sample:
+        raise ValueError("hits and sample must satisfy 0 <= hits <= sample")
+    if not 0 <= prior_share <= 1:
+        raise ValueError("prior_share must be between 0 and 1")
+    if prior_strength <= 0:
+        raise ValueError("prior_strength must be positive")
+    if sample == 0:
+        return prior_share
+    return (hits + prior_strength * prior_share) / (sample + prior_strength)
+
+
+def rank_tendencies_shrunk(tendencies: list[dict],
+                           league_shares: dict | None = None,
+                           prior_strength: float = 20.0) -> list[dict]:
+    """Return copied tendencies ranked by prior-shrunk share.
+
+    ``league_shares`` may map ``(ability, zone)`` pairs to league shares.
+    Missing priors use the mean share across the supplied tendencies.
+    """
+    if not tendencies:
+        return []
+    if league_shares is not None and not isinstance(league_shares, dict):
+        raise ValueError("league_shares must be a mapping")
+
+    try:
+        shares = [_finite_number(tendency["share"], "share")
+                  for tendency in tendencies]
+    except KeyError as exc:
+        raise ValueError(f"missing tendency field: {exc.args[0]}") from exc
+    fallback_prior = sum(shares) / len(tendencies)
+    ranked = []
+    for tendency in tendencies:
+        copied = dict(tendency)
+        try:
+            key = (tendency["ability"], tendency["zone"])
+            league_prior = (league_shares.get(key)
+                            if league_shares is not None else None)
+            prior = (fallback_prior if league_prior is None else
+                     _finite_number(league_prior, "league share"))
+            estimate = shrunk_share(
+                tendency["hits"], tendency["sample"], prior, prior_strength)
+        except KeyError as exc:
+            raise ValueError(f"missing tendency field: {exc.args[0]}") from exc
+        copied["prior_share"] = prior
+        copied["shrunk_share"] = round(estimate, 3)
+        ranked.append(copied)
+
+    raw_order = sorted(
+        range(len(ranked)),
+        key=lambda index: (-_finite_number(ranked[index]["share"], "share"),
+                           -_finite_number(ranked[index]["sample"], "sample"),
+                           ranked[index]["ability"], ranked[index]["zone"]))
+    for rank, index in enumerate(raw_order, start=1):
+        ranked[index]["raw_rank"] = rank
+
+    ranked.sort(key=lambda tendency: (
+        -tendency["shrunk_share"],
+        -_finite_number(tendency["sample"], "sample"),
+        tendency["ability"], tendency["zone"]))
+    for rank, tendency in enumerate(ranked, start=1):
+        tendency["shrunk_rank"] = rank
+    return ranked
+
+
 def sector_cell(zone: str) -> tuple[int, int] | None:
     """Return the zero-based column and row for an exact sector name."""
     if (isinstance(zone, str) and len(zone) == 9 and zone.startswith("Sector ")
@@ -706,6 +787,7 @@ def analyze(events: list[Event], team: str = "", map_name: str = "",
                              "time_s": e.round_time_s}
                             for e in selected if e.event_type == "operator"],
         "tendencies": tendencies,
+        "tendencies_shrunk": rank_tendencies_shrunk(tendencies),
         "cross_team_comparison": compare_ability_across_teams(
             events, ability=ability, map_name=map_name, side=side),
         "operator_profile": profile,
@@ -718,7 +800,8 @@ def analyze(events: list[Event], team: str = "", map_name: str = "",
             "Shares are event-based (hits/sample events); distinct-round "
             "counts are shown alongside. Wilson 95% CI; recommendations "
             "require >=45% share over >=12 events and are hypotheses to "
-            "validate, not certainties."),
+            "validate, not certainties. Shrunk tendencies use empirical-Bayes "
+            "priors to rank habits without changing the raw shares."),
     }
 
 
