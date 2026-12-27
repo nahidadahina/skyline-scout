@@ -1,0 +1,59 @@
+{
+  "calibration_bins": [
+    {
+      "bin": "0.5-0.6",
+      "tested": 82,
+      "held_rate": 0.4634
+    },
+    {
+      "bin": "0.6-0.7",
+      "tested": 175,
+      "held_rate": 0.5886
+    },
+    {
+      "bin": "0.7-0.8",
+      "tested": 136,
+      "held_rate": 0.6985
+    },
+    {
+      "bin": "0.8-0.9",
+      "tested": 81,
+      "held_rate": 0.7901
+    },
+    {
+      "bin": "0.9-1.0",
+      "tested": 53,
+      "held_rate": 0.9245
+    }
+  ],
+  "calibration_verdict": "SHIP",
+  "abstention_frontier": [
+    {
+      "ci_low_threshold": 0.3,
+      "tested_retained": 570,
+      "held_rate": 0.7246
+    },
+    {
+      "ci_low_threshold": 0.4,
+      "tested_retained": 461,
+      "held_rate": 0.8113
+    },
+    {
+      "ci_low_threshold": 0.5,
+      "tested_retained": 365,
+      "held_rate": 0.8685
+    },
+    {
+      "ci_low_threshold": 0.6,
+      "tested_retained": 250,
+      "held_rate": 0.92
+    },
+    {
+      "ci_low_threshold": 0.7,
+      "tested_retained": 146,
+      "held_rate": 0.9452
+    }
+  ],
+  "abstention_verdict": "SHIP",
+  "caveat": "Retrospective on reused holdout, tested tendencies only (untested excluded, not failures); not future-patch calibration, not coaching benefit, cast origin not landing."
+}

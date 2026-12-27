@@ -39,3 +39,6 @@ Reproduce locally: `python3 -m unittest discover -s tests` and
 - E27 Counterfactual prep optimizer: docs/counterfactual-prep.md (K=3 +67.5% relative, K=5 +44.0%, K=10 tie by construction; retrospective proxy)
 - E28 Stability stress: docs/stability-stress.md (252 contexts, 50,400 perturbations, median Jaccard 1.0, mean 0.7598; synthetic sensitivity)
 - E29 Evidence audit: docs/evidence-audit.md (311/311 cards resolve, deterministic receipts; not VOD links)
+- E30 Calibrated confidence NO-SHIP: docs/calibrated-confidence.md (GPT predeclared gate; EB prior on modal-selected train shares predicts ~95% held vs 61.9% observed, ECE 33.2pp, Brier skill -46.8%, prep replay 47.1% vs 66.9%; not deployed, selection-bias lesson disclosed)
+- E30 Calibration+abstention: docs/calibration-abstention.md (held 46.3%→92.5% across train-share bins; CI-low frontier)
+- E31 Repro manifest: docs/repro-manifest.md (SHA256 of aggregate JSONs)
