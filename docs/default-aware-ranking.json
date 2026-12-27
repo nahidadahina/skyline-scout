@@ -1,0 +1,143 @@
+{
+  "source": "docs/grid-corpus-summary.json aggregates only; no raw GRID data",
+  "formula": "score = train Wilson CI low + 0.10 league same-zone / -0.10 different-zone / 0 unknown (frozen, GPT gate)",
+  "slices": 126,
+  "budgets": {
+    "3": {
+      "evidence": {
+        "allocated_slots": 378,
+        "filled_slots": 378,
+        "held": 253,
+        "collapsed": 39,
+        "untested": 86,
+        "validated_yield": 0.6693,
+        "waste_rate": 0.1032,
+        "tested_coverage": 0.7725
+      },
+      "default_aware": {
+        "allocated_slots": 378,
+        "filled_slots": 378,
+        "held": 261,
+        "collapsed": 35,
+        "untested": 82,
+        "validated_yield": 0.6905,
+        "waste_rate": 0.0926,
+        "tested_coverage": 0.7831
+      },
+      "yield_diff_pp": 2.12,
+      "waste_diff_pp": -1.06
+    },
+    "5": {
+      "evidence": {
+        "allocated_slots": 630,
+        "filled_slots": 630,
+        "held": 350,
+        "collapsed": 89,
+        "untested": 191,
+        "validated_yield": 0.5556,
+        "waste_rate": 0.1413,
+        "tested_coverage": 0.6968
+      },
+      "default_aware": {
+        "allocated_slots": 630,
+        "filled_slots": 630,
+        "held": 363,
+        "collapsed": 85,
+        "untested": 182,
+        "validated_yield": 0.5762,
+        "waste_rate": 0.1349,
+        "tested_coverage": 0.7111
+      },
+      "yield_diff_pp": 2.06,
+      "waste_diff_pp": -0.64
+    },
+    "10": {
+      "evidence": {
+        "allocated_slots": 1260,
+        "filled_slots": 1260,
+        "held": 457,
+        "collapsed": 282,
+        "untested": 521,
+        "validated_yield": 0.3627,
+        "waste_rate": 0.2238,
+        "tested_coverage": 0.5865
+      },
+      "default_aware": {
+        "allocated_slots": 1260,
+        "filled_slots": 1260,
+        "held": 457,
+        "collapsed": 282,
+        "untested": 521,
+        "validated_yield": 0.3627,
+        "waste_rate": 0.2238,
+        "tested_coverage": 0.5865
+      },
+      "yield_diff_pp": 0.0,
+      "waste_diff_pp": 0.0
+    }
+  },
+  "k3_yield_diff_cluster_bootstrap_ci95": [
+    0.0026,
+    0.0402
+  ],
+  "stratification": {
+    "bins": [
+      {
+        "bin": "1-4",
+        "same_tested": 30,
+        "diff_tested": 98,
+        "same_held_rate": 0.5667,
+        "diff_held_rate": 0.2245,
+        "overlap_weight": 22.97
+      },
+      {
+        "bin": "5-9",
+        "same_tested": 37,
+        "diff_tested": 49,
+        "same_held_rate": 0.5135,
+        "diff_held_rate": 0.3265,
+        "overlap_weight": 21.08
+      },
+      {
+        "bin": "10-19",
+        "same_tested": 28,
+        "diff_tested": 21,
+        "same_held_rate": 0.7143,
+        "diff_held_rate": 0.2857,
+        "overlap_weight": 12.0
+      },
+      {
+        "bin": "20-49",
+        "same_tested": 108,
+        "diff_tested": 13,
+        "same_held_rate": 0.787,
+        "diff_held_rate": 0.6154,
+        "overlap_weight": 11.6
+      },
+      {
+        "bin": "50+",
+        "same_tested": 235,
+        "diff_tested": 28,
+        "same_held_rate": 0.8851,
+        "diff_held_rate": 0.5,
+        "overlap_weight": 25.02
+      }
+    ],
+    "overlap_weighted_advantage_pp": 30.83,
+    "cluster_bootstrap_ci95": [
+      0.2226,
+      0.3932
+    ]
+  },
+  "gate_checks": {
+    "k3_yield_ge_72": false,
+    "k3_bootstrap_ci_low_ge_2pp": false,
+    "k5_regress_le_1pp": true,
+    "k10_regress_le_1pp": true,
+    "k3_waste_down_ge_2pp": false,
+    "stratified_advantage_ge_10pp": true,
+    "stratified_ci_low_gt_0": true
+  },
+  "verdict": "NO-SHIP",
+  "caveat": "This retrospective improvement reuses the holdout that motivated the ranking adjustment and therefore constitutes exploratory evidence, not independent out-of-sample confirmation."
+}

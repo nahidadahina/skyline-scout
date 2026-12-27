@@ -43,3 +43,4 @@ Reproduce locally: `python3 -m unittest discover -s tests` and
 - E30 Calibration+abstention: docs/calibration-abstention.md (held 46.3%→92.5% across train-share bins; CI-low frontier)
 - E31 Repro manifest: docs/repro-manifest.md (SHA256 of aggregate JSONs)
 - E32 Distinctiveness audit R43: docs/distinctiveness-audit.md (GPT gate NO-SHIP; league-default held 79.7% 349/438 vs team-specific 31.6% 66/209, qualified 90.8% vs 50.0%, OR 8.5 CI 5.85-12.34; different-zone = fragility warning, not prep-first)
+- E33 Default-aware ranking R44: docs/default-aware-ranking.md (GPT gate NO-SHIP; K=3 66.9%->69.0% +2.12pp CI [+0.3,+4.0]pp vs gate 72%/CI-low +2pp/waste -2pp, not deployed; matched stratification overlap-weighted default advantage +30.8pp CI [+22.3,+39.3]pp, not a sample-size artifact; exploratory, reuses motivating holdout)

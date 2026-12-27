@@ -51,7 +51,7 @@ function pdSchematicHtml(ws) {
 
 function pdDistinctLabel(c) {
   if (c.distinctiveness === "different from league modal zone")
-    return "differs from league modal zone — fragility warning: different-zone reads held 31.6% vs 79.7% league-default on unseen series; verify in VOD before prepping";
+    return "differs from league modal zone — fragility warning: different-zone reads held 31.6% vs 79.7% league-default on unseen series (+30.8pp matched by train-sample bins, round 44); verify in VOD before prepping";
   if (c.distinctiveness === "no league baseline")
     return "no league baseline — distinctiveness unknown";
   return "league-default zone — default confirmation, generic prep covers it";
