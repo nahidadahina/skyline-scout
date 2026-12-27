@@ -217,3 +217,22 @@ button.bc-card:hover, button.bc-card:focus-visible { border-color: var(--accent)
 .pd-schematic-box { position: relative; height: 300px; border: 1px solid var(--line); border-radius: 12px; background: rgba(53,182,255,.03); overflow: hidden; }
 .pd-callout-dot { position: absolute; transform: translate(-50%,-50%); font-size: 10.5px; color: var(--muted); white-space: nowrap; padding: 1px 5px; border-radius: 999px; }
 .pd-callout-hot { color: #04101f; background: var(--accent); font-weight: 800; font-size: 12px; z-index: 2; }
+
+/* --- Round 32 hero restructure --- */
+.workflow { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; list-style:none; padding:0; margin:16px 0 4px; }
+.workflow li { border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; padding:12px 14px; background:rgba(53,182,255,.06); }
+.workflow strong { display:block; font-size:16px; }
+.workflow span { color:var(--muted); font-size:13.5px; line-height:1.45; }
+.diff-wrap { overflow-x:auto; margin-top:14px; }
+.diff-table { margin:0; }
+.diff-table caption { font-weight:700; color:var(--text); font-size:15px; padding:0 0 8px; }
+.diff-table caption span { font-weight:400; color:var(--muted); font-size:13px; }
+.diff-table td:first-child { color:var(--muted); }
+.diff-table td:last-child { font-weight:600; }
+.hero-cta { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 6px; }
+.cta-primary,.cta-secondary { display:inline-flex; align-items:center; min-height:44px; padding:10px 18px; border-radius:999px; text-decoration:none; font-weight:700; }
+.cta-primary { background:var(--accent); color:#04101f; }
+.cta-secondary { border:1px solid var(--line); color:var(--text); background:var(--card); }
+.audit-story { margin-top:10px; color:var(--muted); font-size:14.5px; line-height:1.6; }
+.audit-story summary { cursor:pointer; font-weight:600; color:var(--accent); min-height:44px; display:flex; align-items:center; }
+@media (max-width:560px){ .workflow{grid-template-columns:1fr;} .hero-cta a{flex:1 1 auto; justify-content:center;} }

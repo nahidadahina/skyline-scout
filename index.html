@@ -28,11 +28,41 @@
 <header class="hero">
   <div class="brand"><div class="logo" aria-hidden="true">S</div>
     <div><h1>Three prep slots per opponent, per map — ranked by what holds.</h1>
-    <p>Skyline Scout: evidence ranking lifts unseen-series read survival from 40.0% to 66.9% (+27.0 pp, 95% CI [22, 32]) across 817 GRID series and 1,342,453 utility casts. Retrospective scouting audit, not a win-rate promise.</p></div>
+    <p>Skyline Scout freezes opponent tendencies, tests them on unseen series, and lifts validated reads from 40.0% to 66.9% on the same 3 slots.</p></div>
   </div>
-  <p class="badge">Static live demo · real GRID aggregates · no backend, no raw data</p>
-
-  <p class="conclusion"><strong>The expensive scouting mistake is prepping for a habit that already moved.</strong>
+  <p class="conclusion"><strong>282 of 1,260 frozen tendencies collapsed on unseen series; 158 had looked strong.</strong>
+  Skyline Scout grades them do-not-act and keeps weak slots blank. Retrospective cast-origin
+  reads, no live coach trial or win promise.</p>
+  <ol class="workflow" aria-label="How Skyline Scout works">
+    <li><strong>1 · Freeze</strong><span>1,260 cast-origin tendencies, train split only</span></li>
+    <li><strong>2 · Test unseen</strong><span>held / collapsed / untested on later series</span></li>
+    <li><strong>3 · Spend 3 slots</strong><span>up to 3 survivors per map — abstain if weak</span></li>
+  </ol>
+  <ul class="big-numbers" aria-label="Headline numbers">
+    <li class="big"><span class="num">66.9% vs 40.0%</span>
+      <span class="cap">validated reads, same 3 prep slots · +27.0pp (95% CI [22.0, 32.0]pp)</span></li>
+    <li class="big warn"><span class="num">282</span>
+      <span class="cap">collapsed on unseen series — <strong>do not act</strong>; 158 looked strong in training</span></li>
+    <li class="big"><span class="num">107–5</span>
+      <span class="cap">slot-swap wins vs losses unseen · blind placebo p=0.0001</span></li>
+  </ul>
+  <div class="diff-wrap">
+    <table class="diff-table">
+      <caption>Why not just rank by frequency? <span>817 GRID series · 1,342,453 casts · cast origin, not landing spot</span></caption>
+      <thead><tr><th scope="col">Naive frequency report</th><th scope="col">Skyline Scout</th></tr></thead>
+      <tbody>
+        <tr><td>Ranks by training share</td><td>Freezes, then validates on unseen series</td></tr>
+        <tr><td>Can surface 158 false-strong habits</td><td>Grades 282 collapsed habits do-not-act</td></tr>
+        <tr><td>Always fills 3 picks</td><td>Abstains — 5 matchups ship an honest blank</td></tr>
+        <tr><td>No falsification check</td><td>Blind placebo: 107–5 swaps, p=0.0001</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hero-cta"><a class="cta-primary" href="#prep-desk">Build a prep sheet ↓</a>
+  <a class="cta-secondary" href="#blind-challenge">Play the Blind Prep Challenge</a>
+  <a class="cta-secondary" href="docs/prep-budget.md">Evidence: prep-budget audit</a></p>
+  <details class="audit-story"><summary>Full audit story — league baseline, model edge, JetBrains build</summary>
+  <p><strong>The expensive scouting mistake is prepping for a habit that already moved.</strong>
   Skyline Scout froze 1,260 tendencies and tested them on series it had never seen:
   <strong>282 collapsed</strong> — and 158 of those had looked strong in training (≥70% share),
   exactly the patterns a naive report would build a game plan around — the same 158 wasted prep slots in the decision simulation below. We grade those
@@ -45,20 +75,7 @@
   136,546 holdout casts — an adopted external experiment, caveats attached
   (<a href="docs/feature-model.md">docs/feature-model.md</a>).
   Built with PyCharm, six scoped Junie CLI tasks and two JetBrains Air cloud tasks merged as PR #1 and PR #2;
-  zero dependencies, 287 unit tests.</p>
-
-  <ul class="big-numbers" aria-label="Headline numbers">
-    <li class="big"><span class="num">66.9% vs 40.0%</span>
-      <span class="cap">validated reads, same 3 prep slots per matchup<br>evidence-aware vs naive frequency · +27.0pp (95% CI [22.0, 32.0]pp)</span></li>
-    <li class="big warn"><span class="num">282</span>
-      <span class="cap">tendencies collapsed on unseen series<br><strong>do not act</strong> — 158 looked strong (≥70%) in training</span></li>
-    <li class="big"><span class="num">107–5</span>
-      <span class="cap">wins vs losses from 195 prep-slot swaps on unseen series<br>blind placebo p=0.0001 · 173 act habits are default confirmations</span></li>
-    <li class="big"><span class="num">7</span>
-      <span class="cap">different-callout act signals vs league baseline<br>268 holdout casts · 87.7% vs 1.5% (sector grid: only 3)</span></li>
-    <li class="big"><span class="num">817/817</span>
-      <span class="cap">GRID series audited · 1,342,453 casts<br>1,260 tendencies frozen, tested unseen</span></li>
-  </ul>
+  zero dependencies, 293 unit tests.</p></details>
   <nav class="judge-nav" aria-label="30-second tour">
     <span class="judge-nav-label">30-second tour:</span>
     <a href="#blind-challenge">0 · Blind Prep Challenge</a>
