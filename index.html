@@ -47,10 +47,6 @@
   The filter pays: same 3 prep slots per matchup, evidence-aware ranking validated
   <strong>66.9%</strong> of reads vs <strong>40.0%</strong> naive, and 195 slot swaps produced
   <strong>107 wins against 5 losses</strong> (blind placebo p=0.0001).
-  And a GPT-proposed opening-handoff test was run under predeclared ship gates and
-  <strong>rejected (NO-SHIP)</strong>: +5.8 extra hits/100 matched cue rounds on only
-  30 holdout rounds, CI [-7.8, 20.6], placebo p=0.27
-  (<a href="docs/handoff-cards.md">docs/handoff-cards.md</a>).
   Built with PyCharm, six scoped Junie CLI tasks and one JetBrains Air cloud task merged as PR #1;
   zero dependencies, 191 unit tests.</p>
 
@@ -323,6 +319,11 @@
       prototype above places top tendencies at their mean cast times; it is labelled
       <code>is_real_round: false</code> in its data file and reconstructs no actual
       round, movement, or frame sequence.</li>
+      <li><strong>A candidate extension was gated out.</strong> Opening Handoff Cards
+      (externally proposed, predeclared ship gates) failed five of six gates on holdout
+      (+5.8/100 matched cue rounds, only 30 rounds, 95% CI [-7.8, 20.6], placebo p=0.27):
+      <strong>NO-SHIP</strong>, not recommended and not retuned
+      (<a href="docs/handoff-cards.md">docs/handoff-cards.md</a>).</li>
       <li><strong>Synthetic sample is separate.</strong> The full local app
       (<code>python3 app.py</code>) preloads a clearly labelled synthetic dataset with fictional
       teams/maps so the pipeline runs offline; import a real telemetry CSV to scout for real.
