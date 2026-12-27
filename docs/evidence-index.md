@@ -31,6 +31,7 @@ below is coach feedback; the simulated panel is AI-simulated.
 | E22 | CI: unittest + check_docs on push/PR, zero deps |  [ci-workflow.yml](ci-workflow.yml) template; live path `.github/workflows/ci.yml` | workflow file + local run | push blocked 403 workflow permission; not live, no green claim |
 | E23 | Frame replay 60fps canvas interpolation of 2s bins, fps/p95 readout | `demo/frame-replay.js`, [replay-aggregate.json](replay-aggregate.json) | `tests/test_tech_levers.py` (Node) | interpolated aggregate, not a real round |
 | E24 | SSE stream seq/cursor/Last-Event-ID resume, 1000 events, 10 reconnects no dup/gap | `app.py` `/api/stream`, `demo/stream-client.js` | `tests/test_tech_levers.py` | local server only; sample/uploaded dataset replay |
+| E26 | Player aim fingerprint NO-SHIP: +2.19% log-loss (gate 5%), 61.0% players positive (gate 65%), shuffled -1.10%, 282 players | [player-aim.md](player-aim.md) | `tests/test_player_aim.py` | aggregate only, no player names; aim sector not landing; weak signal not deployed |
 | E25 | Aim distance sweep 0-6000, plateau 1000-3000, 2000 frozen | [aim-sweep.md](aim-sweep.md), `aim-sweep.json` | `tests/test_tech_levers.py` | sensitivity validation, not tuning; not landing spot |
 
 Reproduce locally: `python3 -m unittest discover -s tests` and

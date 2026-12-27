@@ -1,0 +1,24 @@
+{
+  "design": "player-conditioned P(aim target sector|player,side,ability) smoothed toward pooled, same slices/split/label as aim_spike; aggregate only, no player names; aim-projected sector not landing",
+  "gate_predeclared": ">=5% rel log-loss, >=65% players positive, >=10 eligible >=30 holdout, shuffled retains <25% lift",
+  "real": {
+    "eligible_players": 282,
+    "holdout_casts": 137155,
+    "pooled_log_loss": 1.9093,
+    "player_log_loss": 1.8676,
+    "relative_improvement": 0.0219,
+    "positive_players": 172,
+    "positive_share": 0.6099
+  },
+  "shuffled_control": {
+    "eligible_players": 282,
+    "holdout_casts": 137155,
+    "pooled_log_loss": 1.9093,
+    "player_log_loss": 1.9302,
+    "relative_improvement": -0.011,
+    "positive_players": 20,
+    "positive_share": 0.0709
+  },
+  "shuffled_retained_share": -0.5023,
+  "verdict": "NO-SHIP"
+}

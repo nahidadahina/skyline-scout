@@ -7,7 +7,7 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > (+27.0pp, 95% CI [22.0, 32.0]pp), and its 195 slot swaps produced
 > **107 wins against 5 losses** on unseen series (blind placebo p=0.0001).
 > Built with PyCharm, six scoped Junie CLI tasks and two JetBrains Air
-> cloud tasks merged as PR #1 and PR #2; zero dependencies, 301 unit tests.
+> cloud tasks merged as PR #1 and PR #2; zero dependencies, 303 unit tests.
 
 **30-second judge path:** [live demo](https://nahidadahina.github.io/skyline-scout/) (Prep Desk → Blind Prep Challenge → frame replay) · [evidence index E1–E25](docs/evidence-index.md) · [gallery pack](docs/gallery/README.md) — or `python3 app.py`, open <http://127.0.0.1:8765>.
 
@@ -386,10 +386,12 @@ tools/build_replay.py     replay-prototype JSON from committed aggregates
 tools/operator_profile.py cross-slice Operator engagement profile
 tools/handoff_cards.py    GPT-proposed opening-handoff test (NO-SHIP, gates predeclared)
 tools/opening_sector_recency.py GPT-proposed recency-vs-frequency test (NO-SHIP)
-tests/                    301 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
+tests/                    303 unit tests (analysis, corpus, tools, docs, replay, conditional, feature model, decision sim, handoff cards, utility clock, opening recency, early utility load, prep planner)
 docs/                   verification log, heatmap evidence, aggregate results
 .idea/                  PyCharm project files (committed as evidence)
 JETBRAINS_AI.md         JetBrains + AI workflow evidence record
 ```
 
 Round 31: Operator economy profile SHIP (+3.51% holdout log-loss, engagements not buys) and sequence tendencies NO-SHIP on validity audit (plant-event capture artifact) — docs/operator-sequence.md. Aim projection productized in live demo, not a landing spot.
+
+Evaluated in aggregate across 282 eligible players (no player names), the player-conditioned model on aim-projected sector (not landing) is **NO-SHIP**: although it beat the -1.10% shuffled control, its 2.19% holdout log-loss gain and 61.0% positive-player rate fell short of the 5% and 65% gates ([docs/player-aim.md](docs/player-aim.md)).
