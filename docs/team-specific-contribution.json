@@ -1,0 +1,172 @@
+{
+  "status": "predeclared rules in tools/team_specific_contribution.py docstring, written before first run",
+  "source": "docs/grid-corpus-summary.json aggregates only; no raw GRID data",
+  "slices": 126,
+  "k": 3,
+  "allocated_slots_per_policy": 378,
+  "label_availability_boundary": "league fields populated only when holdout_sample > 0 in the frozen aggregate; labelled picks are tested by construction, untested picks are league_unknown; retrospective accounting, not a pre-freeze observable composition",
+  "candidate_pool": {
+    "team_specific": {
+      "selected": 209,
+      "share_of_allocated": 0.1659,
+      "held": 66,
+      "collapsed": 143,
+      "untested": 0,
+      "tested": 209,
+      "held_among_tested": 0.3158,
+      "yield_contribution_pp": 5.24,
+      "share_of_policy_held": 0.1444
+    },
+    "league_default": {
+      "selected": 438,
+      "share_of_allocated": 0.3476,
+      "held": 349,
+      "collapsed": 89,
+      "untested": 0,
+      "tested": 438,
+      "held_among_tested": 0.7968,
+      "yield_contribution_pp": 27.7,
+      "share_of_policy_held": 0.7637
+    },
+    "league_unknown": {
+      "selected": 613,
+      "share_of_allocated": 0.4865,
+      "held": 42,
+      "collapsed": 50,
+      "untested": 521,
+      "tested": 92,
+      "held_among_tested": 0.4565,
+      "yield_contribution_pp": 3.33,
+      "share_of_policy_held": 0.0919
+    }
+  },
+  "policies": {
+    "naive_frequency": {
+      "allocated_slots": 378,
+      "held": 151,
+      "tested_picks": 217,
+      "cohorts": {
+        "team_specific": {
+          "selected": 50,
+          "share_of_allocated": 0.1323,
+          "held": 11,
+          "collapsed": 39,
+          "untested": 0,
+          "tested": 50,
+          "held_among_tested": 0.22,
+          "yield_contribution_pp": 2.91,
+          "share_of_policy_held": 0.0728,
+          "share_of_tested_picks": 0.2304
+        },
+        "league_default": {
+          "selected": 142,
+          "share_of_allocated": 0.3757,
+          "held": 126,
+          "collapsed": 16,
+          "untested": 0,
+          "tested": 142,
+          "held_among_tested": 0.8873,
+          "yield_contribution_pp": 33.33,
+          "share_of_policy_held": 0.8344,
+          "share_of_tested_picks": 0.6544
+        },
+        "league_unknown": {
+          "selected": 186,
+          "share_of_allocated": 0.4921,
+          "held": 14,
+          "collapsed": 11,
+          "untested": 161,
+          "tested": 25,
+          "held_among_tested": 0.56,
+          "yield_contribution_pp": 3.7,
+          "share_of_policy_held": 0.0927,
+          "share_of_tested_picks": 0.1152
+        }
+      }
+    },
+    "scout_evidence_wilson": {
+      "allocated_slots": 378,
+      "held": 253,
+      "tested_picks": 292,
+      "cohorts": {
+        "team_specific": {
+          "selected": 31,
+          "share_of_allocated": 0.082,
+          "held": 17,
+          "collapsed": 14,
+          "untested": 0,
+          "tested": 31,
+          "held_among_tested": 0.5484,
+          "yield_contribution_pp": 4.5,
+          "share_of_policy_held": 0.0672,
+          "share_of_tested_picks": 0.1062
+        },
+        "league_default": {
+          "selected": 235,
+          "share_of_allocated": 0.6217,
+          "held": 216,
+          "collapsed": 19,
+          "untested": 0,
+          "tested": 235,
+          "held_among_tested": 0.9191,
+          "yield_contribution_pp": 57.14,
+          "share_of_policy_held": 0.8538,
+          "share_of_tested_picks": 0.8048
+        },
+        "league_unknown": {
+          "selected": 112,
+          "share_of_allocated": 0.2963,
+          "held": 20,
+          "collapsed": 6,
+          "untested": 86,
+          "tested": 26,
+          "held_among_tested": 0.7692,
+          "yield_contribution_pp": 5.29,
+          "share_of_policy_held": 0.0791,
+          "share_of_tested_picks": 0.089
+        }
+      }
+    }
+  },
+  "net_scout_minus_naive_by_cohort": {
+    "team_specific": {
+      "selected_diff": -19,
+      "held_diff_slots": 6,
+      "yield_diff_pp": 1.59,
+      "share_of_total_net_held": 0.0588
+    },
+    "league_default": {
+      "selected_diff": 93,
+      "held_diff_slots": 90,
+      "yield_diff_pp": 23.81,
+      "share_of_total_net_held": 0.8824
+    },
+    "league_unknown": {
+      "selected_diff": -74,
+      "held_diff_slots": 6,
+      "yield_diff_pp": 1.59,
+      "share_of_total_net_held": 0.0588
+    }
+  },
+  "total_net_held_slots": 102,
+  "scout_team_specific_extra": {
+    "slices_with_at_least_one_labelled_team_specific_pick": 25,
+    "evidence_qualified_among_scout_team_specific": {
+      "selected": 17,
+      "share_of_allocated": 0.045,
+      "held": 11,
+      "collapsed": 6,
+      "untested": 0,
+      "tested": 17,
+      "held_among_tested": 0.6471,
+      "yield_contribution_pp": 2.91,
+      "share_of_policy_held": 0.0435
+    }
+  },
+  "caveats": [
+    "Retrospective slot accounting on a reused holdout with a post-hoc cohort label; not causal attribution.",
+    "Different modal cast-origin zone is not tactical uniqueness, intent, landing spot, or coaching value.",
+    "Validated yield is not win rate or coach adoption.",
+    "Untested stays in the 378 denominator; unknown, not failure."
+  ]
+}

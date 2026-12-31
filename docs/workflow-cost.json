@@ -1,0 +1,38 @@
+{
+  "protocol": "predeclared in tools/workflow_cost.py docstring; all 126 matchups; operation counts only, no human time claimed",
+  "matchups": 126,
+  "manual_ops_per_matchup": {
+    "median": 56.0,
+    "mean": 48.99,
+    "min": 14,
+    "max": 58,
+    "total": 6173
+  },
+  "scout_ops_per_matchup": {
+    "median": 2.0,
+    "mean": 2,
+    "min": 2,
+    "max": 2,
+    "total": 252
+  },
+  "ops_ratio_median": 28.0,
+  "manual_filled_slots": 311,
+  "scout_filled_slots": 311,
+  "slot_agreement": {
+    "shared": 301,
+    "manual": 311,
+    "scout": 311
+  },
+  "scout_field_completeness": {
+    "present": 3110,
+    "total": 3110,
+    "counterexample_explicit_null": 56
+  },
+  "caveats": [
+    "Operation counts under a stated counting convention, not measured human time or minutes saved.",
+    "Manual lookup counts once regardless of table size (favourable to manual path); sorting/search friction not counted.",
+    "Scout path cost excludes one-time build/precompute; manual path excludes analyst training.",
+    "Selection rules differ (support-gated share vs Wilson ranking + non-redundancy); agreement reported, neither treated as ground truth.",
+    "Cast origin, not landing spot; aggregates only."
+  ]
+}

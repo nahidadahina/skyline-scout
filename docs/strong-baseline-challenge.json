@@ -1,0 +1,188 @@
+{
+  "status": "predeclared rules in tools/strong_baseline_challenge.py docstring, written before first run; all policies reported regardless of outcome",
+  "source": "docs/grid-corpus-summary.json aggregates only; no raw GRID data",
+  "slices": 126,
+  "candidates_per_slice": 10,
+  "k": 3,
+  "allocated_slots_per_policy": 378,
+  "primary_baseline": "support_gated_frequency_primary",
+  "gate_train_sample_min": 12,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261231,
+    "unit": "paired opponent x map slice"
+  },
+  "reproduction_gate": "naive 151/66/161 and Scout 253/39/86 held/collapsed/untested reproduced exactly",
+  "policies": {
+    "naive_frequency": {
+      "allocated_slots": 378,
+      "filled_slots": 378,
+      "held": 151,
+      "collapsed": 66,
+      "untested": 161,
+      "validated_yield": 0.3995,
+      "waste_rate": 0.1746,
+      "tested_coverage": 0.5741,
+      "held_among_tested": 0.6959
+    },
+    "scout_evidence_wilson": {
+      "allocated_slots": 378,
+      "filled_slots": 378,
+      "held": 253,
+      "collapsed": 39,
+      "untested": 86,
+      "validated_yield": 0.6693,
+      "waste_rate": 0.1032,
+      "tested_coverage": 0.7725,
+      "held_among_tested": 0.8664
+    },
+    "support_gated_frequency_primary": {
+      "allocated_slots": 378,
+      "filled_slots": 378,
+      "held": 249,
+      "collapsed": 39,
+      "untested": 90,
+      "validated_yield": 0.6587,
+      "waste_rate": 0.1032,
+      "tested_coverage": 0.7619,
+      "held_among_tested": 0.8646
+    },
+    "pure_support_first_sensitivity": {
+      "allocated_slots": 378,
+      "filled_slots": 378,
+      "held": 243,
+      "collapsed": 55,
+      "untested": 80,
+      "validated_yield": 0.6429,
+      "waste_rate": 0.1455,
+      "tested_coverage": 0.7884,
+      "held_among_tested": 0.8154
+    },
+    "modal_cast_count_sensitivity": {
+      "allocated_slots": 378,
+      "filled_slots": 378,
+      "held": 253,
+      "collapsed": 46,
+      "untested": 79,
+      "validated_yield": 0.6693,
+      "waste_rate": 0.1217,
+      "tested_coverage": 0.791,
+      "held_among_tested": 0.8462
+    }
+  },
+  "comparisons": {
+    "scout_minus_support_gated_frequency_primary": {
+      "held_diff_slots": 4,
+      "yield_diff_pp": 1.06,
+      "slice_wins_ties_losses": [
+        13,
+        104,
+        9
+      ],
+      "identical_slots": 329,
+      "identical_slot_share": 0.8704,
+      "paired_slice_bootstrap_ci95_pp": [
+        -1.32,
+        3.44
+      ]
+    },
+    "support_gated_frequency_primary_minus_naive": {
+      "held_diff_slots": 98,
+      "yield_diff_pp": 25.93,
+      "slice_wins_ties_losses": [
+        75,
+        46,
+        5
+      ],
+      "identical_slots": 163,
+      "identical_slot_share": 0.4312,
+      "paired_slice_bootstrap_ci95_pp": [
+        20.37,
+        31.48
+      ]
+    },
+    "scout_minus_pure_support_first_sensitivity": {
+      "held_diff_slots": 10,
+      "yield_diff_pp": 2.65,
+      "slice_wins_ties_losses": [
+        22,
+        89,
+        15
+      ],
+      "identical_slots": 269,
+      "identical_slot_share": 0.7116,
+      "paired_slice_bootstrap_ci95_pp": [
+        -0.79,
+        6.08
+      ]
+    },
+    "pure_support_first_sensitivity_minus_naive": {
+      "held_diff_slots": 92,
+      "yield_diff_pp": 24.34,
+      "slice_wins_ties_losses": [
+        70,
+        45,
+        11
+      ],
+      "identical_slots": 106,
+      "identical_slot_share": 0.2804,
+      "paired_slice_bootstrap_ci95_pp": [
+        17.99,
+        30.69
+      ]
+    },
+    "scout_minus_modal_cast_count_sensitivity": {
+      "held_diff_slots": 0,
+      "yield_diff_pp": 0.0,
+      "slice_wins_ties_losses": [
+        15,
+        95,
+        16
+      ],
+      "identical_slots": 291,
+      "identical_slot_share": 0.7698,
+      "paired_slice_bootstrap_ci95_pp": [
+        -2.91,
+        2.91
+      ]
+    },
+    "modal_cast_count_sensitivity_minus_naive": {
+      "held_diff_slots": 102,
+      "yield_diff_pp": 26.98,
+      "slice_wins_ties_losses": [
+        75,
+        43,
+        8
+      ],
+      "identical_slots": 126,
+      "identical_slot_share": 0.3333,
+      "paired_slice_bootstrap_ci95_pp": [
+        20.9,
+        33.07
+      ]
+    },
+    "scout_minus_naive": {
+      "held_diff_slots": 102,
+      "yield_diff_pp": 26.98,
+      "slice_wins_ties_losses": [
+        78,
+        44,
+        4
+      ],
+      "identical_slots": 183,
+      "identical_slot_share": 0.4841,
+      "paired_slice_bootstrap_ci95_pp": [
+        21.96,
+        32.01
+      ]
+    }
+  },
+  "primary_capture_of_scout_over_naive_gain": 0.9608,
+  "caveats": [
+    "Retrospective audit on a reused holdout; not independent out-of-sample confirmation.",
+    "Validated yield is held reads per allocated slot, not win rate, prediction accuracy, coach adoption, or time saved.",
+    "Untested stays in the denominator; untested is unknown, not failure.",
+    "Ranking uses pre-freeze train fields only; league-zone and holdout fields never rank.",
+    "Cast origin, not landing spot; 3x3 sectors."
+  ]
+}
