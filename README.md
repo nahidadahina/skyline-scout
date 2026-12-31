@@ -2,6 +2,39 @@
 
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VAL/GC).
 
+**For judges — three minutes:** Skyline Scout turns opponent scouting into an auditable 3-slot prep sheet, validated on unseen series and falsified against a strong baseline.
+- **Live demo (opens on a prep sheet):** <https://nahidadahina.github.io/skyline-scout/?team=Gentle%20Mates%20(2)&map=Haven#prep-desk>
+- **Demo video (<3 min):** <https://youtu.be/sUrdp_GPAf0>
+- **One-page judge path:** [docs/judge-3min.md](docs/judge-3min.md) (falsification, product, reproduce, boundaries)
+- **Evidence file map:** [docs/evidence-file-map.md](docs/evidence-file-map.md) (file-first navigation: top-level file → claim / chart / test / reproduce; claim-first audit stays in the [evidence index](docs/evidence-index.md))
+- **Reproduce the headline:** `python3 tools/reproduce_headline.py` (28/28 checks, ends with a one-line receipt: commit / environment / elapsed; [scope](docs/reproduce-headline.md))
+- **Prep wizard (≤10 steps, 2-action shortcut):** [docs/prep-wizard-10-steps.md](docs/prep-wizard-10-steps.md) · **Transfer benchmark:** [docs/transfer-benchmark.md](docs/transfer-benchmark.md) · **Falsification template:** `python3 tools/hypothesis_template.py --help` · **CI (local equivalent, live not activated):** `python3 tools/run_ci_local.py` ([status](docs/ci-failure-examples.md))
+- **Submission precheck:** `python3 tools/submission_precheck.py` (local mechanical check of the paste pack — required fields, links, gallery, licence; `--online` probes link reachability; eligibility items stay manual)
+
+**Strongest claim, straight to its evidence:** league-default tendencies held 79.7% (349/438) vs team-specific 31.6% (66/209) — [audit](docs/distinctiveness-audit.md) · [open the Gentle Mates (2) × Haven sheet](https://nahidadahina.github.io/skyline-scout/?team=Gentle%20Mates%20(2)&map=Haven#prep-desk)
+
+**What the negative result changed:** because a simple support gate captures 96% of the headline gap, Scout is designed as discipline, not oracle — support gating first, counterexample anchors on 255/311 cards, honest blanks instead of filled slots, and verify-before-acting labels on team-specific reads. Use it to decide which VOD to watch first and what not to prep; do not use it as a direct tactical order ([docs/strong-baseline-challenge.md](docs/strong-baseline-challenge.md)).
+
+> **The falsification we ran on ourselves:** a predeclared strong-baseline
+> challenge showed 96% of the +27.0pp headline gap over naive ranking
+> comes from support gating and league-default discipline, not a black
+> box (simple rule 65.9%, Scout 66.9%, difference CI includes 0).
+> Skyline Scout's value is compressing that discipline into an auditable
+> prep sheet — 311 watchcards, 255 with counterexample round anchors,
+> honest blanks — delivered in 2 user actions instead of a median of 56
+> counted manual operations per matchup (operation counts, not measured
+> time; [docs/workflow-cost.md](docs/workflow-cost.md),
+> [docs/strong-baseline-challenge.md](docs/strong-baseline-challenge.md)).
+>
+> **The finding:** the most reliable opponent tendency may not be
+> opponent-specific. League-default tendencies held **79.7%**
+> (349/438 tested) on unseen series; team-specific tendencies held
+> **31.6%** (66/209 tested, rest collapsed or untested). So Skyline
+> Scout prepares for the meta first and treats difference from the
+> league as a fragility warning to verify — never, by itself, a
+> reason to spend a prep slot
+> ([docs/distinctiveness-audit.md](docs/distinctiveness-audit.md)).
+>
 > **The payoff, in a fixed-budget retrospective simulation:** with the
 > same 3 prep slots per opponent x map matchup (126 matchups, 378 slots
 > per policy), evidence-aware ranking validated **66.9%** of reads on
@@ -12,15 +45,34 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > prediction accuracy, match win rate, time saved, or coach adoption
 > ([docs/prep-budget.md](docs/prep-budget.md)).
 >
-> Two nearby numbers answer different questions. Across all tested
-> tendencies, hold rates were close to the league baseline
-> (**61.8% vs 61.1%**): the stronger result above is narrower -
-> choosing which reads fill a fixed budget. And team-specific
-> (different-zone) tendencies were far less stable in the audit
-> (**31.6% held vs 79.7%** for league-default), so "different from
-> the league" is treated as a fragility warning to verify, never by
-> itself a reason to spend a prep slot
-> ([docs/distinctiveness-audit.md](docs/distinctiveness-audit.md)).
+> **Strong-baseline caveat, next to the headline:** a predeclared
+> support-gated analyst (train n ≥ 12, then share; same slots, same
+> pool) already validates 249/378 (65.9%) — support gating captures
+> 96% of the +27.0pp gap versus naive ranking, and Scout's remaining
+> +1.1pp (95% CI [−1.3, +3.4]pp) is not demonstrated on this reused
+> holdout ([docs/strong-baseline-challenge.md](docs/strong-baseline-challenge.md)).
+> Team-specific reads are 31/378 slots (8.2%), +6 of the +102 net held;
+> +90 is league-default ([docs/team-specific-contribution.md](docs/team-specific-contribution.md)).
+>
+> Where does the gain come from? Mostly wasted-slot avoidance: of
+> the 102 extra validated reads (253 vs 151 of 378 slots), 75
+> correspond to slots naive ranking spent on reads with no holdout
+> evidence at all and 27 to reads that collapsed (Shapley split:
+> +15.5pp choosing verifiable reads, +11.5pp better picks among
+> tested reads; post-hoc explanatory decomposition,
+> [docs/yield-decomposition.md](docs/yield-decomposition.md)).
+>
+> **Why raw accuracy looks flat while 3-slot yield jumps +27.0pp:**
+> across all tested tendencies the hold rate barely beats the league
+> baseline (**61.8%**, 457/739 tested, vs **61.1%** league baseline),
+> but that average hides the split — team-specific reads held only
+> **31.6%** (66/209) versus **79.7%** (349/438) for league-default
+> reads, and 75 of the 102 extra validated reads correspond to slots
+> naive ranking spent on reads with no holdout evidence at all. Scout
+> wins the fixed budget (66.9% vs 40.0% of 378 slots) by refusing
+> unverified slots and locking repeatable defaults before testing
+> opponent quirks — selection under a budget, not raw prediction
+> accuracy.
 >
 > Audit one decision end to end:
 > [prep-sheet case](docs/prep-sheet-case.md) - first slice meeting a
@@ -31,13 +83,20 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**, Category 1 (VA
 > +1 held slot per slice ([docs/paired-ledger.md](docs/paired-ledger.md)).
 
 **Judging in 90 seconds?** [Follow the Judge Run](docs/judge-run-r46.md) — why swap, when not, where the evidence is, with three executable action cards. **30-second judge path:** [two-tier prep board](docs/two-tier-prep-board.md) · [prep-sheet case](docs/prep-sheet-case.md) ·
-[live demo](https://nahidadahina.github.io/skyline-scout/) (Prep Desk →
-Blind Prep Challenge → frame replay) ·
+[live demo — opens on the Gentle Mates (2) × Haven prep sheet](https://nahidadahina.github.io/skyline-scout/?team=Gentle%20Mates%20(2)&map=Haven#prep-desk)
+(Prep Desk → Blind Prep Challenge → frame replay; demo home:
+<https://nahidadahina.github.io/skyline-scout/>, Cloud9's own sheet:
+[Cloud9 × Haven](https://nahidadahina.github.io/skyline-scout/?team=Cloud9&map=Haven#prep-desk)) ·
 [evidence index](docs/evidence-index.md) ·
 [JetBrains evidence card](docs/jetbrains-evidence-card.md) ·
 [gallery pack](docs/gallery/README.md) — or `python3 app.py`, open
 <http://127.0.0.1:8765>. Zero dependencies; 342 unit tests (engineering
-verification, not attributed to any single AI tool).
+verification, not attributed to any single AI tool). The demo's default
+slice is a disclosed presentation choice, not a result: Gentle Mates (2)
+× Haven is the slice the landing hero already features, with 3/3 slots
+filled, one different-from-league fragility card beside league-default
+cards, and a counterexample reference on all three cards; any
+`?team=&map=` deep link overrides it.
 
 Skyline Scout is a VALORANT scouting tool built around the expensive
 mistake: **prepping for a habit that already moved.** Across the full
@@ -97,6 +156,25 @@ evidence, no recommendation invented), 311 cards:
 **Evidence index + video v9:** every headline claim mapped to source, verification and caveat in [docs/evidence-index.md](docs/evidence-index.md); v9 video (366-word script, rendered and uploaded by the entrant) in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md).
 **First-screen narrative (round 32):** hero conclusion cut to 38 words, three-step Freeze → Test unseen → Spend 3 slots workflow, three prominent numbers, and a differentiation table versus a naive frequency report; full audit story one click away in a collapsed section. Gates enforced by tests: [docs/hero-restructure.md](docs/hero-restructure.md).
 **Blind Prep Challenge (live demo):** 3 rounds, two same-ability frozen tendencies matched on train evidence — one held, one collapsed on unseen series; spend the prep slot on train evidence alone, then see the holdout. 12 curated pairs (6 maps, 17 teams), naive heuristics 50% on the manifest; retrospectively curated, honor-system blind, not prevalence or coach validation: [docs/blind-challenge.md](docs/blind-challenge.md).
+### JetBrains workflow — verify it in 10 seconds
+| Claim | Click to verify | What you will see |
+|---|---|---|
+| PyCharm project + shared run configs | [`.idea/`](.idea/) · [`.run/`](.run/) | Committed module/SDK settings and four shared configurations (app, all tests, check docs, **Reproduce Headline Results**) using `$PROJECT_DIR$` macros — a fresh checkout runs with no config editing. |
+| Headline reproduces in one click | [`.run/Reproduce Headline Results.run.xml`](.run/Reproduce%20Headline%20Results.run.xml) → [`tools/reproduce_headline.py`](tools/reproduce_headline.py) | Recomputes +27.0pp (66.9% vs 40.0%), paired 78/44/4 and the Shapley split (+15.5/+11.5pp) from the frozen aggregate ledgers; 28/28 consistency checks, exit 0 only on PASS. Scope: [`docs/reproduce-headline.md`](docs/reproduce-headline.md). |
+| HTTP Client contract tests | [`requests/skyline-scout.http`](requests/skyline-scout.http) | Three requests against the local server with `client.test` assertions: valid report 200, default report 200, invalid `mode` must return 400. |
+| Junie: six scoped CLI tasks | [`JETBRAINS_AI.md`](JETBRAINS_AI.md) (round-by-round ledger) | R1 holdout review (`analysis.py`, `tools/validate.py`, 12→16 tests) · R2 cross-team comparison (16→23) · R3 corpus tool review (`tests/test_corpus.py`) · R4 expansion tools review (`tests/test_tools.py`) · R5 docs consistency checker (`tools/check_docs.py`) · R6 replay core (`tests/test_replay.py`). Each scoped to named files, independently re-verified. |
+| JetBrains Air: two merged PRs | [PR #1](https://github.com/nahidadahina/skyline-scout/pull/1) · [PR #2](https://github.com/nahidadahina/skyline-scout/pull/2) | #1 Operator-profiling edge-case tests (76→81, no production bug found). #2 empirical-Bayes shrinkage ranking, a production feature (230→239). Both reviewed and merged by the entrant; only this repository was authorized. |
+| Standing agent constraints | [`.junie/guidelines.md`](.junie/guidelines.md) | The rules Junie reads before touching this repo: zero dependencies, licensed-data boundary, evidence bar, honesty labelling. A guidelines file is not execution evidence — the ledger above is. |
+
+**One-page matchday sheet sample:** [docs/gallery/14-matchday-sheet.png](docs/gallery/14-matchday-sheet.png) — a printable A4 prep brief (Sentinels on Lotus) with Read/Response/Trigger/Abort and counterexample round references (evidence references, not VOD links; cast sectors, not landing spots).
+
+<details>
+<summary>A disclosed failure case: Leviatan on Ascent</summary>
+
+Evidence ranking does not always win. In 4 of 126 matchups it validated fewer reads than naive frequency ranking; the worst case (by a predeclared selection rule) is Leviatan on Ascent. Scout spent two of three slots on well-supported reads — attack shear (train 41/50) and defense sonic-sensor (42/58) — that were never cast in the holdout series, so both scored untested: 1/3 held. Naive frequency ranking instead kept two thin 3/3 league-default reads (cyber-cage, spycam) that persisted (19/32, 23/26): 3/3 held. The lesson is a boundary of the method: Wilson CI low measures share uncertainty conditional on an ability being cast, not whether it will be played. Check recent agent/ability usage before spending a prep slot, and read untested as unknown, not refuted. Full audit: [docs/failure-case.md](docs/failure-case.md). Validated yield is not a win rate.
+
+</details>
+
 **Audit appendix (not the product pitch):** distinctiveness and
 default-aware ranking audits, including their NO-SHIP verdicts, are
 recorded in [docs/distinctiveness-audit.md](docs/distinctiveness-audit.md)
