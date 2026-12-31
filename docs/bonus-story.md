@@ -110,6 +110,25 @@ tool.
    wording. When three rounds of fixed-rubric cold evaluation moved
    only within noise, we stopped adding features and said so.
 
+8. **AI-assisted falsification of our own headline.** External reviewers
+   proposed the hardest remaining question — would a support-aware
+   analyst match us? We predeclared the strong-baseline protocol before
+   running it (same 126 slices, same 3 slots, same candidate pool,
+   reported either way) and implemented the challenge script inside the
+   PyCharm project, reusing the verification habits from the scoped
+   Junie/Air tasks above; Junie and Air did not run this script, and we
+   do not claim they did. The result hurt: a simple support gate
+   (train n >= 12, then share) validates 65.9% versus Scout's 66.9%,
+   capturing 96% of the +27.0pp gap over naive ranking, with the paired
+   difference CI including 0. The predeclared guardrail fired: we
+   narrowed the headline to "versus naive frequency ranking", moved the
+   caveat next to the claim everywhere, and repositioned the product
+   value as the auditable workflow (a median of 56 counted manual
+   operations per matchup versus 2 user actions; operation counts, not
+   measured time). Most AI-workflow stories show AI generating code
+   faster. Ours also shows the workflow falsifying its own marketing
+   claim — and publishing the narrower truth.
+
 ## What the numbers say
 
 In a fixed-budget retrospective simulation - same 3 prep slots per
@@ -121,7 +140,10 @@ under a budget, not prediction accuracy or match outcomes. Nearby,
 overall hold rates were close to the league baseline (61.8% vs
 61.1%), and team-specific tendencies held far less often than
 league-default ones (31.6% vs 79.7%), so difference alone never
-earns a prep slot. Retrospective audits, not coach feedback - GRID
+earns a prep slot. A predeclared strong-baseline challenge (support-gated analyst,
+65.9%) captures 96% of that gap; Scout's remaining +1.1pp has a CI
+including 0, disclosed next to the headline. Retrospective audits,
+not coach feedback - GRID
 provides cast positions, not landing spots, and the product says so
 everywhere.
 

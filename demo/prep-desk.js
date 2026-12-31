@@ -51,7 +51,7 @@ function pdSchematicHtml(ws) {
 
 function pdDistinctLabel(c) {
   if (c.distinctiveness === "different from league modal zone")
-    return "differs from league modal zone — fragility warning: different-zone reads held 31.6% vs 79.7% league-default on unseen series (+30.8pp matched by train-sample bins, round 44); verify in VOD before prepping";
+    return "differs from league modal zone — fragility warning: different-zone reads held 31.6% vs 79.7% league-default on unseen series (+30.8pp when matched by train-sample size); verify in VOD before prepping";
   if (c.distinctiveness === "no league baseline")
     return "no league baseline — distinctiveness unknown";
   return "league-default zone — default confirmation, generic prep covers it";
@@ -217,7 +217,13 @@ async function pdInit() {
   teamSel.innerHTML = teams.map((t) => `<option>${pdEsc(t)}</option>`).join("");
   const params = new URLSearchParams(location.search);
   let team = params.get("team"), map = params.get("map");
-  if (!sheets.some((w) => w.team === team && w.map === map)) { team = "Sentinels"; map = "Lotus"; }
+  /* Default "golden slice" when no deep-link params are given (presentation
+     choice, disclosed): 3/3 slots filled, one different-from-league
+     fragility card plus league-default cards on the same screen, a
+     counterexample reference on all three cards, and the same slice the
+     hero two-tier board already features, so landing matches the pitch.
+     Explicit ?team=&map= deep links (including older ones) are untouched. */
+  if (!sheets.some((w) => w.team === team && w.map === map)) { team = "Gentle Mates (2)"; map = "Haven"; }
   teamSel.value = team;
 
   function fillMaps() {

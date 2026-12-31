@@ -19,3 +19,7 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Docs evidence check
         run: python3 tools/check_docs.py
+      - name: Submission precheck
+        run: python3 tools/submission_precheck.py
+      - name: Headline reproduce
+        run: python3 tools/reproduce_headline.py
