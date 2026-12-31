@@ -85,7 +85,8 @@ class JetBrainsDepthTests(unittest.TestCase):
         configs = run_configurations()
         self.assertEqual(
             set(configs),
-            {"Skyline Scout (app.py)", "All tests (unittest)", "Check docs"},
+            {"Skyline Scout (app.py)", "All tests (unittest)", "Check docs",
+             "Reproduce Headline Results"},
         )
         for name, options in configs.items():
             with self.subTest(configuration=name):
@@ -106,9 +107,15 @@ class JetBrainsDepthTests(unittest.TestCase):
             check_docs["SCRIPT_NAME"], "$PROJECT_DIR$/tools/check_docs.py")
         self.assertEqual(check_docs["MODULE_MODE"], "false")
 
+        reproduce = configs["Reproduce Headline Results"]
+        self.assertEqual(
+            reproduce["SCRIPT_NAME"],
+            "$PROJECT_DIR$/tools/reproduce_headline.py")
+        self.assertEqual(reproduce["MODULE_MODE"], "false")
+
         # Every script-mode configuration must point at a file that
         # exists in the checkout, resolved through the macro.
-        for options in (app, check_docs):
+        for options in (app, check_docs, reproduce):
             target = ROOT / options["SCRIPT_NAME"].removeprefix("$PROJECT_DIR$/")
             self.assertTrue(target.is_file(), f"missing script {target}")
 
