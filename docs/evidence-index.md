@@ -48,5 +48,8 @@ use this index to audit any number it cites.
 - E36 Two-tier prep board R45: docs/two-tier-prep-board.md (GPT gate; meta-default held 79.7% 349/438 vs team-specific 31.6% 66/209 descriptive R43, cases 100 Thieves Bind A2 66/68 and Gentle Mates (2) Haven B3 238/341 from watchcards.json; presentation only, no new model/ranking, R44 NO-SHIP stands; gallery 09 pending upload)
 - E37 Paired ledger R45: docs/paired-ledger.md + docs/paired-ledger.json (protocol frozen before running in docs/EVALUATION_PROTOCOL.md; same K=3 budget/baseline/split/metric as prep-budget; 126 slices, wins/ties/losses 78/44/4, median +1 held slot, mean +0.81, total +102 held slots 253 vs 151, missing 0; predeclared gate PASS; retrospective audit, not match outcomes or coach adoption)
 
+- E38 Strong-baseline challenge: docs/strong-baseline-challenge.md (predeclared; support-gated 249/378 65.9% vs Scout 253/378 66.9% vs naive 151/378; 96% of gap captured, diff CI [-1.3,+3.4]pp includes 0; headline narrowed, not retuned)
+- E39 Workflow-cost audit: docs/workflow-cost.md (predeclared, 126 matchups, identical deliverable; manual median 56 counted ops vs Scout 2 actions; fields 3110/3110, counterexample nulls 56 explicit; operation counts, not measured time)
+
 Reproduce locally: `python3 -m unittest discover -s tests` and
 `python3 tools/check_docs.py`.
